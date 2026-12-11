@@ -263,6 +263,36 @@ label.btn{text-transform:none;letter-spacing:0;margin:0;font-size:13px;color:var
 .ib{flex:1;height:14px;background:var(--soft);border-radius:999px;overflow:hidden;display:flex}.ib i{display:block;height:100%}
 .tabla{overflow-x:auto}.tabla table{width:100%;border-collapse:collapse;font-size:13px}.tabla th{text-align:left;font-size:11px;color:var(--mut);text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}.tabla td{padding:8px 6px;border-bottom:1px solid var(--line)}
 .btn:disabled{opacity:.45}
+
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.hnav{display:flex;gap:4px;align-items:center}.hnav button{width:36px;height:36px;border-radius:50%;background:var(--soft);font-weight:800;font-size:16px}.hnav button#hHoy{width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+.hnav input{width:auto;padding:7px 10px;border-radius:999px;font-size:13px}
+.hsol{font-size:12.5px;font-weight:700;color:var(--ocre);background:#FBF1DF;border-radius:999px;padding:7px 12px}.hsol small{font-weight:500;opacity:.8}
+.hacts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.hgrid{display:flex;gap:6px;overflow-x:auto;padding-top:34px;padding-bottom:10px}
+.hregla{position:relative;width:42px;flex:none}.hr{position:absolute;left:0;font-size:10.5px;color:var(--mut);transform:translateY(-6px)}
+.hcols{display:grid;gap:6px;flex:1;min-width:0}
+.hcol{position:relative;border-radius:12px;background:repeating-linear-gradient(to bottom,#F6F7F8 0,#F6F7F8 1px,transparent 1px,transparent 52px);background-color:#FBFBFC;border:1px solid var(--line);cursor:copy}
+.hcol.sobre{outline:3px solid var(--c);outline-offset:-2px}
+.hcab{position:absolute;top:-32px;left:0;right:0;font-size:12.5px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:3px solid var(--pc);padding-bottom:4px}
+.hdisp{position:absolute;left:0;right:0;background:#E3F0EF;border-left:3px solid #9CCBC6}.hdisp span{position:absolute;right:4px;top:2px;font-size:9.5px;color:#1C6E6A;font-weight:700}
+.hsin{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(217,48,37,.10) 0 6px,transparent 6px 12px);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:11px;font-weight:700;color:var(--red);pointer-events:none}
+.hcl{position:absolute;left:3px;right:3px;border-radius:9px;background:var(--tc);color:#fff;padding:3px 7px;overflow:hidden;font-size:11px;line-height:1.25;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}
+.hcl b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}.hcl small{opacity:.85;white-space:nowrap}
+.hcl.mov{cursor:grab}.hcl.arr,.bcl.arr{opacity:.4}
+.hcl.can{background:#fff;color:var(--red);border:1.5px solid var(--red);box-shadow:none}.hcl.can b{text-decoration:line-through}
+.banq{background:var(--soft);border:2px dashed #C9CDD1;border-radius:14px;padding:8px 10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:46px}
+.banq.sobre{border-color:var(--c);background:#FBF1DF}.banq .bt{font-weight:800;font-size:13px;margin-right:6px}.banq .bt small{font-weight:500;color:var(--mut)}
+.bcl{background:#fff;border-left:4px solid var(--tc);border-radius:10px;padding:5px 9px;font-size:12px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.08)}.bcl small{display:block;color:var(--mut);font-size:10.5px}
+.hley{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mut);margin-top:6px}.hley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.hmes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.hmd{font-size:11px;font-weight:700;color:var(--mut);text-align:center;padding:4px 0}
+.hmc{min-height:74px;border-radius:12px;background:var(--soft);padding:6px 8px;cursor:pointer;font-size:12px;display:flex;flex-direction:column}
+.hmc span{font-weight:700}.hmc b{font-size:20px;color:var(--c);margin-top:auto}.hmc small{font-size:10.5px;color:var(--mut)}.hmc em{font-size:10px;color:var(--red);font-style:normal}
+.hmc.fuera{opacity:.4}.hmc.hoy{outline:2px solid var(--c)}.hmc.sin{background:repeating-linear-gradient(45deg,#FDECEA 0 6px,#F6F7F8 6px 12px)}
+.drow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}.drow b{width:82px;flex:none}
+.dchip{display:inline-flex;align-items:center;gap:4px;background:#E3F0EF;color:#14504D;border-radius:999px;padding:3px 4px 3px 10px;margin:0 4px 4px 0;font-size:12.5px;font-weight:600}
+.dchip button{width:20px;height:20px;border-radius:50%;background:#fff;font-size:10px;color:var(--red)}
+@media(max-width:700px){.hacts{margin-left:0}.hsol{order:5}}
 </style>
 </head>
 <body>
@@ -1169,7 +1199,8 @@ function formClase(pr, c) {
   let nueva = !c;
   const yo = miProfesor();
   const per = S.permisos.find(p => p.id === pr.permiso_id);
-  c = c || { fecha: hoyISO(), hora_inicio: '', duracion_min: 45, tipo: pr.fase === 'pista' ? 'pista' : 'circulacion', profesor_id: esProfesor() ? yo?.id : (pr.profesor_id || ''), vehiculo_id: '', km_inicio: '', km_fin: '', ejercicios: '', observaciones: '' };
+  const pre = nueva ? (S.presetClase || {}) : {}; if (nueva) S.presetClase = null;
+  c = c || { fecha: pre.fecha || hoyISO(), hora_inicio: pre.hora || '', duracion_min: 45, tipo: pr.fase === 'pista' ? 'pista' : 'circulacion', profesor_id: esProfesor() ? yo?.id : (pre.prof || pr.profesor_id || ''), vehiculo_id: '', km_inicio: '', km_fin: '', ejercicios: '', observaciones: '' };
   if (nueva) {
     const vh = S.vehiculos.find(v => v.activo && v.profesor_id === c.profesor_id && (!per || (v.permisos || []).includes(per.codigo))) || S.vehiculos.find(v => v.activo && per && (v.permisos || []).includes(per.codigo));
     c.vehiculo_id = vh?.id || '';
@@ -1216,11 +1247,13 @@ function formClase(pr, c) {
     profesor_id: esProfesor() ? yo?.id : ($('#cPro').value || null), vehiculo_id: $('#cVeh').value || null,
     fecha: $('#cFec').value, hora_inicio: $('#cHor').value || null, duracion_min: +$('#cDur').value, tipo: $('#cTip').value,
     km_inicio: $('#cKi').value ? +$('#cKi').value : null, km_fin: $('#cKf').value ? +$('#cKf').value : null,
-    ejercicios: $('#cEje').value.trim() || null, observaciones: $('#cObs').value.trim() || null
+    ejercicios: $('#cEje').value.trim() || null, observaciones: $('#cObs').value.trim() || null,
+    en_banquillo: $('#cHor').value ? false : !!c.en_banquillo
   });
   const guardarC = async () => {
     if (!$('#cFec').value) { toast('Falta la fecha'); return null; }
     const d = datos();
+    if (d.tipo === 'pista' && d.hora_inicio && typeof avisoLuz === 'function') { const al = avisoLuz(d.fecha, d.hora_inicio, d.duracion_min); if (al && !confirm(al + '\n\n¿Seguro que quieres ponerla así?')) return null; }
     let q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single();
     const recSel = leerRecorridos();
     if (!d.ejercicios && recSel.length) { d.ejercicios = recSel.map(id => S.recorridos.find(r => r.id === id)?.nombre).filter(Boolean).join(', '); $('#cEje').value = d.ejercicios; q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single(); }
@@ -1397,6 +1430,36 @@ async function fichaDGT(pr, clasesPre) {
 .ib{flex:1;height:14px;background:var(--soft);border-radius:999px;overflow:hidden;display:flex}.ib i{display:block;height:100%}
 .tabla{overflow-x:auto}.tabla table{width:100%;border-collapse:collapse;font-size:13px}.tabla th{text-align:left;font-size:11px;color:var(--mut);text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}.tabla td{padding:8px 6px;border-bottom:1px solid var(--line)}
 .btn:disabled{opacity:.45}
+
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.hnav{display:flex;gap:4px;align-items:center}.hnav button{width:36px;height:36px;border-radius:50%;background:var(--soft);font-weight:800;font-size:16px}.hnav button#hHoy{width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+.hnav input{width:auto;padding:7px 10px;border-radius:999px;font-size:13px}
+.hsol{font-size:12.5px;font-weight:700;color:var(--ocre);background:#FBF1DF;border-radius:999px;padding:7px 12px}.hsol small{font-weight:500;opacity:.8}
+.hacts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.hgrid{display:flex;gap:6px;overflow-x:auto;padding-top:34px;padding-bottom:10px}
+.hregla{position:relative;width:42px;flex:none}.hr{position:absolute;left:0;font-size:10.5px;color:var(--mut);transform:translateY(-6px)}
+.hcols{display:grid;gap:6px;flex:1;min-width:0}
+.hcol{position:relative;border-radius:12px;background:repeating-linear-gradient(to bottom,#F6F7F8 0,#F6F7F8 1px,transparent 1px,transparent 52px);background-color:#FBFBFC;border:1px solid var(--line);cursor:copy}
+.hcol.sobre{outline:3px solid var(--c);outline-offset:-2px}
+.hcab{position:absolute;top:-32px;left:0;right:0;font-size:12.5px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:3px solid var(--pc);padding-bottom:4px}
+.hdisp{position:absolute;left:0;right:0;background:#E3F0EF;border-left:3px solid #9CCBC6}.hdisp span{position:absolute;right:4px;top:2px;font-size:9.5px;color:#1C6E6A;font-weight:700}
+.hsin{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(217,48,37,.10) 0 6px,transparent 6px 12px);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:11px;font-weight:700;color:var(--red);pointer-events:none}
+.hcl{position:absolute;left:3px;right:3px;border-radius:9px;background:var(--tc);color:#fff;padding:3px 7px;overflow:hidden;font-size:11px;line-height:1.25;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}
+.hcl b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}.hcl small{opacity:.85;white-space:nowrap}
+.hcl.mov{cursor:grab}.hcl.arr,.bcl.arr{opacity:.4}
+.hcl.can{background:#fff;color:var(--red);border:1.5px solid var(--red);box-shadow:none}.hcl.can b{text-decoration:line-through}
+.banq{background:var(--soft);border:2px dashed #C9CDD1;border-radius:14px;padding:8px 10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:46px}
+.banq.sobre{border-color:var(--c);background:#FBF1DF}.banq .bt{font-weight:800;font-size:13px;margin-right:6px}.banq .bt small{font-weight:500;color:var(--mut)}
+.bcl{background:#fff;border-left:4px solid var(--tc);border-radius:10px;padding:5px 9px;font-size:12px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.08)}.bcl small{display:block;color:var(--mut);font-size:10.5px}
+.hley{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mut);margin-top:6px}.hley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.hmes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.hmd{font-size:11px;font-weight:700;color:var(--mut);text-align:center;padding:4px 0}
+.hmc{min-height:74px;border-radius:12px;background:var(--soft);padding:6px 8px;cursor:pointer;font-size:12px;display:flex;flex-direction:column}
+.hmc span{font-weight:700}.hmc b{font-size:20px;color:var(--c);margin-top:auto}.hmc small{font-size:10.5px;color:var(--mut)}.hmc em{font-size:10px;color:var(--red);font-style:normal}
+.hmc.fuera{opacity:.4}.hmc.hoy{outline:2px solid var(--c)}.hmc.sin{background:repeating-linear-gradient(45deg,#FDECEA 0 6px,#F6F7F8 6px 12px)}
+.drow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}.drow b{width:82px;flex:none}
+.dchip{display:inline-flex;align-items:center;gap:4px;background:#E3F0EF;color:#14504D;border-radius:999px;padding:3px 4px 3px 10px;margin:0 4px 4px 0;font-size:12.5px;font-weight:600}
+.dchip button{width:20px;height:20px;border-radius:50%;background:#fff;font-size:10px;color:var(--red)}
+@media(max-width:700px){.hacts{margin-left:0}.hsol{order:5}}
 </style></head><body>${tipos.map(hoja).join('')}</body></html>`;
   const w = window.open('', '_blank');
   if (!w) return toast('Permite las ventanas emergentes para ver la ficha');
@@ -1952,6 +2015,36 @@ function abrirDoc(titulo, cuerpo) {
 .ib{flex:1;height:14px;background:var(--soft);border-radius:999px;overflow:hidden;display:flex}.ib i{display:block;height:100%}
 .tabla{overflow-x:auto}.tabla table{width:100%;border-collapse:collapse;font-size:13px}.tabla th{text-align:left;font-size:11px;color:var(--mut);text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}.tabla td{padding:8px 6px;border-bottom:1px solid var(--line)}
 .btn:disabled{opacity:.45}
+
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.hnav{display:flex;gap:4px;align-items:center}.hnav button{width:36px;height:36px;border-radius:50%;background:var(--soft);font-weight:800;font-size:16px}.hnav button#hHoy{width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+.hnav input{width:auto;padding:7px 10px;border-radius:999px;font-size:13px}
+.hsol{font-size:12.5px;font-weight:700;color:var(--ocre);background:#FBF1DF;border-radius:999px;padding:7px 12px}.hsol small{font-weight:500;opacity:.8}
+.hacts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.hgrid{display:flex;gap:6px;overflow-x:auto;padding-top:34px;padding-bottom:10px}
+.hregla{position:relative;width:42px;flex:none}.hr{position:absolute;left:0;font-size:10.5px;color:var(--mut);transform:translateY(-6px)}
+.hcols{display:grid;gap:6px;flex:1;min-width:0}
+.hcol{position:relative;border-radius:12px;background:repeating-linear-gradient(to bottom,#F6F7F8 0,#F6F7F8 1px,transparent 1px,transparent 52px);background-color:#FBFBFC;border:1px solid var(--line);cursor:copy}
+.hcol.sobre{outline:3px solid var(--c);outline-offset:-2px}
+.hcab{position:absolute;top:-32px;left:0;right:0;font-size:12.5px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:3px solid var(--pc);padding-bottom:4px}
+.hdisp{position:absolute;left:0;right:0;background:#E3F0EF;border-left:3px solid #9CCBC6}.hdisp span{position:absolute;right:4px;top:2px;font-size:9.5px;color:#1C6E6A;font-weight:700}
+.hsin{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(217,48,37,.10) 0 6px,transparent 6px 12px);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:11px;font-weight:700;color:var(--red);pointer-events:none}
+.hcl{position:absolute;left:3px;right:3px;border-radius:9px;background:var(--tc);color:#fff;padding:3px 7px;overflow:hidden;font-size:11px;line-height:1.25;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}
+.hcl b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}.hcl small{opacity:.85;white-space:nowrap}
+.hcl.mov{cursor:grab}.hcl.arr,.bcl.arr{opacity:.4}
+.hcl.can{background:#fff;color:var(--red);border:1.5px solid var(--red);box-shadow:none}.hcl.can b{text-decoration:line-through}
+.banq{background:var(--soft);border:2px dashed #C9CDD1;border-radius:14px;padding:8px 10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:46px}
+.banq.sobre{border-color:var(--c);background:#FBF1DF}.banq .bt{font-weight:800;font-size:13px;margin-right:6px}.banq .bt small{font-weight:500;color:var(--mut)}
+.bcl{background:#fff;border-left:4px solid var(--tc);border-radius:10px;padding:5px 9px;font-size:12px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.08)}.bcl small{display:block;color:var(--mut);font-size:10.5px}
+.hley{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mut);margin-top:6px}.hley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.hmes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.hmd{font-size:11px;font-weight:700;color:var(--mut);text-align:center;padding:4px 0}
+.hmc{min-height:74px;border-radius:12px;background:var(--soft);padding:6px 8px;cursor:pointer;font-size:12px;display:flex;flex-direction:column}
+.hmc span{font-weight:700}.hmc b{font-size:20px;color:var(--c);margin-top:auto}.hmc small{font-size:10.5px;color:var(--mut)}.hmc em{font-size:10px;color:var(--red);font-style:normal}
+.hmc.fuera{opacity:.4}.hmc.hoy{outline:2px solid var(--c)}.hmc.sin{background:repeating-linear-gradient(45deg,#FDECEA 0 6px,#F6F7F8 6px 12px)}
+.drow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}.drow b{width:82px;flex:none}
+.dchip{display:inline-flex;align-items:center;gap:4px;background:#E3F0EF;color:#14504D;border-radius:999px;padding:3px 4px 3px 10px;margin:0 4px 4px 0;font-size:12.5px;font-weight:600}
+.dchip button{width:20px;height:20px;border-radius:50%;background:#fff;font-size:10px;color:var(--red)}
+@media(max-width:700px){.hacts{margin-left:0}.hsol{order:5}}
 </style></head><body><div class="bar"><button onclick="print()">🖨 Imprimir / guardar PDF</button><button class="g" onclick="close()">Cerrar</button></div>${cuerpo}</body></html>`);
   w.document.close();
 }
@@ -2088,10 +2181,236 @@ function ajFacturacion() {
   };
 }
 
-function vHorarios() {
-  cabecera('Horarios', 'Horario de los profesores', subTabs(SECS[3].sub, S.sub));
-  $('#view').innerHTML = proximamente('horarios');
+/* ===================== HORARIOS ===================== */
+const H0 = 7, H1 = 21, PXH = 52;               // de 7:00 a 21:00, 52 px por hora
+const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+const COL_TIPO = { circulacion: '#1C6E6A', pista: '#B9852F', teorica: '#4A5058', examen: '#7A1E2E' };
+const addDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const diaSem = iso => ((new Date(iso + 'T12:00:00').getDay() + 6) % 7) + 1;
+const lunesDe = iso => addDias(iso, 1 - diaSem(iso));
+const minutos = h => { if (!h) return null; const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+const hhmmDe = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+
+/* ---------- Luz natural en Tarazona (pista) ---------- */
+function solTarazona(iso) {
+  const lat = 41.9045, lon = -1.7239, rad = Math.PI / 180;
+  const d = new Date(iso + 'T12:00:00Z'); const n = Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5);
+  const g = 2 * Math.PI / 365 * (n - 1);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(dec)) - Math.tan(lat * rad) * Math.tan(dec)) / rad;
+  const off = -new Date(iso + 'T12:00:00').getTimezoneOffset();   // minutos respecto a UTC (hora de España)
+  const sale = 720 - 4 * (lon + ha) - eq + off, pone = 720 - 4 * (lon - ha) - eq + off;
+  return { sale: Math.round(sale), pone: Math.round(pone) };
 }
+function avisoLuz(fecha, hora, dur) {
+  const s = solTarazona(fecha), ini = minutos(hora), fin = ini + (dur || 45);
+  if (ini < s.sale + 15) return `Empieza antes de que haya luz suficiente (amanece a las ${hhmmDe(s.sale)}).`;
+  if (fin > s.pone - 15) return `Acaba cuando ya no hay luz suficiente (anochece a las ${hhmmDe(s.pone)}).`;
+  return '';
+}
+
+/* ---------- Datos del periodo ---------- */
+async function cargarHorario(desde, hasta) {
+  const [c, d, s, b] = await Promise.all([
+    sb.from('clases').select('*, alumnos(nombre, apellidos)').gte('fecha', desde).lte('fecha', hasta),
+    sb.from('disponibilidad').select('*'),
+    sb.from('dias_sin_clase').select('*').gte('fecha', desde).lte('fecha', hasta),
+    sb.from('clases').select('*, alumnos(nombre, apellidos)').eq('en_banquillo', true)
+  ]);
+  S.hor.clases = c.data || []; S.hor.disp = d.data || []; S.hor.sinClase = s.data || [];
+  S.hor.banquillo = (b.data || []).filter(x => x.en_banquillo && x.estado !== 'cancelada' && !x.firmada_at);
+}
+
+async function vHorarios() {
+  S.hor = S.hor || { fecha: hoyISO(), prof: null };
+  const yo = miProfesor();
+  if (esProfesor()) S.hor.prof = yo?.id;
+  const activos = S.profesores.filter(p => p.activo && (S.seccionSel === 'todas' || !p.seccion_id || p.seccion_id === S.seccionSel || esProfesor()));
+  if (S.sub > 0 && !S.hor.prof) S.hor.prof = yo?.id || activos[0]?.id;
+  const f = S.hor.fecha;
+  const titulo = S.sub === 0 ? new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
+    : S.sub === 1 ? `Semana del ${fmt(lunesDe(f))}` : new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+  cabecera('Horarios', titulo, subTabs(SECS.find(x => x.id === 'horarios').sub, S.sub));
+  if (!S.practicasCargadas) { await cargarPracticas(); S.practicasCargadas = true; }
+  const desde = S.sub === 0 ? f : S.sub === 1 ? lunesDe(f) : lunesDe(f.slice(0, 8) + '01');
+  const hasta = S.sub === 0 ? f : S.sub === 1 ? addDias(lunesDe(f), 6) : addDias(desde, 41);
+  $('#view').innerHTML = '<div class="empty">Cargando horario…</div>';
+  await cargarHorario(desde, hasta);
+  const paso = S.sub === 0 ? 1 : S.sub === 1 ? 7 : 0;
+  const sol = solTarazona(f);
+  $('#view').innerHTML = `
+    <div class="hbar">
+      <div class="hnav"><button id="hAnt">‹</button><button id="hHoy">Hoy</button><button id="hSig">›</button><input type="date" id="hFec" value="${f}"></div>
+      ${esProfesor() ? '' : `<select id="hProf" class="selpill">${S.sub === 0 ? '<option value="">Todos los profesores</option>' : ''}${activos.map(p => `<option value="${p.id}" ${p.id === S.hor.prof ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>`}
+      <span class="hsol">☀ ${hhmmDe(sol.sale)} – ${hhmmDe(sol.pone)} <small>Tarazona</small></span>
+      <span class="hacts"><button class="btn sm ghost" id="hDisp">🕒 Disponibilidad</button>${esProfesor() ? '' : '<button class="btn sm ghost" id="hSin">🚫 Días sin clases</button>'}<button class="btn sm" id="hNew">+ Clase</button></span>
+    </div>
+    <div id="hCuerpo"></div>`;
+  $('#hAnt').onclick = () => { S.hor.fecha = S.sub === 2 ? addDias(f.slice(0, 8) + '01', -1).slice(0, 8) + '01' : addDias(f, -paso); render(); };
+  $('#hSig').onclick = () => { S.hor.fecha = S.sub === 2 ? addDias(f.slice(0, 8) + '28', 7).slice(0, 8) + '01' : addDias(f, paso); render(); };
+  $('#hHoy').onclick = () => { S.hor.fecha = hoyISO(); render(); };
+  $('#hFec').onchange = e => { if (e.target.value) { S.hor.fecha = e.target.value; render(); } };
+  if ($('#hProf')) $('#hProf').onchange = e => { S.hor.prof = e.target.value || null; render(); };
+  $('#hDisp').onclick = () => editorDisponibilidad(S.hor.prof || yo?.id || activos[0]?.id);
+  if ($('#hSin')) $('#hSin').onclick = editorSinClase;
+  $('#hNew').onclick = () => { S.presetClase = { fecha: f, prof: S.hor.prof }; elegirAlumnoClase(); };
+  if (S.sub === 0) return vistaDia(f, S.hor.prof ? activos.filter(p => p.id === S.hor.prof) : activos);
+  if (S.sub === 1) return vistaSemana(f, S.hor.prof);
+  return vistaMes(f, S.hor.prof);
+}
+
+/* ---------- Columnas con la rejilla de horas ---------- */
+function regla() {
+  let h = ''; for (let i = H0; i <= H1; i++) h += `<div class="hr" style="top:${(i - H0) * PXH}px">${String(i).padStart(2, '0')}:00</div>`;
+  return `<div class="hregla" style="height:${(H1 - H0) * PXH}px">${h}</div>`;
+}
+function columna(fecha, profId, cab) {
+  const ds = diaSem(fecha);
+  const sin = S.hor.sinClase.find(x => x.fecha === fecha && (!x.seccion_id || x.seccion_id === S.profesores.find(p => p.id === profId)?.seccion_id));
+  const disp = S.hor.disp.filter(x => x.profesor_id === profId && x.dia_semana === ds && (!x.desde || x.desde <= fecha) && (!x.hasta || x.hasta >= fecha));
+  const cls = S.hor.clases.filter(x => x.profesor_id === profId && x.fecha === fecha && !x.en_banquillo && x.hora_inicio);
+  const y = h => (minutos(h) / 60 - H0) * PXH;
+  const puede = c => !c.firmada_at && c.estado !== 'cancelada' && (!esProfesor() || c.profesor_id === miProfesor()?.id);
+  return `<div class="hcol" data-f="${fecha}" data-p="${profId}" style="height:${(H1 - H0) * PXH}px">
+    ${cab ? `<div class="hcab" style="--pc:${colProf(profId)}">${cab}</div>` : ''}
+    ${disp.map(d => `<div class="hdisp" style="top:${y(d.hora_inicio)}px;height:${y(d.hora_fin) - y(d.hora_inicio)}px">${d.seccion_id ? `<span>${esc(nombreSec(d.seccion_id))}</span>` : ''}</div>`).join('')}
+    ${sin ? `<div class="hsin"><span>🚫 ${esc(sin.motivo || 'Sin clases')}</span></div>` : ''}
+    ${cls.map(c => { const t = y(c.hora_inicio), h = Math.max(18, (c.duracion_min || 45) / 60 * PXH - 2);
+      return `<div class="hcl ${c.estado === 'cancelada' ? 'can' : ''} ${puede(c) ? 'mov' : ''}" ${puede(c) ? 'draggable="true"' : ''} data-cl="${c.id}" style="top:${t}px;height:${h}px;--tc:${COL_TIPO[c.tipo]}">
+        <b>${hhmm(c.hora_inicio)} ${esc(c.alumnos?.nombre || '')} ${esc((c.alumnos?.apellidos || '').split(' ')[0])}</b>
+        <small>${TIPOS_CLASE[c.tipo].split(' ')[0]}${c.vehiculo_id ? ' · ' + esc(matVeh(c.vehiculo_id)) : ''}${c.firmada_at ? ' · ✓' : ''}${c.estado === 'cancelada' ? ' · cancelada' : ''}</small></div>`; }).join('')}
+  </div>`;
+}
+function panelBanquillo() {
+  const b = S.hor.banquillo;
+  return `<div class="banq" id="banq"><div class="bt">🪑 Banquillo <small>${b.length ? 'arrastra una clase al horario para colocarla' : 'arrastra aquí una clase para apartarla'}</small></div>
+    ${b.map(c => `<div class="bcl" draggable="true" data-cl="${c.id}" style="--tc:${COL_TIPO[c.tipo]}"><b>${esc(c.alumnos?.nombre || '')} ${esc((c.alumnos?.apellidos || '').split(' ')[0])}</b><small>${esc(nomProf(c.profesor_id))} · antes ${fmt(c.fecha)}</small></div>`).join('')}</div>`;
+}
+function vistaDia(f, profs) {
+  if (!profs.length) return $('#hCuerpo').innerHTML = '<div class="empty">No hay profesores. Dalos de alta en Ajustes → Profesores.</div>';
+  $('#hCuerpo').innerHTML = `${panelBanquillo()}<div class="hgrid">${regla()}<div class="hcols" style="grid-template-columns:repeat(${profs.length},minmax(150px,1fr))">${profs.map(p => columna(f, p.id, esc(p.nombre))).join('')}</div></div>
+    <div class="hley">${Object.entries(COL_TIPO).map(([k, c]) => `<span><i style="background:${c}"></i>${TIPOS_CLASE[k]}</span>`).join('')}<span><i style="background:#E3F0EF"></i>Disponible</span><span><i style="background:repeating-linear-gradient(45deg,#FDECEA 0 4px,#fff 4px 8px)"></i>Sin clases</span></div>`;
+  enlazarHorario();
+}
+function vistaSemana(f, profId) {
+  const l = lunesDe(f); const dias = [0, 1, 2, 3, 4, 5, 6].map(i => addDias(l, i));
+  $('#hCuerpo').innerHTML = `${panelBanquillo()}<div class="hgrid">${regla()}<div class="hcols" style="grid-template-columns:repeat(7,minmax(120px,1fr))">
+    ${dias.map((d, i) => columna(d, profId, `${DIAS[i].slice(0, 3)} ${d.slice(8)}${d === hoyISO() ? ' · hoy' : ''}`)).join('')}</div></div>`;
+  enlazarHorario();
+}
+function vistaMes(f, profId) {
+  const ini = lunesDe(f.slice(0, 8) + '01'); const mes = f.slice(0, 7);
+  const celdas = []; for (let i = 0; i < 42; i++) celdas.push(addDias(ini, i));
+  $('#hCuerpo').innerHTML = `<div class="hmes">${DIAS.map(d => `<div class="hmd">${d.slice(0, 3)}</div>`).join('')}
+    ${celdas.map(d => { const cs = S.hor.clases.filter(x => x.fecha === d && x.estado !== 'cancelada' && !x.en_banquillo && (!profId || x.profesor_id === profId));
+      const can = S.hor.clases.filter(x => x.fecha === d && x.estado === 'cancelada' && (!profId || x.profesor_id === profId)).length;
+      const sin = S.hor.sinClase.find(x => x.fecha === d);
+      return `<div class="hmc ${d.slice(0, 7) !== mes ? 'fuera' : ''} ${d === hoyISO() ? 'hoy' : ''} ${sin ? 'sin' : ''}" data-dia="${d}"><span>${+d.slice(8)}</span>${cs.length ? `<b>${cs.length}</b><small>clases</small>` : ''}${can ? `<em>${can} canc.</em>` : ''}${sin ? `<small>🚫 ${esc(sin.motivo || '')}</small>` : ''}</div>`; }).join('')}</div>`;
+  document.querySelectorAll('[data-dia]').forEach(c => c.onclick = () => { S.hor.fecha = c.dataset.dia; ir('horarios', 0); });
+}
+
+/* ---------- Tocar, arrastrar y banquillo ---------- */
+function enlazarHorario() {
+  const todas = () => S.hor.clases.concat(S.hor.banquillo);
+  document.querySelectorAll('.hcl, .bcl').forEach(el => {
+    el.onclick = e => { e.stopPropagation(); const c = todas().find(x => x.id === el.dataset.cl); if (c) abrirClaseHorario(c); };
+    el.ondragstart = e => { e.dataTransfer.setData('text/plain', el.dataset.cl); el.classList.add('arr'); };
+    el.ondragend = () => el.classList.remove('arr');
+  });
+  document.querySelectorAll('.hcol').forEach(col => {
+    col.onclick = e => {
+      if (e.target !== col && !e.target.classList.contains('hdisp')) return;
+      const m = Math.round(((e.offsetY + (e.target === col ? 0 : e.target.offsetTop)) / PXH * 60 + H0 * 60) / 15) * 15;
+      S.presetClase = { fecha: col.dataset.f, hora: hhmmDe(m), prof: col.dataset.p }; elegirAlumnoClase();
+    };
+    col.ondragover = e => { e.preventDefault(); col.classList.add('sobre'); };
+    col.ondragleave = () => col.classList.remove('sobre');
+    col.ondrop = async e => {
+      e.preventDefault(); col.classList.remove('sobre');
+      const id = e.dataTransfer.getData('text/plain'); const c = todas().find(x => x.id === id); if (!c) return;
+      const r = col.getBoundingClientRect(); const m = Math.round(((e.clientY - r.top) / PXH * 60 + H0 * 60) / 15) * 15;
+      await moverClase(c, col.dataset.f, col.dataset.p, hhmmDe(m));
+    };
+  });
+  const bq = $('#banq');
+  if (bq) {
+    bq.ondragover = e => { e.preventDefault(); bq.classList.add('sobre'); };
+    bq.ondragleave = () => bq.classList.remove('sobre');
+    bq.ondrop = async e => { e.preventDefault(); bq.classList.remove('sobre'); const id = e.dataTransfer.getData('text/plain');
+      const { error } = await sb.from('clases').update({ en_banquillo: true }).eq('id', id); if (error) return toast('Error: ' + error.message); toast('Clase al banquillo'); render(); };
+  }
+}
+async function moverClase(c, fecha, profId, hora) {
+  if (esProfesor() && profId !== miProfesor()?.id) return toast('Solo puedes mover a tu horario');
+  const ini = minutos(hora), fin = ini + (c.duracion_min || 45);
+  const choca = S.hor.clases.filter(x => x.id !== c.id && x.profesor_id === profId && x.fecha === fecha && !x.en_banquillo && x.estado !== 'cancelada' && x.hora_inicio)
+    .filter(x => { const a = minutos(x.hora_inicio), b = a + (x.duracion_min || 45); return a < fin && ini < b; });
+  const sin = S.hor.sinClase.find(x => x.fecha === fecha);
+  const luz = c.tipo === 'pista' ? avisoLuz(fecha, hora, c.duracion_min) : '';
+  const hacer = async () => {
+    for (const x of choca) { if (x.firmada_at) return toast('Choca con una clase ya firmada'); await sb.from('clases').update({ en_banquillo: true }).eq('id', x.id); }
+    const { error } = await sb.from('clases').update({ fecha, profesor_id: profId, hora_inicio: hora, en_banquillo: false }).eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast(choca.length ? `${choca.map(x => x.alumnos?.nombre).join(', ')} ha pasado al banquillo` : 'Clase movida'); await cargarPracticas(); render();
+  };
+  const avisos = [sin ? `Ese día está marcado sin clases (${esc(sin.motivo || '')}).` : '', luz, choca.length ? `Coincide con ${choca.map(x => esc(x.alumnos?.nombre || '')).join(', ')}, que pasará al banquillo (solo la clase que choca).` : ''].filter(Boolean);
+  if (!avisos.length) return hacer();
+  abrir(`<h3>¿Seguro?</h3><div class="sub">${esc(c.alumnos?.nombre || '')} → ${fmt(fecha)} a las ${hora} con ${esc(nomProf(profId))}</div>
+    ${avisos.map(a => `<div class="aviso" style="margin-top:10px"><div class="tri">!</div><div>${a}</div></div>`).join('')}
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">No</button><button class="btn" id="mvOk">Sí, mover</button></div>`);
+  $('#mvOk').onclick = hacer;
+}
+function abrirClaseHorario(c) {
+  const pr = S.practicas.find(p => p.id === c.practica_id) || { id: c.practica_id, alumno_id: c.alumno_id, permiso_id: null, alumnos: c.alumnos || {} };
+  if (c.firmada_at && esProfesor()) return verClase(c, pr);
+  formClase(pr, c);
+}
+
+/* ---------- Disponibilidad de los profesores ---------- */
+function editorDisponibilidad(profId) {
+  if (!profId) return toast('Primero da de alta a los profesores');
+  const filas = S.hor.disp.filter(x => x.profesor_id === profId).sort((a, b) => a.dia_semana - b.dia_semana || a.hora_inicio.localeCompare(b.hora_inicio));
+  abrir(`<h3>Disponibilidad</h3>
+    ${esProfesor() ? `<div class="sub">${esc(nomProf(profId))}</div>` : `<select id="dProf" style="margin-top:8px">${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === profId ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>`}
+    <div class="sub" style="margin-top:8px">Horas en las que puede dar clase cada semana y dónde tiene que estar. Se ven en verde en el horario.</div>
+    <div style="margin-top:10px">${DIAS.map((d, i) => { const fs = filas.filter(x => x.dia_semana === i + 1);
+      return `<div class="drow"><b>${d}</b><div>${fs.map(x => `<span class="dchip">${hhmm(x.hora_inicio)}–${hhmm(x.hora_fin)}${x.seccion_id ? ' · ' + esc(nombreSec(x.seccion_id)) : ''}<button data-dd="${x.id}">✕</button></span>`).join('') || '<span class="sub">—</span>'}</div></div>`; }).join('')}</div>
+    <div class="paso" style="font-size:14px;margin-top:14px">Añadir horas</div>
+    <div class="chips" id="dDias">${DIAS.map((d, i) => `<label class="chip"><input type="checkbox" value="${i + 1}"><span>${d.slice(0, 2)}</span></label>`).join('')}</div>
+    <div class="row2"><div><label>Desde</label><input id="dIni" type="time" value="09:00"></div><div><label>Hasta</label><input id="dFin" type="time" value="13:30"></div><div><label>Dónde</label><select id="dSec">${optSecciones(S.profesores.find(p => p.id === profId)?.seccion_id)}</select></div></div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button><button class="btn" id="dAdd">Añadir</button></div>`);
+  if ($('#dProf')) $('#dProf').onchange = e => editorDisponibilidad(e.target.value);
+  document.querySelectorAll('[data-dd]').forEach(b => b.onclick = async () => { await sb.from('disponibilidad').delete().eq('id', b.dataset.dd); S.hor.disp = S.hor.disp.filter(x => x.id !== b.dataset.dd); editorDisponibilidad(profId); if (S.sec === 'horarios') vHorarios(); });
+  $('#dAdd').onclick = async () => {
+    const dias = [...document.querySelectorAll('#dDias input:checked')].map(i => +i.value);
+    if (!dias.length) return toast('Marca algún día');
+    if ($('#dIni').value >= $('#dFin').value) return toast('La hora de fin debe ser posterior');
+    const filasN = dias.map(d => ({ centro_id: S.perfil.centro_id, profesor_id: profId, dia_semana: d, hora_inicio: $('#dIni').value, hora_fin: $('#dFin').value, seccion_id: $('#dSec').value || null }));
+    const { data, error } = await sb.from('disponibilidad').insert(filasN).select();
+    if (error) return toast('Error: ' + error.message);
+    S.hor.disp = S.hor.disp.concat(data || []); toast('Disponibilidad guardada'); editorDisponibilidad(profId);
+    if (S.sec === 'horarios') vHorarios();
+  };
+}
+
+/* ---------- Días sin clases ---------- */
+async function editorSinClase() {
+  const { data } = await sb.from('dias_sin_clase').select('*').gte('fecha', addDias(hoyISO(), -30)).order('fecha');
+  abrir(`<h3>Días sin clases</h3><div class="sub">Fiestas, cierres o días en que no se dan clases. Salen rayados en el horario.</div>
+    <div style="margin-top:10px">${(data || []).map(x => `<div class="mrow" style="background:var(--soft)"><div><b>${fmtL(x.fecha)}</b> · ${esc(x.motivo || '')}<div class="sub">${x.seccion_id ? nombreSec(x.seccion_id) : 'Todo el centro'}</div></div><button class="more" data-sd="${x.id}">✕</button></div>`).join('') || '<div class="sub">No hay días marcados.</div>'}</div>
+    <div class="row2"><div><label>Fecha</label><input id="sFec" type="date"></div><div><label>Sección</label><select id="sSec"><option value="">Todo el centro</option>${S.secciones.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('')}</select></div></div>
+    <label>Motivo</label><input id="sMot" placeholder="Ej.: Fiestas de Ólvega">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button><button class="btn" id="sAdd">Añadir</button></div>`);
+  document.querySelectorAll('[data-sd]').forEach(b => b.onclick = async () => { await sb.from('dias_sin_clase').delete().eq('id', b.dataset.sd); editorSinClase(); vHorarios(); });
+  $('#sAdd').onclick = async () => {
+    if (!$('#sFec').value) return toast('Pon la fecha');
+    const { error } = await sb.from('dias_sin_clase').insert({ centro_id: S.perfil.centro_id, fecha: $('#sFec').value, seccion_id: $('#sSec').value || null, motivo: $('#sMot').value.trim() || null });
+    if (error) return toast('Error: ' + error.message);
+    toast('Día marcado'); editorSinClase(); vHorarios();
+  };
+}
+
 
 /* ===================== AJUSTES ===================== */
 const TIPOS_VEH = { coche:'Coche', rigido:'Camión rígido', trailer:'Tráiler / semirremolque', tractora:'Cabeza tractora', moto:'Moto', otro:'Otro' };
