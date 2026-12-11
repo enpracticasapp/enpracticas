@@ -215,6 +215,20 @@ label.btn{text-transform:none;letter-spacing:0;margin:0;font-size:13px;color:var
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:6px;font-size:14px}
 .mrow.click{cursor:pointer}
 .fsub{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 6px}
+
+.tri.sm{display:inline-flex;width:16px;height:14px;font-size:9px;margin-right:6px;vertical-align:1px}
+.cbar{height:7px;border-radius:999px;background:#E3E6E8;margin-top:8px;overflow:hidden}.cbar-in{height:100%;background:var(--c);border-radius:999px}
+.cbar-t{font-size:11.5px;color:var(--mut);margin-top:3px}
+.selpill{width:auto;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;background:var(--soft);border-color:transparent}
+.hora{width:52px;flex:none;font-weight:800;font-size:16px;text-align:center}.hora small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.card.cancel,.mrow.cancel{opacity:.75}.card.cancel .cname,.mrow.cancel b{color:var(--red);text-decoration:line-through}
+.cnum{width:26px;height:26px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
+.pad{position:relative;border:1.5px dashed #B5B9BD;border-radius:14px;background:#fff;height:150px;margin-top:4px}
+.pad canvas{width:100%;height:100%;touch-action:none;display:block;border-radius:14px}
+.pad button{position:absolute;right:8px;top:8px;font-size:12px;color:var(--mut);background:var(--soft);border-radius:999px;padding:4px 10px}
+.firmas{display:flex;gap:10px;margin:12px 0}.firmas div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.firmas img{max-width:100%;height:60px;object-fit:contain}.firmas span{display:block;font-size:11px;color:var(--mut)}
+@media(max-width:999px){.fbox[style*="span 2"]{grid-column:auto!important}}
 </style>
 </head>
 <body>
@@ -303,13 +317,17 @@ const PROX = {
     'Datos con lectura del DNI','Contrato rellenado y firmado en la tablet','Documentos escaneados con el móvil','Reconocimiento médico y tasas'] },
   archivo: { fase:'Fase 3', txt:'Alumnos aprobados y dados de baja, solo para la oficina.', items:[
     'Ficha completa y fichas de la DGT','Facturas y recibís','Borrado automático a los 6 años'] },
+  examenes: { fase:'Fase 6', txt:'Exámenes de cada profesor y de todos, con salidas y examinadores.', items:[
+    'Citaciones por día y turno','Salida propuesta y editable','Examinador por turno','Resultados y estadísticas por examinador'] },
+  listas: { fase:'Fase 6', txt:'Preparar la lista de alumnos que van a examen.', items:[
+    'Elegir alumnos (teórico o práctico)','Checklist: tasas, documentos, reconocimiento, cambio de expediente','Avisos de lo que falta','Lista lista para enviar a la DGT'] },
   estadisticas: { fase:'Fase 8', txt:'Tiempos de espera y reparto entre secciones.', items:[
     'Espera media por permiso','Entradas y salidas por mes','Reparto Ólvega / Ágreda','Alumnos nuevos a sacar tras cada examen'] }
 };
 
 const $ = s => document.querySelector(s);
 const S = { perfil:null, centro:null, secciones:[], permisos:[], cola:[], alumnos:[], profesores:[], vehiculos:[], tarifas:[],
-            sec:'espera', sub:0, ficha:null, buscarArch:'', permisoSel:null, seccionSel:'todas', buscar:'' };
+            sec:'espera', sub:0, ficha:null, buscarArch:'', practicas:[], clases:[], avisos:[], practica:null, practicasCargadas:false, filtroProf:'todos', permisoSel:null, seccionSel:'todas', buscar:'' };
 const ROLES = { admin:'Administración', secretaria:'Secretaría', profesor:'Profesor' };
 
 /* ===================== LOGIN ===================== */
@@ -358,6 +376,7 @@ async function arrancar() {
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
   const h = location.hash.slice(1).split('/');
   if (SECS.some(s => s.id === h[0])) { S.sec = h[0]; S.sub = +h[1] || 0; }
+  if (p.rol === 'profesor' && !['practicas', 'horarios'].includes(S.sec)) { S.sec = 'practicas'; S.sub = 0; }
   await cargar();
   ir(S.sec, S.sub);
   sb.channel('cambios')
@@ -365,6 +384,9 @@ async function arrancar() {
     .on('postgres_changes', { event:'*', schema:'public', table:'alumnos' }, () => cargar().then(render))
     .on('postgres_changes', { event:'*', schema:'public', table:'profesores' }, () => cargar())
     .on('postgres_changes', { event:'*', schema:'public', table:'vehiculos' }, () => cargar())
+    .on('postgres_changes', { event:'*', schema:'public', table:'clases' }, () => cargarPracticas().then(() => { if (S.sec === 'practicas' && !document.querySelector('.ov')) render(); }))
+    .on('postgres_changes', { event:'*', schema:'public', table:'avisos' }, () => cargarPracticas().then(() => { if (S.sec === 'practicas' && !document.querySelector('.ov')) render(); }))
+    .on('postgres_changes', { event:'*', schema:'public', table:'practicas' }, () => cargarPracticas())
     .subscribe();
 }
 
@@ -410,20 +432,21 @@ async function cargar() {
 
 /* ===================== NAVEGACIÓN ===================== */
 function ir(sec, sub = 0) {
-  S.sec = sec; S.sub = sub; S.ficha = null;
+  S.sec = sec; S.sub = sub; S.ficha = null; S.practica = null;
   history.replaceState(null, '', '#' + sec + (sub ? '/' + sub : ''));
   const d = SECS.find(s => s.id === sec);
   document.documentElement.style.setProperty('--c', d.col);
   document.querySelector('meta[name=theme-color]').content = d.col;
 
   // barra lateral (PC)
-  $('#snav').innerHTML = SECS.map(s => `
+  const VIS = secVisibles();
+  $('#snav').innerHTML = VIS.map(s => `
     <div class="sgrp">
       <button class="sh ${s.id === sec ? 'on' : ''}" data-s="${s.id}"><span class="dot" style="background:${s.col}">${I[s.id]}</span>${s.nom}</button>
       ${s.id === sec ? `<div class="ssub">${s.sub.map((x, i) => `<button class="${i === sub ? 'on' : ''}" data-s="${s.id}" data-i="${i}">${x}</button>`).join('')}</div>` : ''}
     </div>`).join('');
   // barra inferior (móvil)
-  $('#bnav').innerHTML = SECS.map(s => `
+  $('#bnav').innerHTML = VIS.map(s => `
     <button class="bi ${s.id === sec ? 'on' : ''}" data-s="${s.id}" style="--bc:${s.col}"><span class="ic">${I[s.id]}</span>${s.nom}</button>`).join('');
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => ir(b.dataset.s, +(b.dataset.i || 0)));
   marcarAvisos();
@@ -431,6 +454,10 @@ function ir(sec, sub = 0) {
   render();
 }
 
+function secVisibles() {
+  if (S.perfil?.rol !== 'profesor') return SECS;
+  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos'] } : s);
+}
 function cabecera(titulo, sub, tabs) {
   $('#hTitle').textContent = titulo;
   $('#hSub').textContent = sub || '';
@@ -887,10 +914,374 @@ function vEspera() {
 }
 
 /* ===================== PRÁCTICAS / HORARIOS ===================== */
-function vPracticas() {
-  cabecera('Prácticas', 'Alumnos en prácticas y exámenes', subTabs(SECS[2].sub, S.sub));
-  $('#view').innerHTML = proximamente('practicas');
+/* ===================== PRÁCTICAS ===================== */
+const TIPOS_CLASE = { circulacion:'Circulación', pista:'Pista (destreza)', teorica:'Teórica', examen:'Examen' };
+const MOTIVOS_CANCEL = ['Cancela el alumno', 'No se presenta', 'Error de administración', 'Avería del vehículo', 'Otros'];
+const esProfesor = () => S.perfil?.rol === 'profesor';
+const miProfesor = () => S.profesores.find(p => p.perfil_id === S.perfil?.id);
+const nomProf = id => S.profesores.find(p => p.id === id)?.nombre || '';
+const colProf = id => S.profesores.find(p => p.id === id)?.color || '#9AA0A5';
+const matVeh = id => S.vehiculos.find(v => v.id === id)?.matricula || '';
+const horaFin = (h, min) => { if (!h) return ''; const [a, b] = h.split(':').map(Number); const t = a * 60 + b + (min || 45); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const hhmm = h => (h || '').slice(0, 5);
+const dadas = pid => S.clases.filter(c => c.practica_id === pid && c.estado === 'dada' && c.tipo !== 'examen').length;
+
+async function cargarPracticas() {
+  const [p, c, a] = await Promise.all([
+    sb.from('practicas').select('*, alumnos(nombre, apellidos, telefono, dni)').in('estado', ['en_curso', 'pausado']).order('fecha_inicio'),
+    sb.from('clases').select('id, practica_id, alumno_id, profesor_id, vehiculo_id, fecha, hora_inicio, duracion_min, tipo, estado, firmada_at, km_fin'),
+    sb.from('avisos').select('*').eq('activo', true).order('created_at', { ascending: false })
+  ]);
+  S.practicas = p.data || []; S.clases = c.data || []; S.avisos = a.data || [];
 }
+const avisosDe = alumnoId => S.avisos.filter(a => a.alumno_id === alumnoId);
+const triangulo = n => n ? `<span class="tri sm" title="Aviso de la oficina">!</span>` : '';
+
+function barraClases(pr) {
+  const d = dadas(pr.id), e = pr.clases_estimadas;
+  const pct = e ? Math.min(100, Math.round(d / e * 100)) : 0;
+  return `<div class="cbar"><div class="cbar-in" style="width:${e ? pct : 0}%"></div></div><div class="cbar-t">${d}${e ? ' de ' + e : ''} clases</div>`;
+}
+
+async function vPracticas() {
+  const subs = esProfesor() ? ['Hoy', 'Mis alumnos'] : SECS[2].sub;
+  cabecera(esProfesor() ? 'Mis prácticas' : 'Prácticas', esProfesor() ? (miProfesor()?.nombre || S.perfil.nombre) : 'Alumnos en prácticas', subTabs(subs, S.sub));
+  if (!S.practicasCargadas) { $('#view').innerHTML = '<div class="empty">Cargando…</div>'; await cargarPracticas(); S.practicasCargadas = true; }
+  if (S.practica) return fichaPractica(S.practica);
+  if (esProfesor()) {
+    if (!miProfesor()) return $('#view').innerHTML = '<div class="empty">Tu usuario aún no está unido a ningún profesor. Pide a la oficina que te dé usuario desde Ajustes → Profesores.</div>';
+    return S.sub === 0 ? vHoyProfesor() : listaPracticas(true);
+  }
+  if (S.sub === 0) return listaPracticas(false);
+  $('#view').innerHTML = proximamente(S.sub === 1 ? 'examenes' : 'listas');
+}
+function abrirPractica(id) { S.practica = id; $('#main').scrollTop = 0; render(); }
+
+/* ---------- Lista de alumnos en prácticas ---------- */
+function listaPracticas(soloMios) {
+  const yo = miProfesor()?.id;
+  const filtroP = S.filtroProf || 'todos';
+  let lista = S.practicas.filter(filtroSec);
+  if (soloMios) lista = lista.filter(p => p.profesor_id === yo || S.clases.some(c => c.practica_id === p.id && c.profesor_id === yo));
+  else if (filtroP === 'sin') lista = lista.filter(p => !p.profesor_id);
+  else if (filtroP !== 'todos') lista = lista.filter(p => p.profesor_id === filtroP);
+  const hace7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const sinClase = p => !S.clases.some(c => c.practica_id === p.id && c.estado !== 'cancelada' && c.fecha >= hace7);
+
+  let html = '';
+  if (!soloMios) html += `
+    <div class="stats"><div class="stat"><b>${lista.length}</b><span>En prácticas</span></div>
+      <div class="stat"><b>${S.practicas.filter(p => !p.profesor_id).length}</b><span>Sin profesor</span></div>
+      <div class="stat"><b>${lista.filter(sinClase).length}</b><span>Sin clase en 7 días</span></div></div>
+    <div class="lhead"><select id="fProf" class="selpill"><option value="todos">Todos los profesores</option><option value="sin" ${filtroP === 'sin' ? 'selected' : ''}>Sin profesor</option>
+      ${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === filtroP ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></div>`;
+  html += S.permisos.map(per => {
+    const ps = lista.filter(p => p.permiso_id === per.id);
+    if (!ps.length) return '';
+    return `<div class="sect">${esc(per.nombre)} (${ps.length})</div><div class="lista2">${ps.map(p => {
+      const a = p.alumnos || {};
+      return `<div class="card click" data-pr="${p.id}"><div class="pos" style="background:${colProf(p.profesor_id)}">${esc(iniciales(a.nombre + ' ' + (a.apellidos || '')))}</div>
+        <div class="cinfo"><div class="cname">${triangulo(avisosDe(p.alumno_id).length)}${esc(a.nombre)} ${esc(a.apellidos)}</div>
+        <div class="pills">${p.profesor_id ? `<span class="pill">${esc(nomProf(p.profesor_id))}</span>` : '<span class="pill no">Sin profesor</span>'}
+        ${p.fase ? `<span class="pill">${p.fase === 'pista' ? 'Pista' : 'Circulación'}</span>` : ''}${p.estado === 'pausado' ? '<span class="pill ad">En pausa</span>' : ''}
+        ${sinClase(p) && p.estado === 'en_curso' ? '<span class="pill no">Sin clase 7 días</span>' : ''}</div>${barraClases(p)}</div><span class="chev">›</span></div>`;
+    }).join('')}</div>`;
+  }).join('') || '<div class="empty">No hay alumnos en prácticas. Salen de la lista de espera con «Pasa a prácticas».</div>';
+  $('#view').innerHTML = html;
+  if ($('#fProf')) $('#fProf').onchange = e => { S.filtroProf = e.target.value; render(); };
+  document.querySelectorAll('[data-pr]').forEach(c => c.onclick = () => abrirPractica(c.dataset.pr));
+}
+
+/* ---------- Hoy (profesor) ---------- */
+function vHoyProfesor() {
+  const yo = miProfesor().id; const hoy = hoyISO();
+  const mias = S.clases.filter(c => c.profesor_id === yo && c.fecha === hoy).sort((a, b) => (a.hora_inicio || '').localeCompare(b.hora_inicio || ''));
+  const misAvisos = S.avisos.filter(a => (a.profesor_id === yo || !a.profesor_id) && !a.visto_at);
+  const alumnoDe = c => S.practicas.find(p => p.id === c.practica_id)?.alumnos || {};
+  $('#view').innerHTML = `
+    ${misAvisos.map(a => `<div class="aviso"><div class="tri">!</div><div style="flex:1"><b>${esc(nombreAlumno(a.alumno_id))}</b> · ${esc(a.texto)}</div><button class="btn sm ghost" data-visto="${a.id}">Visto</button></div>`).join('')}
+    <div class="lhead"><div class="sect" style="margin:0">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</div><button class="btn sm" id="hNew">+ Crear clase</button></div>
+    ${mias.length ? mias.map(c => { const a = alumnoDe(c); return `
+      <div class="card click ${c.estado === 'cancelada' ? 'cancel' : ''}" data-cl="${c.id}"><div class="hora">${hhmm(c.hora_inicio) || '—'}<small>${horaFin(c.hora_inicio, c.duracion_min)}</small></div>
+      <div class="cinfo"><div class="cname">${triangulo(avisosDe(c.alumno_id).length)}${esc(a.nombre)} ${esc(a.apellidos)}</div>
+      <div class="pills"><span class="pill">${TIPOS_CLASE[c.tipo]}</span>${c.vehiculo_id ? `<span class="pill">${esc(matVeh(c.vehiculo_id))}</span>` : ''}${estadoClase(c)}</div></div><span class="chev">›</span></div>`; }).join('')
+      : '<div class="empty">Hoy no tienes clases apuntadas.<br>Pulsa «+ Crear clase».</div>'}`;
+  document.querySelectorAll('[data-visto]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ visto_at: new Date().toISOString() }).eq('id', b.dataset.visto); await cargarPracticas(); render(); });
+  document.querySelectorAll('[data-cl]').forEach(c => c.onclick = () => abrirClase(c.dataset.cl));
+  $('#hNew').onclick = () => elegirAlumnoClase();
+}
+const nombreAlumno = id => { const p = S.practicas.find(x => x.alumno_id === id); const a = p?.alumnos || S.alumnos.find(x => x.id === id) || {}; return `${a.nombre || ''} ${a.apellidos || ''}`.trim(); };
+const estadoClase = c => c.estado === 'cancelada' ? '<span class="pill no">Cancelada</span>' : c.firmada_at ? '<span class="pill ok">✓ Firmada</span>' : '<span class="pill ad">Sin firmar</span>';
+
+function elegirAlumnoClase() {
+  const yo = miProfesor()?.id;
+  const lista = S.practicas.filter(p => !esProfesor() || p.profesor_id === yo || true);
+  abrir(`<h3>Crear clase</h3><div class="sub">Busca al alumno por su nombre</div>
+    <div class="search" style="margin-top:12px">${I.lupa}<input id="bAl" placeholder="Escribe parte del nombre"></div><div id="bRes"></div>`);
+  const pinta = () => {
+    const q = $('#bAl').value.toLowerCase();
+    const r = lista.filter(p => !q || `${p.alumnos?.nombre} ${p.alumnos?.apellidos}`.toLowerCase().includes(q)).slice(0, 12);
+    $('#bRes').innerHTML = r.map(p => `<div class="mrow click" data-p="${p.id}"><div><b>${esc(p.alumnos?.nombre)} ${esc(p.alumnos?.apellidos)}</b><div class="sub">${codPer(p.permiso_id)}${p.profesor_id ? ' · ' + esc(nomProf(p.profesor_id)) : ''}</div></div><span class="chev">›</span></div>`).join('') || '<div class="sub">Nadie coincide</div>';
+    document.querySelectorAll('#bRes [data-p]').forEach(x => x.onclick = () => formClase(S.practicas.find(p => p.id === x.dataset.p)));
+  };
+  $('#bAl').oninput = pinta; pinta(); $('#bAl').focus();
+}
+
+/* ---------- Ficha de prácticas de un alumno ---------- */
+async function fichaPractica(id) {
+  const pr = S.practicas.find(p => p.id === id);
+  if (!pr) { S.practica = null; return render(); }
+  const { data: cl } = await sb.from('clases').select('*').eq('practica_id', id).order('fecha').order('hora_inicio');
+  const clases = cl || []; const a = pr.alumnos || {}; const tel = telLimpio(a.telefono);
+  const avisos = avisosDe(pr.alumno_id);
+  const ofi = !esProfesor();
+  let n = 0;
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="pBack">‹ ${esProfesor() ? 'Mis alumnos' : 'Prácticas'}</button>
+      <span style="display:flex;gap:8px">${tel ? `<a class="btn sm ghost" href="tel:${tel}">📞</a><a class="btn sm ghost" target="_blank" href="https://wa.me/34${tel.slice(-9)}">💬</a>` : ''}<button class="btn sm ghost" id="pDgt">📄 Ficha DGT</button></span></div>
+    <div class="fhead"><div class="fav">${esc(iniciales(a.nombre + ' ' + (a.apellidos || '')))}</div>
+      <div><h2>${esc(a.nombre)} ${esc(a.apellidos)}</h2><div class="pills"><span class="pill es">${codPer(pr.permiso_id)}</span>
+      ${pr.fase ? `<span class="pill">${pr.fase === 'pista' ? 'Pista' : 'Circulación'}</span>` : ''}<span class="pill">Desde ${fmt(pr.fecha_inicio)}</span>${pr.estado === 'pausado' ? '<span class="pill ad">En pausa</span>' : ''}</div></div></div>
+    ${avisos.map(v => `<div class="aviso"><div class="tri">!</div><div style="flex:1">${esc(v.texto)}<div class="sub" style="color:inherit;opacity:.7">${fmt(v.created_at)}${v.visto_at ? ' · visto' : ''}</div></div>${ofi ? `<button class="btn sm ghost" data-qav="${v.id}">Quitar</button>` : (!v.visto_at ? `<button class="btn sm ghost" data-visto="${v.id}">Visto</button>` : '')}</div>`).join('')}
+    <div class="fgrid">
+      <section class="fbox"><div class="fbt"><h3>Seguimiento</h3></div>
+        <label>Profesor</label><select id="pProf" ${ofi ? '' : 'disabled'}><option value="">— Sin asignar —</option>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === pr.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>
+        <label>Clases estimadas para el examen</label><input id="pEst" type="number" min="0" value="${pr.clases_estimadas ?? ''}" placeholder="Ej.: 25">
+        <div style="margin-top:12px">${barraClases(pr)}</div>
+        <label>Notas</label><textarea id="pNot" rows="2">${esc(pr.notas)}</textarea>
+        <div class="btns" style="margin-top:12px"><button class="btn sm" id="pSave">Guardar</button></div>
+        ${ofi ? `<div class="acts" style="margin-top:14px"><button class="act" id="pAviso">🔺 Nota para el profesor<small>Le sale con triángulo rojo en sus clases</small></button>
+          <button class="act" id="pEstado">⋯ Aprobado, pausa o baja</button></div>` : ''}</section>
+      <section class="fbox" style="grid-column:span 2"><div class="fbt"><h3>Clases</h3><button class="btn sm" id="pNew">+ Clase</button></div>
+        ${clases.length ? `<div class="tclases">${clases.map(c => {
+          const num = c.estado === 'dada' && c.tipo !== 'examen' ? ++n : '';
+          return `<div class="mrow click ${c.estado === 'cancelada' ? 'cancel' : ''}" data-cl="${c.id}"><div class="cnum">${num}</div><div style="flex:1">
+            <b>${fmt(c.fecha)}</b> · ${hhmm(c.hora_inicio)}${c.hora_inicio ? '–' + horaFin(c.hora_inicio, c.duracion_min) : ''} <span class="sub">${esc(nomProf(c.profesor_id))}</span>
+            <div class="pills"><span class="pill">${TIPOS_CLASE[c.tipo]}</span>${c.vehiculo_id ? `<span class="pill">${esc(matVeh(c.vehiculo_id))}</span>` : ''}${estadoClase(c)}${c.motivo_cancelacion ? `<span class="pill">${esc(c.motivo_cancelacion)}</span>` : ''}${c.editada_oficina ? '<span class="pill ad">Corregida por la oficina</span>' : ''}</div>
+            ${c.ejercicios ? `<div class="sub">${esc(c.ejercicios)}</div>` : ''}</div><span class="chev">›</span></div>`;
+        }).join('')}</div>` : '<div class="sub">Todavía no hay clases.</div>'}</section>
+    </div>`;
+  $('#pBack').onclick = () => { S.practica = null; render(); };
+  $('#pDgt').onclick = () => fichaDGT(pr, clases);
+  $('#pNew').onclick = () => formClase(pr);
+  $('#pSave').onclick = async () => {
+    const d = { clases_estimadas: $('#pEst').value ? +$('#pEst').value : null, notas: $('#pNot').value.trim() || null };
+    if (ofi) d.profesor_id = $('#pProf').value || null;
+    const { error } = await sb.from('practicas').update(d).eq('id', pr.id);
+    if (error) return toast('Error: ' + error.message);
+    toast('Guardado'); await cargarPracticas(); fichaPractica(pr.id);
+  };
+  document.querySelectorAll('[data-cl]').forEach(r => r.onclick = () => abrirClase(r.dataset.cl, clases));
+  document.querySelectorAll('[data-visto]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ visto_at: new Date().toISOString() }).eq('id', b.dataset.visto); await cargarPracticas(); fichaPractica(pr.id); });
+  document.querySelectorAll('[data-qav]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ activo: false }).eq('id', b.dataset.qav); await cargarPracticas(); fichaPractica(pr.id); });
+  if ($('#pAviso')) $('#pAviso').onclick = () => {
+    abrir(`<h3>Nota para el profesor</h3><div class="sub">${esc(a.nombre)} · se verá con un triángulo rojo en todas sus clases hasta que la quites</div>
+      <label>Nota</label><textarea id="avT" rows="3" placeholder="Ej.: recogerle en el trabajo, polígono de Ólvega"></textarea>
+      <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="avOk">Guardar</button></div>`);
+    $('#avOk').onclick = async () => {
+      if (!$('#avT').value.trim()) return toast('Escribe la nota');
+      const { error } = await sb.from('avisos').insert({ centro_id: S.perfil.centro_id, alumno_id: pr.alumno_id, profesor_id: pr.profesor_id, texto: $('#avT').value.trim() });
+      if (error) return toast('Error: ' + error.message);
+      cerrar(); toast('Nota guardada'); await cargarPracticas(); fichaPractica(pr.id);
+    };
+  };
+  if ($('#pEstado')) $('#pEstado').onclick = () => {
+    abrir(`<h3>${esc(a.nombre)}</h3><div class="acts">
+      <button class="act" data-e="aprobado">🎉 Ha aprobado el práctico</button>
+      <button class="act" data-e="${pr.estado === 'pausado' ? 'en_curso' : 'pausado'}">${pr.estado === 'pausado' ? '▶︎ Reanudar las prácticas' : '⏸ Pausar las prácticas'}</button>
+      <button class="act dan" data-e="baja">✕ Deja las prácticas</button></div><div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+    document.querySelectorAll('[data-e]').forEach(b => b.onclick = async () => {
+      const e = b.dataset.e; const fin = ['aprobado', 'baja'].includes(e);
+      const { error } = await sb.from('practicas').update({ estado: e, fecha_fin: fin ? hoyISO() : null }).eq('id', pr.id);
+      if (error) return toast('Error: ' + error.message);
+      if (e === 'aprobado') await sb.from('matriculas').update({ estado: 'aprobado', fecha_fin: hoyISO() }).eq('alumno_id', pr.alumno_id).eq('permiso_id', pr.permiso_id).eq('estado', 'activa');
+      cerrar(); toast(e === 'aprobado' ? '¡Enhorabuena!' : 'Guardado'); await cargarPracticas();
+      if (fin) { S.practica = null; render(); } else fichaPractica(pr.id);
+    });
+  };
+}
+
+/* ---------- Clase: crear, editar, firmar, cancelar ---------- */
+async function abrirClase(id, lista) {
+  let c = (lista || []).find(x => x.id === id);
+  if (!c) { const { data } = await sb.from('clases').select('*').eq('id', id).single(); c = data; }
+  if (!c) return;
+  const pr = S.practicas.find(p => p.id === c.practica_id) || { id: c.practica_id, alumno_id: c.alumno_id, permiso_id: null, alumnos: {} };
+  if (c.firmada_at && esProfesor()) return verClase(c, pr);
+  formClase(pr, c);
+}
+function verClase(c, pr) {
+  abrir(`<h3>Clase del ${fmt(c.fecha)}</h3><div class="sub">${esc(pr.alumnos?.nombre)} · ${hhmm(c.hora_inicio)}–${horaFin(c.hora_inicio, c.duracion_min)} · ${TIPOS_CLASE[c.tipo]}</div>
+    <div class="datos" style="margin-top:12px">${c.ejercicios ? `<div class="dato"><span>Ejercicios</span><b>${esc(c.ejercicios)}</b></div>` : ''}${c.observaciones ? `<div class="dato"><span>Observaciones</span><b>${esc(c.observaciones)}</b></div>` : ''}
+    ${c.km_inicio ? `<div class="dato"><span>Km</span><b>${c.km_inicio} → ${c.km_fin || ''}</b></div>` : ''}</div>
+    <div class="firmas">${c.firma_profesor ? `<div><img src="${c.firma_profesor}"><span>Profesor</span></div>` : ''}${c.firma_alumno ? `<div><img src="${c.firma_alumno}"><span>Alumno</span></div>` : ''}</div>
+    <div class="sub">🔒 Firmada. Solo la oficina puede corregirla.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+}
+
+function formClase(pr, c) {
+  const nueva = !c;
+  const yo = miProfesor();
+  const per = S.permisos.find(p => p.id === pr.permiso_id);
+  c = c || { fecha: hoyISO(), hora_inicio: '', duracion_min: 45, tipo: pr.fase === 'pista' ? 'pista' : 'circulacion', profesor_id: esProfesor() ? yo?.id : (pr.profesor_id || ''), vehiculo_id: '', km_inicio: '', km_fin: '', ejercicios: '', observaciones: '' };
+  if (nueva) {
+    const vh = S.vehiculos.find(v => v.activo && v.profesor_id === c.profesor_id && (!per || (v.permisos || []).includes(per.codigo))) || S.vehiculos.find(v => v.activo && per && (v.permisos || []).includes(per.codigo));
+    c.vehiculo_id = vh?.id || '';
+  }
+  const firmada = !!c.firmada_at;
+  const ejerciciosPrevios = [...new Set(S.clases.filter(x => x.practica_id === pr.id).map(x => x.ejercicios).filter(Boolean))];
+  abrir(`<h3>${nueva ? 'Nueva clase' : 'Clase del ' + fmt(c.fecha)}</h3><div class="sub">${esc(pr.alumnos?.nombre)} ${esc(pr.alumnos?.apellidos)}${per ? ' · ' + esc(per.codigo) : ''}</div>
+    ${firmada ? '<div class="aviso" style="margin-top:10px;background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Clase ya firmada. Si la cambias quedará registrado que la ha corregido la oficina.</div></div>' : ''}
+    ${avisosDe(pr.alumno_id).map(v => `<div class="aviso" style="margin-top:10px"><div class="tri">!</div><div>${esc(v.texto)}</div></div>`).join('')}
+    <div class="row2"><div><label>Fecha</label><input id="cFec" type="date" value="${c.fecha}"></div><div><label>Hora</label><input id="cHor" type="time" value="${hhmm(c.hora_inicio)}"></div></div>
+    <div class="row2"><div><label>Duración</label><select id="cDur">${[45, 90, 60, 30].map(m => `<option value="${m}" ${m === c.duracion_min ? 'selected' : ''}>${m} min</option>`).join('')}</select></div>
+      <div><label>Tipo</label><select id="cTip">${Object.entries(TIPOS_CLASE).map(([k, t]) => `<option value="${k}" ${k === c.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    <div class="row2"><div><label>Profesor</label><select id="cPro" ${esProfesor() ? 'disabled' : ''}>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === c.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></div>
+      <div><label>Vehículo</label><select id="cVeh"><option value="">—</option>${S.vehiculos.filter(v => v.activo).map(v => `<option value="${v.id}" ${v.id === c.vehiculo_id ? 'selected' : ''}>${esc(v.matricula)}</option>`).join('')}</select></div></div>
+    <div class="row2"><div><label>Km al empezar</label><input id="cKi" type="number" value="${c.km_inicio ?? ''}"></div><div><label>Km al acabar</label><input id="cKf" type="number" value="${c.km_fin ?? ''}"></div></div>
+    <label>Ejercicios / recorrido</label><input id="cEje" list="lEje" value="${esc(c.ejercicios)}" placeholder="Ej.: Polígono Tarazona, rotondas"><datalist id="lEje">${ejerciciosPrevios.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
+    <label>Observaciones (por dónde lo hemos dejado)</label><textarea id="cObs" rows="2">${esc(c.observaciones)}</textarea>
+    <div class="btns">${nueva ? '<button class="btn ghost" onclick="cerrar()">Cancelar</button>' : (c.estado !== 'cancelada' ? '<button class="btn ghost" id="cCan" style="color:var(--red)">Cancelar clase</button>' : '<button class="btn ghost" id="cDel" style="color:var(--red)">Borrar</button>')}
+      <button class="btn ghost" id="cGua">Guardar</button></div>
+    ${c.estado !== 'cancelada' && !firmada ? '<button class="btn full" id="cFir">✍️ Guardar y firmar</button>' : ''}`);
+  const kmVeh = () => {
+    if (!nueva || $('#cKi').value) return;
+    const ult = S.clases.filter(x => x.vehiculo_id === $('#cVeh').value && x.km_fin).sort((a, b) => (b.fecha + (b.hora_inicio || '')).localeCompare(a.fecha + (a.hora_inicio || '')))[0];
+    const v = S.vehiculos.find(x => x.id === $('#cVeh').value);
+    $('#cKi').value = ult?.km_fin || v?.km || '';
+  };
+  $('#cVeh').onchange = () => { $('#cKi').value = ''; kmVeh(); }; kmVeh();
+  $('#cDur').onchange = () => { if (+$('#cDur').value === 90 && !$('#cHor').value) toast('Recuerda: 90 min cuentan como 2 clases'); };
+  const datos = () => ({
+    centro_id: S.perfil.centro_id, practica_id: pr.id, alumno_id: pr.alumno_id,
+    profesor_id: esProfesor() ? yo?.id : ($('#cPro').value || null), vehiculo_id: $('#cVeh').value || null,
+    fecha: $('#cFec').value, hora_inicio: $('#cHor').value || null, duracion_min: +$('#cDur').value, tipo: $('#cTip').value,
+    km_inicio: $('#cKi').value ? +$('#cKi').value : null, km_fin: $('#cKf').value ? +$('#cKf').value : null,
+    ejercicios: $('#cEje').value.trim() || null, observaciones: $('#cObs').value.trim() || null
+  });
+  const guardarC = async () => {
+    if (!$('#cFec').value) { toast('Falta la fecha'); return null; }
+    const d = datos();
+    const q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single();
+    const { data, error } = await q;
+    if (error) { toast('Error: ' + error.message); return null; }
+    if (d.km_fin && d.vehiculo_id) await sb.from('vehiculos').update({ km: d.km_fin }).eq('id', d.vehiculo_id);
+    return data;
+  };
+  $('#cGua').onclick = async () => { if (await guardarC()) { cerrar(); toast('Clase guardada'); await cargarPracticas(); render(); } };
+  if ($('#cFir')) $('#cFir').onclick = async () => { const g = await guardarC(); if (g) firmarClase(g, pr); };
+  if ($('#cCan')) $('#cCan').onclick = () => cancelarClase(c, pr);
+  if ($('#cDel')) $('#cDel').onclick = () => confirmar('¿Borrar esta clase?', 'Solo si no hay que cobrarla ni contarla.', async () => {
+    const { error } = await sb.from('clases').delete().eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Clase borrada'); await cargarPracticas(); render();
+  });
+}
+
+function cancelarClase(c, pr) {
+  abrir(`<h3>Cancelar la clase</h3><div class="sub">${fmt(c.fecha)} · ${esc(pr.alumnos?.nombre)}</div>
+    <div class="acts">${MOTIVOS_CANCEL.map(m => `<label class="chk"><input type="radio" name="mot" value="${m}"> ${m}</label>`).join('')}</div>
+    <input id="mOtro" class="hidden" placeholder="Explica el motivo" style="margin-top:8px">
+    <div class="sub" style="margin-top:10px">Contará como clase para el profesor, pero no se le cobrará al alumno.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Volver</button><button class="btn" id="mOk" style="background:var(--red)">Cancelar clase</button></div>`);
+  document.querySelectorAll('[name=mot]').forEach(r => r.onchange = () => $('#mOtro').classList.toggle('hidden', r.value !== 'Otros'));
+  $('#mOk').onclick = async () => {
+    const m = document.querySelector('[name=mot]:checked')?.value;
+    if (!m) return toast('Elige un motivo');
+    const motivo = m === 'Otros' ? ('Otros: ' + $('#mOtro').value.trim()) : m;
+    const { error } = await sb.from('clases').update({ estado: 'cancelada', motivo_cancelacion: motivo, cobrable: false }).eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Clase cancelada'); await cargarPracticas(); render();
+  };
+}
+
+/* ---------- Firma en pantalla ---------- */
+function padFirma(canvas) {
+  const ctx = canvas.getContext('2d'); let dib = false, vacio = true, last = null;
+  const ajustar = () => { const r = canvas.getBoundingClientRect(); canvas.width = r.width * 2; canvas.height = r.height * 2; ctx.scale(2, 2); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#14181B'; };
+  ajustar();
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  canvas.onpointerdown = e => { dib = true; last = pos(e); canvas.setPointerCapture(e.pointerId); e.preventDefault(); };
+  canvas.onpointermove = e => { if (!dib) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; vacio = false; e.preventDefault(); };
+  canvas.onpointerup = canvas.onpointercancel = () => { dib = false; };
+  return {
+    vacio: () => vacio,
+    borrar: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); vacio = true; },
+    imagen: () => { const o = document.createElement('canvas'); o.width = 360; o.height = Math.round(360 * canvas.height / canvas.width); o.getContext('2d').drawImage(canvas, 0, 0, o.width, o.height); return o.toDataURL('image/png'); }
+  };
+}
+
+function firmarClase(c, pr) {
+  const prof = S.profesores.find(p => p.id === c.profesor_id);
+  const necesitaProf = !prof?.firma;
+  abrir(`<h3>Firmar la clase</h3><div class="sub">${fmt(c.fecha)} · ${hhmm(c.hora_inicio)}${c.hora_inicio ? '–' + horaFin(c.hora_inicio, c.duracion_min) : ''} · ${TIPOS_CLASE[c.tipo]} · ${esc(matVeh(c.vehiculo_id))}</div>
+    ${necesitaProf ? `<label>Firma del profesor · ${esc(prof?.nombre || '')}</label><div class="pad"><canvas id="fPro"></canvas><button id="bPro">Borrar</button></div>
+      <div class="sub">Se guarda una vez y luego se pone sola en todas sus clases.</div>`
+      : `<label>Profesor</label><div class="firmas" style="margin:0"><div><img src="${prof.firma}"><span>${esc(prof.nombre)}</span></div></div>`}
+    <label>Firma del alumno · ${esc(pr.alumnos?.nombre)} ${esc(pr.alumnos?.apellidos)}</label>
+    <div class="pad"><canvas id="fAl"></canvas><button id="bAl">Borrar</button></div>
+    <div class="sub">La firma del alumno se hace en cada clase; no se guarda para reutilizarla.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Más tarde</button><button class="btn" id="fOk">Confirmar firma</button></div>`);
+  const pa = padFirma($('#fAl')); $('#bAl').onclick = pa.borrar;
+  let pp = null; if (necesitaProf) { pp = padFirma($('#fPro')); $('#bPro').onclick = pp.borrar; }
+  $('#fOk').onclick = async () => {
+    if (pp && pp.vacio()) return toast('Falta la firma del profesor');
+    if (pa.vacio()) return toast('Falta la firma del alumno');
+    let firmaProf = prof?.firma;
+    if (pp) { firmaProf = pp.imagen(); await sb.from('profesores').update({ firma: firmaProf }).eq('id', prof.id); }
+    const { error } = await sb.from('clases').update({ firma_alumno: pa.imagen(), firma_profesor: firmaProf, firmada_at: new Date().toISOString(), estado: 'dada' }).eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Clase firmada ✓'); await cargar(); await cargarPracticas(); render();
+  };
+}
+
+/* ---------- Ficha oficial DGT (para ver e imprimir) ---------- */
+async function fichaDGT(pr, clasesPre) {
+  const clases = clasesPre || (await sb.from('clases').select('*').eq('practica_id', pr.id).order('fecha')).data || [];
+  const { data: al } = await sb.from('alumnos').select('*').eq('id', pr.alumno_id).single();
+  const per = S.permisos.find(p => p.id === pr.permiso_id);
+  const validas = clases.filter(c => c.estado === 'dada' && c.tipo !== 'examen' && c.tipo !== 'teorica');
+  const profesores = [...new Set(validas.map(c => c.profesor_id).filter(Boolean))].map(nomProf);
+  const grupos = per?.profesional ? [['pista', 'Formación de destreza (pista)'], ['circulacion', 'Formación en circulación']] : [[null, 'Formación práctica']];
+  const tabla = (tipo, titulo) => {
+    const filas = validas.filter(c => !tipo || c.tipo === tipo);
+    return `<h2>${titulo}</h2><table><thead><tr><th>Nº</th><th>Fecha</th><th>Hora inicio</th><th>Hora fin</th><th>Tipo</th><th>Vehículo</th><th>Profesor</th><th>Ejercicios realizados</th><th>Observaciones</th><th>Firma profesor</th><th>Firma alumno</th></tr></thead><tbody>
+      ${filas.map((c, i) => `<tr><td>${i + 1}</td><td>${fmt(c.fecha)}</td><td>${hhmm(c.hora_inicio)}</td><td>${horaFin(c.hora_inicio, c.duracion_min)}</td><td>${c.tipo === 'pista' ? 'D' : 'C'}</td><td>${esc(matVeh(c.vehiculo_id))}</td><td>${esc(nomProf(c.profesor_id))}</td><td>${esc(c.ejercicios || '')}</td><td>${esc(c.observaciones || '')}</td>
+        <td class="fi">${c.firma_profesor ? `<img src="${c.firma_profesor}">` : ''}</td><td class="fi">${c.firma_alumno ? `<img src="${c.firma_alumno}">` : ''}</td></tr>`).join('') || '<tr><td colspan="11" style="text-align:center;color:#888;padding:14px">Sin clases firmadas</td></tr>'}</tbody></table>`;
+  };
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Ficha de formación práctica · ${esc(al?.nombre)} ${esc(al?.apellidos)}</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:24px;font-size:11px}h1{font-size:16px;margin:0 0 4px;text-transform:uppercase}h2{font-size:12.5px;margin:18px 0 6px;text-transform:uppercase}
+  .cab{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #333;margin-top:10px}.cab div{padding:6px 8px;border:1px solid #333}.cab span{display:block;font-size:9px;color:#555;text-transform:uppercase}
+  table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:4px 5px;vertical-align:middle}th{background:#eee;font-size:9.5px;text-transform:uppercase}tr{page-break-inside:avoid}
+  td.fi{width:90px;height:38px;padding:1px}td.fi img{max-width:88px;max-height:36px;display:block;margin:auto}.bar{position:sticky;top:0;background:#fff;padding:8px 0 12px;display:flex;gap:8px}
+  .bar button{font:600 13px Arial;padding:9px 16px;border-radius:20px;border:0;background:#1C6E6A;color:#fff;cursor:pointer}.bar .g{background:#eee;color:#111}
+  @media print{.bar{display:none}body{margin:10mm}@page{size:A4 landscape;margin:8mm}}
+.tri.sm{display:inline-flex;width:16px;height:14px;font-size:9px;margin-right:6px;vertical-align:1px}
+.cbar{height:7px;border-radius:999px;background:#E3E6E8;margin-top:8px;overflow:hidden}.cbar-in{height:100%;background:var(--c);border-radius:999px}
+.cbar-t{font-size:11.5px;color:var(--mut);margin-top:3px}
+.selpill{width:auto;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;background:var(--soft);border-color:transparent}
+.hora{width:52px;flex:none;font-weight:800;font-size:16px;text-align:center}.hora small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.card.cancel,.mrow.cancel{opacity:.75}.card.cancel .cname,.mrow.cancel b{color:var(--red);text-decoration:line-through}
+.cnum{width:26px;height:26px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
+.pad{position:relative;border:1.5px dashed #B5B9BD;border-radius:14px;background:#fff;height:150px;margin-top:4px}
+.pad canvas{width:100%;height:100%;touch-action:none;display:block;border-radius:14px}
+.pad button{position:absolute;right:8px;top:8px;font-size:12px;color:var(--mut);background:var(--soft);border-radius:999px;padding:4px 10px}
+.firmas{display:flex;gap:10px;margin:12px 0}.firmas div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.firmas img{max-width:100%;height:60px;object-fit:contain}.firmas span{display:block;font-size:11px;color:var(--mut)}
+@media(max-width:999px){.fbox[style*="span 2"]{grid-column:auto!important}}
+</style></head><body>
+  <div class="bar"><button onclick="print()">🖨 Imprimir / guardar PDF (A4)</button><button class="g" onclick="close()">Cerrar</button></div>
+  <h1>Ficha de formación práctica del alumno</h1>
+  <div class="cab"><div><span>Autoescuela</span>${esc(S.centro)}</div><div><span>Sección</span>${esc(nombreSec(al?.seccion_id))}</div><div><span>Permiso</span>${esc(per?.codigo || '')}</div>
+  <div><span>Alumno</span>${esc(al?.nombre)} ${esc(al?.apellidos)}</div><div><span>DNI / NIE</span>${esc(al?.dni || '')}</div><div><span>Fecha de nacimiento</span>${al?.fecha_nacimiento ? fmt(al.fecha_nacimiento) : ''}</div>
+  <div style="grid-column:span 3"><span>Profesor/es</span>${profesores.map(esc).join(' · ') || '—'}</div></div>
+  ${grupos.map(([t, tit]) => tabla(t, tit)).join('')}
+  <p style="margin-top:14px;color:#555">Total de clases firmadas: ${validas.length}. Documento generado por enprácticas el ${new Date().toLocaleDateString('es-ES')}.</p></body></html>`;
+  const w = window.open('', '_blank');
+  if (!w) return toast('Permite las ventanas emergentes para ver la ficha');
+  w.document.write(html); w.document.close();
+}
+
 function vHorarios() {
   cabecera('Horarios', 'Horario de los profesores', subTabs(SECS[3].sub, S.sub));
   $('#view').innerHTML = proximamente('horarios');
@@ -1256,7 +1647,7 @@ function abrir(html) {
 function cerrar() { $('#ovl').innerHTML = ''; }
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 async function log(c, accion, detalle) { await sb.from('cola_historial').insert({ centro_id: c.centro_id, cola_id: c.id, accion, detalle }); }
-async function refrescar() { await cargar(); render(); }
+async function refrescar() { await cargar(); S.practicasCargadas = false; render(); }
 
 function altaEspera() {
   const secDef = S.seccionSel !== 'todas' ? S.seccionSel : S.perfil.seccion_defecto_id;
