@@ -839,7 +839,7 @@ async function fichaAlumno(id) {
         <div class="sub" style="margin-top:8px">🔒 Solo los ve la oficina. Cada vez que alguien abre uno queda registrado.</div></section>
       <section class="fbox" id="fCuenta"><div class="fbt"><h3>Cuenta</h3><button class="btn sm ghost" id="fCta">Ver cuenta</button></div><div class="sub">Calculando…</div></section>
     </div>
-    <div class="btns" style="max-width:520px">${al.archivado ? '<button class="btn ghost" id="fDesarch">Sacar del archivo</button>' : '<button class="btn ghost" id="fArch">Archivar alumno</button>'}</div>`;
+    <div class="btns" style="max-width:520px">${al.archivado ? '<button class="btn ghost" id="fDesarch">Sacar del archivo</button>' : '<button class="btn ghost" id="fArch">Archivar alumno</button>'}${esAdmin() ? '<button class="btn ghost" id="fBorrar" style="color:var(--red)">Borrar alumno</button>' : ''}</div>`;
 
   $('#fBack').onclick = () => { S.ficha = null; render(); };
   $('#fCta').onclick = () => { S.volverFicha = al.id; abrirCuenta(al.id); };
@@ -852,6 +852,7 @@ async function fichaAlumno(id) {
   document.querySelectorAll('[data-doc]').forEach(r => r.onclick = () => verDocumento(docs.find(x => x.id === r.dataset.doc)));
   $('#fDoc').onchange = () => { const f = $('#fDoc').files[0]; if (f) elegirTipoDoc(al, f); };
   if ($('#fArch')) $('#fArch').onclick = () => archivar(al);
+  if ($('#fBorrar')) $('#fBorrar').onclick = () => borrarAlumno(al, docs);
   if ($('#fDesarch')) $('#fDesarch').onclick = async () => {
     const { error } = await sb.from('alumnos').update({ archivado: false, fecha_archivo: null, motivo_archivo: null, borrar_despues: null }).eq('id', al.id);
     if (error) return toast('Error: ' + error.message);
@@ -3134,6 +3135,23 @@ async function firmarContrato(al) {
   };
 }
 
+/* ---------- Borrar un alumno (solo administración) ---------- */
+function borrarAlumno(al, docs) {
+  abrir(`<h3>Borrar a ${esc(al.nombre)} ${esc(al.apellidos)}</h3>
+    <div class="aviso" style="margin-top:10px"><div class="tri">!</div><div>Se borra <b>todo</b>: sus datos, matrículas, lista de espera, prácticas, clases, firmas, cargos y documentos. <b>No se puede deshacer.</b> Si solo ya no viene, mejor <b>Archivar</b>.</div></div>
+    <div class="sub" style="margin-top:8px">Los cobros y las facturas no se borran (son obligatorios para Hacienda): quedan sin alumno.</div>
+    <label>Escribe BORRAR para confirmar</label><input id="bConf" autocomplete="off">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="bOk" style="background:var(--red)">Borrar para siempre</button></div>`);
+  $('#bOk').onclick = async () => {
+    if ($('#bConf').value.trim().toUpperCase() !== 'BORRAR') return toast('Escribe BORRAR');
+    $('#bOk').disabled = true;
+    const rutas = (docs || []).map(d => d.ruta).filter(Boolean);
+    if (rutas.length) await sb.storage.from('documentos').remove(rutas);
+    const { error } = await sb.from('alumnos').delete().eq('id', al.id);
+    if (error) { $('#bOk').disabled = false; return toast('Error: ' + error.message); }
+    cerrar(); toast('Alumno borrado'); S.ficha = null; await cargar(); S.practicasCargadas = false; render();
+  };
+}
 async function vHorarios() {
   S.hor = S.hor || { fecha: hoyISO(), prof: null };
   const yo = miProfesor();
