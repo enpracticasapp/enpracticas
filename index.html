@@ -300,6 +300,9 @@ label.btn{text-transform:none;letter-spacing:0;margin:0;font-size:13px;color:var
 .ck{display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 9px;border-radius:999px;background:#FDECEA;color:var(--red);font-size:11.5px;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .ck input{display:none}.ck:before{content:"✗"}.ck.on{background:#E3F0EF;color:var(--ok)}.ck.on:before{content:"✓"}
 .res{display:flex;gap:4px}.res button{padding:7px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:12.5px}.res button.on{background:#9AA0A5;color:#fff}.res button.on.ok{background:var(--ok)}.res button.on.no{background:var(--red)}
+
+.hcl.par{box-shadow:inset 4px 0 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.15)}.hcl.par b:after{content:" 👥";font-size:10px}
+.gb{align-items:flex-start}.gb input{margin-top:3px}
 </style>
 </head>
 <body>
@@ -1114,7 +1117,7 @@ async function fichaPractica(id) {
   if (!pr) { S.practica = null; return render(); }
   const { data: cl } = await sb.from('clases').select('*').eq('practica_id', id).order('fecha').order('hora_inicio');
   const clases = cl || []; const a = pr.alumnos || {}; const tel = telLimpio(a.telefono);
-  const [marcasP, sims] = await Promise.all([marcasDePractica(pr.id), simulacrosDe(pr.id)]);
+  const [marcasP, sims, ventHtml] = await Promise.all([marcasDePractica(pr.id), simulacrosDe(pr.id), cajaVentanas(pr.alumno_id)]);
   const cuentaP = contarMarcas(marcasP);
   const avisos = avisosDe(pr.alumno_id);
   const ofi = !esProfesor();
@@ -1144,9 +1147,10 @@ async function fichaPractica(id) {
             <div class="pills"><span class="pill">${TIPOS_CLASE[c.tipo]}</span>${c.vehiculo_id ? `<span class="pill">${esc(matVeh(c.vehiculo_id))}</span>` : ''}${estadoClase(c)}${c.motivo_cancelacion ? `<span class="pill">${esc(c.motivo_cancelacion)}</span>` : ''}${c.editada_oficina ? '<span class="pill ad">Corregida por la oficina</span>' : ''}</div>
             ${c.ejercicios ? `<div class="sub">${esc(c.ejercicios)}</div>` : ''}</div><span class="chev">›</span></div>`;
         }).join('')}</div>` : '<div class="sub">Todavía no hay clases.</div>'}</section>
-      ${cajaRecorridos(pr, cuentaP)}${cajaSimulacros(sims)}
+      ${ventHtml}${cajaRecorridos(pr, cuentaP)}${cajaSimulacros(sims)}
     </div>`;
   $('#pBack').onclick = () => { S.practica = null; render(); };
+  enlazarVentanas(pr);
   $('#pDgt').onclick = () => fichaDGT(pr, clases);
   $('#pNew').onclick = () => formClase(pr);
   $('#pSave').onclick = async () => {
@@ -1476,6 +1480,9 @@ async function fichaDGT(pr, clasesPre) {
 .ck{display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 9px;border-radius:999px;background:#FDECEA;color:var(--red);font-size:11.5px;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .ck input{display:none}.ck:before{content:"✗"}.ck.on{background:#E3F0EF;color:var(--ok)}.ck.on:before{content:"✓"}
 .res{display:flex;gap:4px}.res button{padding:7px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:12.5px}.res button.on{background:#9AA0A5;color:#fff}.res button.on.ok{background:var(--ok)}.res button.on.no{background:var(--red)}
+
+.hcl.par{box-shadow:inset 4px 0 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.15)}.hcl.par b:after{content:" 👥";font-size:10px}
+.gb{align-items:flex-start}.gb input{margin-top:3px}
 </style></head><body>${tipos.map(hoja).join('')}</body></html>`;
   const w = window.open('', '_blank');
   if (!w) return toast('Permite las ventanas emergentes para ver la ficha');
@@ -2068,6 +2075,9 @@ function abrirDoc(titulo, cuerpo) {
 .ck{display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 9px;border-radius:999px;background:#FDECEA;color:var(--red);font-size:11.5px;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .ck input{display:none}.ck:before{content:"✗"}.ck.on{background:#E3F0EF;color:var(--ok)}.ck.on:before{content:"✓"}
 .res{display:flex;gap:4px}.res button{padding:7px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:12.5px}.res button.on{background:#9AA0A5;color:#fff}.res button.on.ok{background:var(--ok)}.res button.on.no{background:var(--red)}
+
+.hcl.par{box-shadow:inset 4px 0 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.15)}.hcl.par b:after{content:" 👥";font-size:10px}
+.gb{align-items:flex-start}.gb input{margin-top:3px}
 </style></head><body><div class="bar"><button onclick="print()">🖨 Imprimir / guardar PDF</button><button class="g" onclick="close()">Cerrar</button></div>${cuerpo}</body></html>`);
   w.document.close();
 }
@@ -2515,6 +2525,9 @@ function imprimirLista(e, al) {
 .ck{display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 9px;border-radius:999px;background:#FDECEA;color:var(--red);font-size:11.5px;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .ck input{display:none}.ck:before{content:"✗"}.ck.on{background:#E3F0EF;color:var(--ok)}.ck.on:before{content:"✓"}
 .res{display:flex;gap:4px}.res button{padding:7px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:12.5px}.res button.on{background:#9AA0A5;color:#fff}.res button.on.ok{background:var(--ok)}.res button.on.no{background:var(--red)}
+
+.hcl.par{box-shadow:inset 4px 0 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.15)}.hcl.par b:after{content:" 👥";font-size:10px}
+.gb{align-items:flex-start}.gb input{margin-top:3px}
 </style></head><body>
     <button onclick="print()">🖨 Imprimir</button><h1>${esc(S.centro)} · Examen ${PRUEBAS[e.prueba].toLowerCase()} · ${esc(codPer(e.permiso_id))}</h1>
     <p>${e.fecha ? 'Fecha: ' + fmtL(e.fecha) + (e.hora ? ' · ' + hhmm(e.hora) : '') + ' · ' : ''}${e.lugar ? esc(e.lugar) + ' · ' : ''}${ESTADOS_EX[e.estado]}${e.profesor_id ? ' · Profesor: ' + esc(nomProf(e.profesor_id)) : ''}</p>
@@ -2540,6 +2553,166 @@ function estadisticasExamen() {
     <div class="sub" style="margin-top:8px">🔒 Estas estadísticas solo las ve la oficina.</div>`;
 }
 
+/* ===================== VENTANAS DEL ALUMNO ===================== */
+async function cajaVentanas(alumnoId) {
+  const { data } = await sb.from('ventanas').select('*').eq('alumno_id', alumnoId).order('dia_semana');
+  const vs = data || [];
+  return `<section class="fbox" id="fVent"><div class="fbt"><h3>Cuándo puede venir</h3>${esProfesor() ? '' : '<button class="btn sm ghost" id="vAdd">+ Ventana</button>'}</div>
+    ${vs.length ? vs.map(v => `<div class="mrow"><div><b>${DIAS[v.dia_semana - 1]}</b> · ${hhmm(v.hora_inicio)}–${hhmm(v.hora_fin)}<div class="sub">${v.recogida ? 'Recogida: ' + esc(v.recogida) : ''}</div></div>${esProfesor() ? '' : `<button class="more" data-vd="${v.id}">✕</button>`}</div>`).join('')
+      : '<div class="sub">Sin ventanas. La app no podrá proponerle clases hasta que se pongan.</div>'}</section>`;
+}
+function enlazarVentanas(pr) {
+  document.querySelectorAll('[data-vd]').forEach(b => b.onclick = async () => { await sb.from('ventanas').delete().eq('id', b.dataset.vd); fichaPractica(pr.id); });
+  if ($('#vAdd')) $('#vAdd').onclick = () => {
+    abrir(`<h3>Ventana de ${esc(pr.alumnos?.nombre)}</h3><div class="sub">Huecos en los que puede dar clase cada semana</div>
+      <div class="chips" id="vDias" style="margin-top:10px">${DIAS.map((d, i) => `<label class="chip"><input type="checkbox" value="${i + 1}"><span>${d.slice(0, 2)}</span></label>`).join('')}</div>
+      <div class="row2"><div><label>Desde</label><input id="vIni" type="time" value="16:00"></div><div><label>Hasta</label><input id="vFin" type="time" value="20:00"></div></div>
+      <label>Dónde se le recoge</label><input id="vRec" list="lRec" placeholder="Ólvega, Ágreda, Tarazona, trabajo…"><datalist id="lRec">${S.secciones.map(s => `<option value="${esc(s.nombre)}">`).join('')}<option value="Tarazona"></datalist>
+      <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="vOk">Guardar</button></div>`);
+    $('#vOk').onclick = async () => {
+      const dias = [...document.querySelectorAll('#vDias input:checked')].map(i => +i.value);
+      if (!dias.length) return toast('Marca algún día'); if ($('#vIni').value >= $('#vFin').value) return toast('Revisa las horas');
+      const { error } = await sb.from('ventanas').insert(dias.map(d => ({ centro_id: S.perfil.centro_id, alumno_id: pr.alumno_id, dia_semana: d, hora_inicio: $('#vIni').value, hora_fin: $('#vFin').value, recogida: $('#vRec').value.trim() || null })));
+      if (error) return toast('Error: ' + error.message);
+      cerrar(); toast('Ventana guardada'); fichaPractica(pr.id);
+    };
+  };
+}
+
+/* ===================== PROPUESTA AUTOMÁTICA DEL HORARIO ===================== */
+// Reglas: clase de 45 min · pareja = 2 alumnos × 2 clases = 3 h · suelto = 2 clases seguidas (1 h 30)
+// · camiones siempre solos · prioridad a los que tienen examen · mínimo 2 clases por semana para el resto
+// · 15 min extra si hay que recogerle en otro sitio · no se ponen clases en días sin clases ni fuera de la disponibilidad
+async function proponerSemana() {
+  const lunes = lunesDe(S.hor?.fecha || hoyISO());
+  abrir(`<h3>✨ Proponer la semana</h3><div class="sub">La app reparte las clases en los huecos de cada profesor según las ventanas de sus alumnos. Antes de crear nada te enseña la propuesta.</div>
+    <label>Semana del</label><input id="gLun" type="date" value="${lunes}">
+    <label>Profesores</label><div>${S.profesores.filter(p => p.activo).map(p => `<label class="chk"><input type="checkbox" class="gP" value="${p.id}" checked> ${esc(p.nombre)}</label>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="gPar" checked> Juntar en parejas cuando se pueda (3 h, se turnan)</label>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="gOk">Calcular propuesta</button></div>`);
+  $('#gOk').onclick = async () => {
+    const profs = [...document.querySelectorAll('.gP:checked')].map(i => i.value);
+    if (!profs.length) return toast('Marca algún profesor');
+    $('#gOk').disabled = true; $('#gOk').textContent = 'Calculando…';
+    const res = await calcularPropuesta(lunesDe($('#gLun').value), profs, $('#gPar').checked);
+    vistaPropuesta(res);
+  };
+}
+
+async function calcularPropuesta(lunes, profIds, conParejas) {
+  const domingo = addDias(lunes, 6);
+  if (!S.practicasCargadas) { await cargarPracticas(); S.practicasCargadas = true; }
+  const [d, k, v, s] = await Promise.all([
+    sb.from('disponibilidad').select('*').in('profesor_id', profIds),
+    sb.from('clases').select('id, alumno_id, profesor_id, practica_id, fecha, hora_inicio, duracion_min, estado, en_banquillo, tipo').gte('fecha', lunes).lte('fecha', domingo),
+    sb.from('ventanas').select('*'),
+    sb.from('dias_sin_clase').select('*').gte('fecha', lunes).lte('fecha', domingo)
+  ]);
+  const disp = d.data || [], ya = (k.data || []).filter(x => x.estado !== 'cancelada' && !x.en_banquillo && x.hora_inicio), vent = v.data || [], sinc = s.data || [];
+  const propuesta = [], avisos = [];
+  const dias = [0, 1, 2, 3, 4, 5, 6].map(i => addDias(lunes, i));
+
+  for (const pid of profIds) {
+    const prof = S.profesores.find(p => p.id === pid);
+    // 1. Huecos libres del profesor (en minutos) para cada día
+    const huecos = {};
+    for (const f of dias) {
+      const sin = sinc.find(x => x.fecha === f && (!x.seccion_id || x.seccion_id === prof?.seccion_id));
+      if (sin || f < hoyISO()) { huecos[f] = []; continue; }
+      let hs = disp.filter(x => x.profesor_id === pid && x.dia_semana === diaSem(f) && (!x.desde || x.desde <= f) && (!x.hasta || x.hasta >= f))
+        .map(x => ({ a: minutos(x.hora_inicio), b: minutos(x.hora_fin), sec: x.seccion_id }));
+      for (const c of ya.filter(x => x.profesor_id === pid && x.fecha === f)) {
+        const a = minutos(c.hora_inicio), b = a + (c.duracion_min || 45);
+        hs = hs.flatMap(h => (b <= h.a || a >= h.b) ? [h] : [{ ...h, b: a }, { ...h, a: b }]).filter(h => h.b - h.a >= 45);
+      }
+      huecos[f] = hs.sort((x, y) => x.a - y.a);
+    }
+    // 2. Alumnos del profesor y cuántas clases necesitan esta semana
+    const alumnos = S.practicas.filter(p => p.profesor_id === pid && p.estado === 'en_curso').map(p => {
+      const per = S.permisos.find(x => x.id === p.permiso_id);
+      const ex = S.proxExamen?.[p.alumno_id]; const quedan = Math.max(0, (p.clases_estimadas || 0) - dadas(p.id));
+      const yaSemana = ya.filter(c => c.practica_id === p.id).length;
+      let objetivo = 2;
+      if (ex) { const diasEx = Math.round((new Date(ex.fecha) - new Date(lunes)) / 864e5); objetivo = diasEx <= 7 ? quedan : diasEx <= 14 ? Math.ceil(quedan / 2) : Math.max(2, Math.ceil(quedan / Math.max(1, diasEx / 7))); }
+      objetivo = Math.max(0, objetivo - yaSemana);
+      return { p, nombre: `${p.alumnos?.nombre || ''} ${(p.alumnos?.apellidos || '').split(' ')[0]}`, solo: !!per?.profesional, ex,
+        sesiones: Math.ceil(objetivo / 2), hechas: 0, dias: new Set(ya.filter(c => c.practica_id === p.id).map(c => c.fecha)),
+        vent: vent.filter(x => x.alumno_id === p.alumno_id) };
+    }).sort((a, b) => (a.ex ? a.ex.fecha : '9999').localeCompare(b.ex ? b.ex.fecha : '9999') || a.dias.size - b.dias.size);
+    for (const a of alumnos) if (!a.vent.length) avisos.push({ t: 'ven', txt: `${a.nombre} (${prof.nombre}) no tiene ventanas: no se le puede proponer clase.` });
+
+    // 3. Colocar sesiones: recorre los alumnos por prioridad y busca el primer hueco que encaje
+    const cabe = (al, f, ini, dur) => al.vent.some(w => w.dia_semana === diaSem(f) && minutos(w.hora_inicio) <= ini && minutos(w.hora_fin) >= ini + dur);
+    const recogida = (al, f, ini) => al.vent.find(w => w.dia_semana === diaSem(f) && minutos(w.hora_inicio) <= ini)?.recogida || '';
+    const extra = (al, f, ini, h) => { const r = recogida(al, f, ini).toLowerCase(); return r && h.sec && r !== nombreSec(h.sec).toLowerCase() ? 15 : 0; };
+    let cambio = true;
+    while (cambio) {
+      cambio = false;
+      for (const al of alumnos) {
+        if (al.hechas >= al.sesiones || !al.vent.length) continue;
+        let hecho = false;
+        for (const f of dias) {
+          if (hecho || al.dias.has(f) || (al.ex && f >= al.ex.fecha)) continue;
+          for (const h of huecos[f]) {
+            for (let ini = Math.ceil(h.a / 15) * 15; ini + 90 <= h.b && !hecho; ini += 15) {
+              const ex1 = extra(al, f, ini, h);
+              if (!cabe(al, f, ini, 90 + ex1) || ini + ex1 + 90 > h.b) continue;
+              // ¿Pareja? otro alumno (no camión) que también pueda las 3 h
+              let pareja = null;
+              if (conParejas && !al.solo && ini + ex1 + 180 <= h.b)
+                pareja = alumnos.find(b => b !== al && !b.solo && b.hechas < b.sesiones && !b.dias.has(f) && !(b.ex && f >= b.ex.fecha) && b.vent.length && cabe(b, f, ini, 180 + ex1));
+              const t0 = ini + ex1;
+              const grupo = crypto.randomUUID ? crypto.randomUUID() : String(Math.random());
+              if (pareja) {
+                [[al, 0], [pareja, 45], [al, 90], [pareja, 135]].forEach(([x, o]) => propuesta.push({ prof: pid, al: x, fecha: f, hora: hhmmDe(t0 + o), grupo, pareja: true }));
+                pareja.hechas++; pareja.dias.add(f);
+                h.a = t0 + 180;
+              } else {
+                [0, 45].forEach(o => propuesta.push({ prof: pid, al, fecha: f, hora: hhmmDe(t0 + o), grupo, pareja: false }));
+                h.a = t0 + 90;
+              }
+              al.hechas++; al.dias.add(f); hecho = true; cambio = true;
+            }
+            if (hecho) break;
+          }
+        }
+      }
+    }
+    for (const a of alumnos) {
+      if (a.vent.length && a.hechas < a.sesiones) avisos.push({ t: a.ex ? 'ex' : 'min', txt: `${a.nombre} (${prof.nombre}): ${a.ex ? `tiene examen el ${fmt(a.ex.fecha)} y` : ''} solo caben ${a.hechas * 2} de ${a.sesiones * 2} clases esta semana.` });
+      if (a.solo && a.hechas) avisos.push({ t: 'pista', txt: `${a.nombre}: recuerda reservar la pista en EnPista (días pares, prioridad motos).` });
+    }
+  }
+  // Luz para la pista
+  for (const x of propuesta) if (x.al.p.fase === 'pista') { const l = avisoLuz(x.fecha, x.hora, 45); if (l) avisos.push({ t: 'luz', txt: `${x.al.nombre} ${fmt(x.fecha)} ${x.hora}: ${l}` }); }
+  return { lunes, propuesta, avisos };
+}
+
+function vistaPropuesta({ lunes, propuesta, avisos }) {
+  const grupos = [...new Set(propuesta.map(x => x.grupo))];
+  const porProf = {}; propuesta.forEach(x => { (porProf[x.prof] = porProf[x.prof] || []).push(x); });
+  const nCl = propuesta.length;
+  abrir(`<h3>Propuesta · semana del ${fmt(lunes)}</h3><div class="sub">${nCl} clases en ${grupos.length} bloques. Quita lo que no quieras y pulsa «Crear».</div>
+    ${avisos.map(a => `<div class="aviso" style="margin-top:8px;${a.t === 'pista' ? 'background:#FBF1DF;color:#6B4A12' : ''}"><div class="tri" ${a.t === 'pista' ? 'style="background:#B9852F"' : ''}>!</div><div>${esc(a.txt)}</div></div>`).join('')}
+    ${Object.entries(porProf).map(([pid, xs]) => `<div class="paso" style="font-size:15px;margin-top:16px"><span style="background:${colProf(pid)}">${esc(iniciales(nomProf(pid)))}</span>${esc(nomProf(pid))}</div>
+      ${[...new Set(xs.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)).map(x => x.grupo))].map(g => { const b = xs.filter(x => x.grupo === g); const al = [...new Set(b.map(x => x.al.nombre))];
+        return `<label class="chk gb"><input type="checkbox" class="gG" value="${g}" checked><span><b>${DIAS[diaSem(b[0].fecha) - 1].slice(0, 3)} ${fmt(b[0].fecha)} · ${b[0].hora}–${hhmmDe(minutos(b.at(-1).hora) + 45)}</b><br>${al.map(esc).join(' + ')} <small class="sub">${b[0].pareja ? 'pareja · 3 h' : 'suelto · 1 h 30'}${b[0].al.ex ? ' · 🎯 examen ' + fmt(b[0].al.ex.fecha) : ''}</small></span></label>`; }).join('')}`).join('') || '<div class="empty">No cabe ninguna clase. Revisa la disponibilidad de los profesores y las ventanas de los alumnos.</div>'}
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button>${nCl ? '<button class="btn" id="gCrear">Crear clases</button>' : ''}</div>`);
+  if ($('#gCrear')) $('#gCrear').onclick = async () => {
+    const sel = new Set([...document.querySelectorAll('.gG:checked')].map(i => i.value));
+    const filas = propuesta.filter(x => sel.has(x.grupo)).map(x => {
+      const vh = S.vehiculos.find(v => v.activo && v.profesor_id === x.prof && (v.permisos || []).includes(codPer(x.al.p.permiso_id))) || S.vehiculos.find(v => v.activo && (v.permisos || []).includes(codPer(x.al.p.permiso_id)));
+      return { centro_id: S.perfil.centro_id, practica_id: x.al.p.id, alumno_id: x.al.p.alumno_id, profesor_id: x.prof, vehiculo_id: vh?.id || null,
+        fecha: x.fecha, hora_inicio: x.hora, duracion_min: 45, tipo: x.al.p.fase === 'pista' ? 'pista' : 'circulacion', estado: 'programada', grupo: x.grupo };
+    });
+    if (!filas.length) return toast('No has dejado ninguna');
+    $('#gCrear').disabled = true;
+    const { error } = await sb.from('clases').insert(filas);
+    if (error) { $('#gCrear').disabled = false; return toast('Error: ' + error.message); }
+    cerrar(); toast(`${filas.length} clases creadas`); await cargarPracticas(); S.hor.fecha = lunes; ir('horarios', 1);
+  };
+}
+
 async function vHorarios() {
   S.hor = S.hor || { fecha: hoyISO(), prof: null };
   const yo = miProfesor();
@@ -2562,7 +2735,7 @@ async function vHorarios() {
       <div class="hnav"><button id="hAnt">‹</button><button id="hHoy">Hoy</button><button id="hSig">›</button><input type="date" id="hFec" value="${f}"></div>
       ${esProfesor() ? '' : `<select id="hProf" class="selpill">${S.sub === 0 ? '<option value="">Todos los profesores</option>' : ''}${activos.map(p => `<option value="${p.id}" ${p.id === S.hor.prof ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>`}
       <span class="hsol">☀ ${hhmmDe(sol.sale)} – ${hhmmDe(sol.pone)} <small>Tarazona</small></span>
-      <span class="hacts"><button class="btn sm ghost" id="hDisp">🕒 Disponibilidad</button>${esProfesor() ? '' : '<button class="btn sm ghost" id="hSin">🚫 Días sin clases</button>'}<button class="btn sm" id="hNew">+ Clase</button></span>
+      <span class="hacts">${esProfesor() ? '' : '<button class="btn sm ghost" id="hProp">✨ Proponer semana</button>'}<button class="btn sm ghost" id="hDisp">🕒 Disponibilidad</button>${esProfesor() ? '' : '<button class="btn sm ghost" id="hSin">🚫 Días sin clases</button>'}<button class="btn sm" id="hNew">+ Clase</button></span>
     </div>
     <div id="hCuerpo"></div>`;
   $('#hAnt').onclick = () => { S.hor.fecha = S.sub === 2 ? addDias(f.slice(0, 8) + '01', -1).slice(0, 8) + '01' : addDias(f, -paso); render(); };
@@ -2570,6 +2743,7 @@ async function vHorarios() {
   $('#hHoy').onclick = () => { S.hor.fecha = hoyISO(); render(); };
   $('#hFec').onchange = e => { if (e.target.value) { S.hor.fecha = e.target.value; render(); } };
   if ($('#hProf')) $('#hProf').onchange = e => { S.hor.prof = e.target.value || null; render(); };
+  if ($('#hProp')) $('#hProp').onclick = proponerSemana;
   $('#hDisp').onclick = () => editorDisponibilidad(S.hor.prof || yo?.id || activos[0]?.id);
   if ($('#hSin')) $('#hSin').onclick = editorSinClase;
   $('#hNew').onclick = () => { S.presetClase = { fecha: f, prof: S.hor.prof }; elegirAlumnoClase(); };
@@ -2595,7 +2769,8 @@ function columna(fecha, profId, cab) {
     ${disp.map(d => `<div class="hdisp" style="top:${y(d.hora_inicio)}px;height:${y(d.hora_fin) - y(d.hora_inicio)}px">${d.seccion_id ? `<span>${esc(nombreSec(d.seccion_id))}</span>` : ''}</div>`).join('')}
     ${sin ? `<div class="hsin"><span>🚫 ${esc(sin.motivo || 'Sin clases')}</span></div>` : ''}
     ${cls.map(c => { const t = y(c.hora_inicio), h = Math.max(18, (c.duracion_min || 45) / 60 * PXH - 2);
-      return `<div class="hcl ${c.estado === 'cancelada' ? 'can' : ''} ${puede(c) ? 'mov' : ''}" ${puede(c) ? 'draggable="true"' : ''} data-cl="${c.id}" style="top:${t}px;height:${h}px;--tc:${COL_TIPO[c.tipo]}">
+      const par = c.grupo && S.hor.clases.some(x => x.grupo === c.grupo && x.alumno_id !== c.alumno_id);
+      return `<div class="hcl ${c.estado === 'cancelada' ? 'can' : ''} ${puede(c) ? 'mov' : ''} ${par ? 'par' : ''}" ${puede(c) ? 'draggable="true"' : ''} data-cl="${c.id}" style="top:${t}px;height:${h}px;--tc:${COL_TIPO[c.tipo]}">
         <b>${hhmm(c.hora_inicio)} ${esc(c.alumnos?.nombre || '')} ${esc((c.alumnos?.apellidos || '').split(' ')[0])}</b>
         <small>${TIPOS_CLASE[c.tipo].split(' ')[0]}${c.vehiculo_id ? ' · ' + esc(matVeh(c.vehiculo_id)) : ''}${c.firmada_at ? ' · ✓' : ''}${c.estado === 'cancelada' ? ' · cancelada' : ''}</small></div>`; }).join('')}
   </div>`;
