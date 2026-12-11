@@ -229,6 +229,34 @@ label.btn{text-transform:none;letter-spacing:0;margin:0;font-size:13px;color:var
 .firmas{display:flex;gap:10px;margin:12px 0}.firmas div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
 .firmas img{max-width:100%;height:60px;object-fit:contain}.firmas span{display:block;font-size:11px;color:var(--mut)}
 @media(max-width:999px){.fbox[style*="span 2"]{grid-column:auto!important}}
+
+.rbox{background:var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px}.rrow button{font-size:12px;padding:4px 9px;border-radius:999px;background:#fff;margin-left:4px}.rrow button:disabled{opacity:.3}
+.rrow.rsub{padding-left:14px;font-size:14px;color:var(--mut)}
+.rgrid{display:flex;flex-direction:column;gap:6px}
+.rchip{display:inline-block;margin:0;text-transform:none;letter-spacing:0;font-size:13px}.rchip input{display:none}
+.rchip span{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--sh);color:var(--tx);font-weight:600;border:2px solid transparent;cursor:pointer}
+.rchip small{opacity:.75;font-weight:500}.rchip input:checked+span{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+.rchip input:checked+span:before{content:"✓ "}
+.rsubs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px 16px}.rsubs .rchip{font-size:12px}.rsubs .rchip span{padding:5px 10px}
+.rbar{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}.rbar span{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbar.rsub span{padding-left:12px;color:var(--mut);font-size:12px}.rbar .rb{flex:1;height:8px;background:#fff;border-radius:999px;overflow:hidden}.rbar .rb i{display:block;height:100%}
+.rbar b{width:20px;text-align:right}
+.crit small{display:block;font-size:10.5px;color:var(--mut);margin-bottom:3px}.crit input{padding:9px 10px}
+.simu{position:fixed;inset:0;z-index:40;background:#14181B;color:#fff;display:flex;flex-direction:column;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+.shead{display:flex;justify-content:space-between;align-items:center}.shead b{display:block;font-size:20px}.shead span{font-size:13px;opacity:.7}
+.reloj{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.sres{border-radius:18px;padding:12px 14px;margin:12px 0 8px}.sres.si{background:#1C6E6A}.sres.no{background:#D93025}
+.sres .cnt{display:flex;gap:18px}.sres .cnt span{font-size:13px;opacity:.9}.sres .cnt b{font-size:30px;margin-right:3px}.sres .est{font-weight:700;margin-top:4px;font-size:14px}
+.slist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sf{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px}
+.sf b{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}.sf.L b{background:#B9852F}.sf.D b{background:#E0702F}.sf.E b{background:#D93025}
+.sf span{flex:1}.sf small{opacity:.6}
+.snotas{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}.snotas button{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px}.snotas .skip{background:none;text-decoration:underline}
+.sbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.sbtns button{height:86px;border-radius:18px;color:#fff;font-weight:800;font-size:14px}
+.fl{background:#B9852F}.fd{background:#E0702F}.fe{background:#D93025}
+.sfoot{display:flex;gap:8px;margin-top:10px}.sfoot button{flex:1;padding:12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:13px}.sfoot .fin{background:#fff;color:#14181B}
+.simfin{border-radius:20px;padding:22px;text-align:center;color:#fff}.simfin.si{background:#1C6E6A}.simfin.no{background:#D93025}.simfin .big{font-size:34px;font-weight:800}
 </style>
 </head>
 <body>
@@ -327,7 +355,7 @@ const PROX = {
 
 const $ = s => document.querySelector(s);
 const S = { perfil:null, centro:null, secciones:[], permisos:[], cola:[], alumnos:[], profesores:[], vehiculos:[], tarifas:[],
-            sec:'espera', sub:0, ficha:null, buscarArch:'', practicas:[], clases:[], avisos:[], practica:null, practicasCargadas:false, filtroProf:'todos', permisoSel:null, seccionSel:'todas', buscar:'' };
+            sec:'espera', sub:0, ficha:null, buscarArch:'', practicas:[], clases:[], avisos:[], practica:null, practicasCargadas:false, recorridos:[], filtroProf:'todos', permisoSel:null, seccionSel:'todas', buscar:'' };
 const ROLES = { admin:'Administración', secretaria:'Secretaría', profesor:'Profesor' };
 
 /* ===================== LOGIN ===================== */
@@ -456,7 +484,7 @@ function ir(sec, sub = 0) {
 
 function secVisibles() {
   if (S.perfil?.rol !== 'profesor') return SECS;
-  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos'] } : s);
+  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos', 'Mis recorridos'] } : s);
 }
 function cabecera(titulo, sub, tabs) {
   $('#hTitle').textContent = titulo;
@@ -933,6 +961,7 @@ async function cargarPracticas() {
     sb.from('avisos').select('*').eq('activo', true).order('created_at', { ascending: false })
   ]);
   S.practicas = p.data || []; S.clases = c.data || []; S.avisos = a.data || [];
+  await cargarRecorridos();
 }
 const avisosDe = alumnoId => S.avisos.filter(a => a.alumno_id === alumnoId);
 const triangulo = n => n ? `<span class="tri sm" title="Aviso de la oficina">!</span>` : '';
@@ -944,13 +973,13 @@ function barraClases(pr) {
 }
 
 async function vPracticas() {
-  const subs = esProfesor() ? ['Hoy', 'Mis alumnos'] : SECS[2].sub;
+  const subs = esProfesor() ? ['Hoy', 'Mis alumnos', 'Mis recorridos'] : SECS[2].sub;
   cabecera(esProfesor() ? 'Mis prácticas' : 'Prácticas', esProfesor() ? (miProfesor()?.nombre || S.perfil.nombre) : 'Alumnos en prácticas', subTabs(subs, S.sub));
   if (!S.practicasCargadas) { $('#view').innerHTML = '<div class="empty">Cargando…</div>'; await cargarPracticas(); S.practicasCargadas = true; }
   if (S.practica) return fichaPractica(S.practica);
   if (esProfesor()) {
     if (!miProfesor()) return $('#view').innerHTML = '<div class="empty">Tu usuario aún no está unido a ningún profesor. Pide a la oficina que te dé usuario desde Ajustes → Profesores.</div>';
-    return S.sub === 0 ? vHoyProfesor() : listaPracticas(true);
+    return S.sub === 0 ? vHoyProfesor() : S.sub === 2 ? editorRecorridos(miProfesor().id, 'prof') : listaPracticas(true);
   }
   if (S.sub === 0) return listaPracticas(false);
   $('#view').innerHTML = proximamente(S.sub === 1 ? 'examenes' : 'listas');
@@ -1000,7 +1029,7 @@ function vHoyProfesor() {
   const alumnoDe = c => S.practicas.find(p => p.id === c.practica_id)?.alumnos || {};
   $('#view').innerHTML = `
     ${misAvisos.map(a => `<div class="aviso"><div class="tri">!</div><div style="flex:1"><b>${esc(nombreAlumno(a.alumno_id))}</b> · ${esc(a.texto)}</div><button class="btn sm ghost" data-visto="${a.id}">Visto</button></div>`).join('')}
-    <div class="lhead"><div class="sect" style="margin:0">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</div><button class="btn sm" id="hNew">+ Crear clase</button></div>
+    <div class="lhead"><div class="sect" style="margin:0">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</div><span style="display:flex;gap:8px"><button class="btn sm ghost" id="hGas">⛽ Repostar</button><button class="btn sm" id="hNew">+ Crear clase</button></span></div>
     ${mias.length ? mias.map(c => { const a = alumnoDe(c); return `
       <div class="card click ${c.estado === 'cancelada' ? 'cancel' : ''}" data-cl="${c.id}"><div class="hora">${hhmm(c.hora_inicio) || '—'}<small>${horaFin(c.hora_inicio, c.duracion_min)}</small></div>
       <div class="cinfo"><div class="cname">${triangulo(avisosDe(c.alumno_id).length)}${esc(a.nombre)} ${esc(a.apellidos)}</div>
@@ -1009,6 +1038,7 @@ function vHoyProfesor() {
   document.querySelectorAll('[data-visto]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ visto_at: new Date().toISOString() }).eq('id', b.dataset.visto); await cargarPracticas(); render(); });
   document.querySelectorAll('[data-cl]').forEach(c => c.onclick = () => abrirClase(c.dataset.cl));
   $('#hNew').onclick = () => elegirAlumnoClase();
+  $('#hGas').onclick = () => formRepostaje();
 }
 const nombreAlumno = id => { const p = S.practicas.find(x => x.alumno_id === id); const a = p?.alumnos || S.alumnos.find(x => x.id === id) || {}; return `${a.nombre || ''} ${a.apellidos || ''}`.trim(); };
 const estadoClase = c => c.estado === 'cancelada' ? '<span class="pill no">Cancelada</span>' : c.firmada_at ? '<span class="pill ok">✓ Firmada</span>' : '<span class="pill ad">Sin firmar</span>';
@@ -1033,6 +1063,8 @@ async function fichaPractica(id) {
   if (!pr) { S.practica = null; return render(); }
   const { data: cl } = await sb.from('clases').select('*').eq('practica_id', id).order('fecha').order('hora_inicio');
   const clases = cl || []; const a = pr.alumnos || {}; const tel = telLimpio(a.telefono);
+  const [marcasP, sims] = await Promise.all([marcasDePractica(pr.id), simulacrosDe(pr.id)]);
+  const cuentaP = contarMarcas(marcasP);
   const avisos = avisosDe(pr.alumno_id);
   const ofi = !esProfesor();
   let n = 0;
@@ -1061,6 +1093,7 @@ async function fichaPractica(id) {
             <div class="pills"><span class="pill">${TIPOS_CLASE[c.tipo]}</span>${c.vehiculo_id ? `<span class="pill">${esc(matVeh(c.vehiculo_id))}</span>` : ''}${estadoClase(c)}${c.motivo_cancelacion ? `<span class="pill">${esc(c.motivo_cancelacion)}</span>` : ''}${c.editada_oficina ? '<span class="pill ad">Corregida por la oficina</span>' : ''}</div>
             ${c.ejercicios ? `<div class="sub">${esc(c.ejercicios)}</div>` : ''}</div><span class="chev">›</span></div>`;
         }).join('')}</div>` : '<div class="sub">Todavía no hay clases.</div>'}</section>
+      ${cajaRecorridos(pr, cuentaP)}${cajaSimulacros(sims)}
     </div>`;
   $('#pBack').onclick = () => { S.practica = null; render(); };
   $('#pDgt').onclick = () => fichaDGT(pr, clases);
@@ -1121,7 +1154,7 @@ function verClase(c, pr) {
 }
 
 function formClase(pr, c) {
-  const nueva = !c;
+  let nueva = !c;
   const yo = miProfesor();
   const per = S.permisos.find(p => p.id === pr.permiso_id);
   c = c || { fecha: hoyISO(), hora_inicio: '', duracion_min: 45, tipo: pr.fase === 'pista' ? 'pista' : 'circulacion', profesor_id: esProfesor() ? yo?.id : (pr.profesor_id || ''), vehiculo_id: '', km_inicio: '', km_fin: '', ejercicios: '', observaciones: '' };
@@ -1140,11 +1173,24 @@ function formClase(pr, c) {
     <div class="row2"><div><label>Profesor</label><select id="cPro" ${esProfesor() ? 'disabled' : ''}>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === c.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></div>
       <div><label>Vehículo</label><select id="cVeh"><option value="">—</option>${S.vehiculos.filter(v => v.activo).map(v => `<option value="${v.id}" ${v.id === c.vehiculo_id ? 'selected' : ''}>${esc(v.matricula)}</option>`).join('')}</select></div></div>
     <div class="row2"><div><label>Km al empezar</label><input id="cKi" type="number" value="${c.km_inicio ?? ''}"></div><div><label>Km al acabar</label><input id="cKf" type="number" value="${c.km_fin ?? ''}"></div></div>
+    <div id="cRec"></div>
     <label>Ejercicios / recorrido</label><input id="cEje" list="lEje" value="${esc(c.ejercicios)}" placeholder="Ej.: Polígono Tarazona, rotondas"><datalist id="lEje">${ejerciciosPrevios.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
     <label>Observaciones (por dónde lo hemos dejado)</label><textarea id="cObs" rows="2">${esc(c.observaciones)}</textarea>
     <div class="btns">${nueva ? '<button class="btn ghost" onclick="cerrar()">Cancelar</button>' : (c.estado !== 'cancelada' ? '<button class="btn ghost" id="cCan" style="color:var(--red)">Cancelar clase</button>' : '<button class="btn ghost" id="cDel" style="color:var(--red)">Borrar</button>')}
       <button class="btn ghost" id="cGua">Guardar</button></div>
-    ${c.estado !== 'cancelada' && !firmada ? '<button class="btn full" id="cFir">✍️ Guardar y firmar</button>' : ''}`);
+    ${c.estado !== 'cancelada' && !firmada ? '<button class="btn full ghost" id="cSim" style="margin-top:10px">▶ Simulacro de examen</button><button class="btn full" id="cFir" style="margin-top:10px">✍️ Guardar y firmar</button>' : ''}`);
+  // Recorridos: casillas con el color según las veces que los lleva el alumno
+  let marcas = [];
+  const pintaRec = () => {
+    const profId = esProfesor() ? yo?.id : $('#cPro').value;
+    const otras = marcas.filter(m => m.clase_id !== c.id);
+    const mias = marcas.filter(m => m.clase_id === c.id).map(m => m.recorrido_id);
+    const sel = document.querySelector('.rchip') ? leerRecorridos() : mias;
+    $('#cRec').innerHTML = bloqueRecorridos(profId, sel, contarMarcas(otras));
+  };
+  marcasDePractica(pr.id).then(m => { marcas = m; if ($('#cRec')) pintaRec(); });
+  pintaRec();
+  $('#cPro').addEventListener('change', pintaRec);
   const kmVeh = () => {
     if (!nueva || $('#cKi').value) return;
     const ult = S.clases.filter(x => x.vehiculo_id === $('#cVeh').value && x.km_fin).sort((a, b) => (b.fecha + (b.hora_inicio || '')).localeCompare(a.fecha + (a.hora_inicio || '')))[0];
@@ -1163,14 +1209,19 @@ function formClase(pr, c) {
   const guardarC = async () => {
     if (!$('#cFec').value) { toast('Falta la fecha'); return null; }
     const d = datos();
-    const q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single();
+    let q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single();
+    const recSel = leerRecorridos();
+    if (!d.ejercicios && recSel.length) { d.ejercicios = recSel.map(id => S.recorridos.find(r => r.id === id)?.nombre).filter(Boolean).join(', '); $('#cEje').value = d.ejercicios; q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single(); }
     const { data, error } = await q;
     if (error) { toast('Error: ' + error.message); return null; }
+    await guardarMarcas(data.id, recSel);
+    if (nueva) { nueva = false; c = data; }
     if (d.km_fin && d.vehiculo_id) await sb.from('vehiculos').update({ km: d.km_fin }).eq('id', d.vehiculo_id);
     return data;
   };
   $('#cGua').onclick = async () => { if (await guardarC()) { cerrar(); toast('Clase guardada'); await cargarPracticas(); render(); } };
   if ($('#cFir')) $('#cFir').onclick = async () => { const g = await guardarC(); if (g) firmarClase(g, pr); };
+  if ($('#cSim')) $('#cSim').onclick = async () => { const g = await guardarC(); if (g) simulacro(g, pr); };
   if ($('#cCan')) $('#cCan').onclick = () => cancelarClase(c, pr);
   if ($('#cDel')) $('#cDel').onclick = () => confirmar('¿Borrar esta clase?', 'Solo si no hay que cobrarla ni contarla.', async () => {
     const { error } = await sb.from('clases').delete().eq('id', c.id);
@@ -1300,12 +1351,278 @@ async function fichaDGT(pr, clasesPre) {
   .cert{font-size:8pt;margin:5mm 0 4mm}.fecha{font-size:8pt;margin-left:30mm}.fecha u{display:inline-block;border-bottom:1px solid #000;text-decoration:none;height:3mm;vertical-align:-0.5mm}
   .firm{display:flex;justify-content:space-between;font-size:8pt;padding:2mm 28mm 0 10mm}.lopd{font-size:5.4pt;text-align:justify;margin-top:9mm}
   @media print{body{background:#fff}.hoja{margin:0;box-shadow:none;min-height:0;page-break-after:always;padding:8mm 9mm 6mm 11mm}.hoja:last-child{page-break-after:auto}.hoja{zoom:.95}.imp{display:none}@page{size:A4 portrait;margin:0}}
-  </style></head><body>${tipos.map(hoja).join('')}</body></html>`;
+  
+.rbox{background:var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px}.rrow button{font-size:12px;padding:4px 9px;border-radius:999px;background:#fff;margin-left:4px}.rrow button:disabled{opacity:.3}
+.rrow.rsub{padding-left:14px;font-size:14px;color:var(--mut)}
+.rgrid{display:flex;flex-direction:column;gap:6px}
+.rchip{display:inline-block;margin:0;text-transform:none;letter-spacing:0;font-size:13px}.rchip input{display:none}
+.rchip span{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--sh);color:var(--tx);font-weight:600;border:2px solid transparent;cursor:pointer}
+.rchip small{opacity:.75;font-weight:500}.rchip input:checked+span{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+.rchip input:checked+span:before{content:"✓ "}
+.rsubs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px 16px}.rsubs .rchip{font-size:12px}.rsubs .rchip span{padding:5px 10px}
+.rbar{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}.rbar span{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbar.rsub span{padding-left:12px;color:var(--mut);font-size:12px}.rbar .rb{flex:1;height:8px;background:#fff;border-radius:999px;overflow:hidden}.rbar .rb i{display:block;height:100%}
+.rbar b{width:20px;text-align:right}
+.crit small{display:block;font-size:10.5px;color:var(--mut);margin-bottom:3px}.crit input{padding:9px 10px}
+.simu{position:fixed;inset:0;z-index:40;background:#14181B;color:#fff;display:flex;flex-direction:column;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+.shead{display:flex;justify-content:space-between;align-items:center}.shead b{display:block;font-size:20px}.shead span{font-size:13px;opacity:.7}
+.reloj{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.sres{border-radius:18px;padding:12px 14px;margin:12px 0 8px}.sres.si{background:#1C6E6A}.sres.no{background:#D93025}
+.sres .cnt{display:flex;gap:18px}.sres .cnt span{font-size:13px;opacity:.9}.sres .cnt b{font-size:30px;margin-right:3px}.sres .est{font-weight:700;margin-top:4px;font-size:14px}
+.slist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sf{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px}
+.sf b{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}.sf.L b{background:#B9852F}.sf.D b{background:#E0702F}.sf.E b{background:#D93025}
+.sf span{flex:1}.sf small{opacity:.6}
+.snotas{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}.snotas button{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px}.snotas .skip{background:none;text-decoration:underline}
+.sbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.sbtns button{height:86px;border-radius:18px;color:#fff;font-weight:800;font-size:14px}
+.fl{background:#B9852F}.fd{background:#E0702F}.fe{background:#D93025}
+.sfoot{display:flex;gap:8px;margin-top:10px}.sfoot button{flex:1;padding:12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:13px}.sfoot .fin{background:#fff;color:#14181B}
+.simfin{border-radius:20px;padding:22px;text-align:center;color:#fff}.simfin.si{background:#1C6E6A}.simfin.no{background:#D93025}.simfin .big{font-size:34px;font-weight:800}
+</style></head><body>${tipos.map(hoja).join('')}</body></html>`;
   const w = window.open('', '_blank');
   if (!w) return toast('Permite las ventanas emergentes para ver la ficha');
   w.document.write(html); w.document.close();
 }
 const fmtL = d => d ? new Date(d).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+
+/* ===================== RECORRIDOS ===================== */
+const SH = ['#E8EAEC', '#B5D4D1', '#5E9E99', '#1C6E6A'];   // sombreado según veces hecho
+const sombra = n => SH[Math.min(n, 3)];
+const recDe = profId => S.recorridos.filter(r => r.profesor_id === profId && r.activo);
+const recPrincipales = profId => recDe(profId).filter(r => !r.padre_id).sort((a, b) => a.orden - b.orden || a.nombre.localeCompare(b.nombre));
+const recSubs = (profId, padre) => recDe(profId).filter(r => r.padre_id === padre).sort((a, b) => a.orden - b.orden || a.nombre.localeCompare(b.nombre));
+
+async function cargarRecorridos() {
+  const { data } = await sb.from('recorridos').select('*').order('orden');
+  S.recorridos = data || [];
+}
+async function marcasDePractica(practicaId) {
+  const ids = S.clases.filter(c => c.practica_id === practicaId && c.estado !== 'cancelada').map(c => c.id);
+  if (!ids.length) return [];
+  const { data } = await sb.from('clases_recorridos').select('*').in('clase_id', ids);
+  return data || [];
+}
+const contarMarcas = marcas => marcas.reduce((m, x) => (m[x.recorrido_id] = (m[x.recorrido_id] || 0) + 1, m), {});
+
+/* ---------- Editor de la programación ---------- */
+function editorRecorridos(profId, volver) {
+  const prof = S.profesores.find(p => p.id === profId);
+  const princ = recPrincipales(profId);
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="rBack">‹ ${volver === 'ajustes' ? 'Ajustes' : 'Volver'}</button>
+      ${!esProfesor() ? `<select id="rProf" class="selpill">${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === profId ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>` : ''}</div>
+    <h2 class="ltitle">Recorridos${prof ? ' · ' + esc(prof.nombre) : ''}</h2>
+    <div class="sub" style="margin:-6px 0 12px">Es una guía: en cada clase se marca lo que se ha hecho y la app cuenta cuántas veces lleva cada alumno. Se pueden repetir o saltar.</div>
+    ${princ.length ? princ.map((r, i) => `
+      <div class="rbox"><div class="rrow"><b>${esc(r.nombre)}</b><span>
+        <button data-up="${r.id}" ${i === 0 ? 'disabled' : ''}>↑</button><button data-ed="${r.id}">✎</button><button data-sub="${r.id}">+ sub</button></span></div>
+        ${recSubs(profId, r.id).map(s => `<div class="rrow rsub"><span>· ${esc(s.nombre)}</span><span><button data-ed="${s.id}">✎</button></span></div>`).join('')}
+      </div>`).join('') : '<div class="empty">Aún no hay recorridos. Añade los tuyos (por ejemplo: Primer contacto, Polígono Tarazona, Rotondas…)</div>'}
+    <div class="row2" style="margin-top:12px"><div><input id="rNuevo" placeholder="Nombre del recorrido"></div><div style="flex:none"><button class="btn" id="rAdd">Añadir</button></div></div>`;
+  $('#rBack').onclick = () => volver === 'ajustes' ? ir('ajustes', 0) : (S.sub = 1, render());
+  if ($('#rProf')) $('#rProf').onchange = e => editorRecorridos(e.target.value, volver);
+  const guardarR = async (d, id) => {
+    const { error } = id ? await sb.from('recorridos').update(d).eq('id', id) : await sb.from('recorridos').insert({ ...d, centro_id: S.perfil.centro_id, profesor_id: profId });
+    if (error) return toast('Error: ' + error.message);
+    await cargarRecorridos(); editorRecorridos(profId, volver);
+  };
+  $('#rAdd').onclick = () => { const n = $('#rNuevo').value.trim(); if (n) guardarR({ nombre: n, orden: princ.length + 1 }); };
+  $('#rNuevo').onkeydown = e => { if (e.key === 'Enter') $('#rAdd').click(); };
+  document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {
+    abrir(`<h3>Nuevo subrecorrido</h3><div class="sub">Dentro de «${esc(S.recorridos.find(r => r.id === b.dataset.sub)?.nombre)}»</div>
+      <label>Nombre</label><input id="sNom"><div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="sOk">Añadir</button></div>`);
+    $('#sNom').focus();
+    $('#sOk').onclick = () => { const n = $('#sNom').value.trim(); if (!n) return; cerrar(); guardarR({ nombre: n, padre_id: b.dataset.sub, orden: recSubs(profId, b.dataset.sub).length + 1 }); };
+  });
+  document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => {
+    const r = S.recorridos.find(x => x.id === b.dataset.ed);
+    abrir(`<h3>Editar</h3><label>Nombre</label><input id="eNom" value="${esc(r.nombre)}">
+      <div class="btns"><button class="btn ghost" id="eDel" style="color:var(--red)">Quitar</button><button class="btn" id="eOk">Guardar</button></div>`);
+    $('#eOk').onclick = () => { cerrar(); guardarR({ nombre: $('#eNom').value.trim() || r.nombre }, r.id); };
+    $('#eDel').onclick = () => { cerrar(); guardarR({ activo: false }, r.id); };
+  });
+  document.querySelectorAll('[data-up]').forEach(b => b.onclick = async () => {
+    const i = princ.findIndex(r => r.id === b.dataset.up); if (i < 1) return;
+    const a = princ[i], z = princ[i - 1];
+    await sb.from('recorridos').update({ orden: i }).eq('id', a.id);
+    await sb.from('recorridos').update({ orden: i + 1 }).eq('id', z.id);
+    await cargarRecorridos(); editorRecorridos(profId, volver);
+  });
+}
+
+/* ---------- Casillas de recorridos dentro de la clase ---------- */
+function bloqueRecorridos(profId, marcadas, cuenta) {
+  const princ = recPrincipales(profId);
+  if (!princ.length) return `<label>Recorridos</label><div class="sub">Este profesor aún no tiene recorridos. Se crean en ${esProfesor() ? '«Mis recorridos»' : 'Ajustes → Recorridos'}.</div>`;
+  const chip = r => `<label class="rchip" style="--sh:${sombra(cuenta[r.id] || 0)};--tx:${(cuenta[r.id] || 0) >= 2 ? '#fff' : 'var(--ink)'}"><input type="checkbox" value="${r.id}" ${marcadas.includes(r.id) ? 'checked' : ''}><span>${esc(r.nombre)}${cuenta[r.id] ? ` <small>×${cuenta[r.id]}</small>` : ''}</span></label>`;
+  return `<label>Recorridos de esta clase <small style="text-transform:none;font-weight:500">(el color indica cuántas veces los lleva)</small></label>
+    <div class="rgrid">${princ.map(r => { const subs = recSubs(profId, r.id); return `<div>${chip(r)}${subs.length ? `<div class="rsubs">${subs.map(chip).join('')}</div>` : ''}</div>`; }).join('')}</div>`;
+}
+const leerRecorridos = () => [...document.querySelectorAll('.rchip input:checked')].map(i => i.value);
+async function guardarMarcas(claseId, ids) {
+  await sb.from('clases_recorridos').delete().eq('clase_id', claseId);
+  if (ids.length) await sb.from('clases_recorridos').insert(ids.map(r => ({ clase_id: claseId, recorrido_id: r, centro_id: S.perfil.centro_id })));
+}
+
+/* ---------- Recorridos en la ficha de prácticas ---------- */
+function cajaRecorridos(pr, cuenta) {
+  const profId = pr.profesor_id; const princ = recPrincipales(profId);
+  if (!profId || !princ.length) return '';
+  const fila = (r, sub) => { const n = cuenta[r.id] || 0; return `<div class="rbar ${sub ? 'rsub' : ''}"><span>${esc(r.nombre)}</span><div class="rb"><i style="width:${Math.min(100, n * 25)}%;background:${sombra(n)}"></i></div><b>${n}</b></div>`; };
+  return `<section class="fbox"><div class="fbt"><h3>Recorridos</h3><span class="sub">veces hechos</span></div>
+    ${princ.map(r => fila(r) + recSubs(profId, r.id).map(s => fila(s, true)).join('')).join('')}</section>`;
+}
+
+/* ===================== SIMULACRO DE EXAMEN ===================== */
+const NOTAS_FALTA = ['Velocidad', 'Prioridad', 'Stop / ceda', 'Señalización', 'Posición', 'Distancia', 'Incorporación', 'Rotonda', 'Observación', 'Maniobra', 'Otro'];
+function criterio(per, prueba) { return (prueba === 'pista' ? per?.crit_pista : per?.crit_circulacion) || { e: 1, d: 2, dl: 5, l: 10 }; }
+function evaluar(faltas, c) {
+  const e = faltas.filter(f => f.t === 'E').length, d = faltas.filter(f => f.t === 'D').length, l = faltas.filter(f => f.t === 'L').length;
+  const noApto = e >= c.e || d >= c.d || (d >= 1 && l >= c.dl) || l >= c.l;
+  let margen = '';
+  if (!noApto) {
+    const lRest = d >= 1 ? c.dl - l : c.l - l; const dRest = c.d - d;
+    const partes = [];
+    if (lRest > 0) partes.push(`${lRest} ${lRest === 1 ? 'leve' : 'leves'} más`);
+    if (d === 0 && l >= c.dl) partes.push('1 deficiente más'); else if (dRest > 0) partes.push(`${dRest} ${dRest === 1 ? 'deficiente' : 'deficientes'} más`);
+    margen = `con ${partes.join(' o ')}, NO APTO`;
+  }
+  return { e, d, l, noApto, margen };
+}
+function simulacro(c, pr) {
+  const per = S.permisos.find(p => p.id === pr.permiso_id);
+  const prueba = c.tipo === 'pista' ? 'pista' : 'circulacion';
+  const crit = criterio(per, prueba);
+  const faltas = []; const inicio = new Date(); let pendiente = null;
+  document.body.insertAdjacentHTML('beforeend', `<div class="simu" id="simu">
+    <div class="shead"><div><b>Simulacro</b><span>${esc(pr.alumnos?.nombre)} · ${prueba === 'pista' ? 'Pista' : 'Circulación'}</span></div><div class="reloj" id="sRel">00:00</div></div>
+    <div class="sres" id="sRes"></div>
+    <div class="slist" id="sList"></div>
+    <div class="snotas hidden" id="sNotas"><div class="sub" style="color:#fff;opacity:.8;margin-bottom:6px">Nota rápida (opcional)</div>${NOTAS_FALTA.map(n => `<button data-n="${n}">${n}</button>`).join('')}<button data-n="" class="skip">Sin nota</button></div>
+    <div class="sbtns"><button class="fl" data-t="L">LEVE</button><button class="fd" data-t="D">DEFICIENTE</button><button class="fe" data-t="E">ELIMINATORIA</button></div>
+    <div class="sfoot"><button id="sDes">Deshacer</button><button id="sCan">Salir sin guardar</button><button id="sFin" class="fin">Terminar</button></div></div>`);
+  const pinta = () => {
+    const r = evaluar(faltas, crit);
+    $('#sRes').className = 'sres ' + (r.noApto ? 'no' : 'si');
+    $('#sRes').innerHTML = `<div class="cnt"><span><b>${r.l}</b>L</span><span><b>${r.d}</b>D</span><span><b>${r.e}</b>E</span></div><div class="est">${r.noApto ? 'Ahora mismo: NO APTO' : 'Ahora mismo: APTO'}${r.margen ? ' · ' + r.margen : ''}</div>`;
+    $('#sList').innerHTML = faltas.slice().reverse().map(f => `<div class="sf ${f.t}"><b>${f.t}</b><span>${esc(f.nota || '—')}</span><small>${f.h}</small></div>`).join('') || '<div class="sub" style="color:#fff;opacity:.6;text-align:center;padding:20px">Toca un botón cada vez que cometa una falta</div>';
+  };
+  const reloj = setInterval(() => { const s = Math.floor((Date.now() - inicio) / 1000); const el = $('#sRel'); if (el) el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  document.querySelectorAll('#simu [data-t]').forEach(b => b.onclick = () => {
+    const f = { t: b.dataset.t, nota: '', h: new Date().toTimeString().slice(0, 5) }; faltas.push(f); pendiente = f;
+    $('#sNotas').classList.remove('hidden'); pinta();
+    if (navigator.vibrate) navigator.vibrate(f.t === 'E' ? [80, 60, 80] : 40);
+  });
+  document.querySelectorAll('#simu [data-n]').forEach(b => b.onclick = () => { if (pendiente) pendiente.nota = b.dataset.n; pendiente = null; $('#sNotas').classList.add('hidden'); pinta(); });
+  $('#sDes').onclick = () => { faltas.pop(); pendiente = null; $('#sNotas').classList.add('hidden'); pinta(); };
+  const salir = () => { clearInterval(reloj); $('#simu').remove(); };
+  $('#sCan').onclick = () => { if (!faltas.length || confirm('¿Salir sin guardar el simulacro?')) salir(); };
+  $('#sFin').onclick = async () => {
+    const r = evaluar(faltas, crit);
+    const { error } = await sb.from('simulacros').insert({ centro_id: S.perfil.centro_id, clase_id: c.id, practica_id: pr.id, alumno_id: pr.alumno_id,
+      profesor_id: c.profesor_id, prueba, inicio: inicio.toISOString(), fin: new Date().toISOString(), faltas, resultado: r.noApto ? 'no_apto' : 'apto' });
+    if (error) return toast('Error: ' + error.message);
+    // En la ficha aparece como un ejercicio más de la clase (por curiosidad)
+    const ej = c.ejercicios ? (c.ejercicios.includes('Simulacro de examen') ? c.ejercicios : c.ejercicios + ' · Simulacro de examen') : 'Simulacro de examen';
+    await sb.from('clases').update({ ejercicios: ej }).eq('id', c.id);
+    salir(); cerrar();
+    abrir(`<div class="simfin ${r.noApto ? 'no' : 'si'}"><div class="big">${r.noApto ? 'NO APTO' : 'APTO'}</div><div>${r.l} leves · ${r.d} deficientes · ${r.e} eliminatorias</div></div>
+      ${faltas.length ? `<div style="margin-top:12px">${faltas.map(f => `<div class="mrow"><div><b>${f.t}</b> · ${esc(f.nota || '—')}</div><span class="sub">${f.h}</span></div>`).join('')}</div>` : ''}
+      <div class="sub" style="margin-top:8px">El simulacro no cuenta como clase; queda guardado dentro de esta clase.</div>
+      <div class="btns"><button class="btn" onclick="cerrar()">Cerrar</button></div>`);
+    await cargarPracticas(); if (!document.querySelector('.ov')) render();
+  };
+  pinta();
+}
+async function simulacrosDe(practicaId) {
+  const { data } = await sb.from('simulacros').select('*').eq('practica_id', practicaId).order('inicio', { ascending: false });
+  return data || [];
+}
+function cajaSimulacros(sims) {
+  if (!sims.length) return '';
+  return `<section class="fbox"><div class="fbt"><h3>Simulacros</h3></div>${sims.map(s => {
+    const f = s.faltas || []; const n = t => f.filter(x => x.t === t).length;
+    return `<div class="mrow"><div><b>${fmt(s.inicio)}</b> · ${s.prueba === 'pista' ? 'Pista' : 'Circulación'}<div class="sub">${n('L')} L · ${n('D')} D · ${n('E')} E</div></div><span class="pill ${s.resultado === 'apto' ? 'ok' : 'no'}">${s.resultado === 'apto' ? 'APTO' : 'NO APTO'}</span></div>`;
+  }).join('')}</section>`;
+}
+
+/* ===================== REPOSTAJES ===================== */
+function formRepostaje(vehPre) {
+  const yo = miProfesor();
+  const vh = vehPre || S.vehiculos.find(v => v.activo && v.profesor_id === yo?.id)?.id || '';
+  abrir(`<h3>⛽ Echar combustible</h3>
+    <div class="row2"><div><label>Vehículo</label><select id="gVeh">${S.vehiculos.filter(v => v.activo).map(v => `<option value="${v.id}" ${v.id === vh ? 'selected' : ''}>${esc(v.matricula)} · ${esc(v.modelo || TIPOS_VEH[v.tipo])}</option>`).join('')}</select></div>
+    <div><label>Combustible</label><select id="gCom"><option value="gasoil">Gasoil</option><option value="gasolina">Gasolina</option><option value="adblue">AdBlue</option></select></div></div>
+    <div class="row2"><div><label>Litros</label><input id="gLit" type="number" step="0.01" inputmode="decimal"></div><div><label>Importe €</label><input id="gImp" type="number" step="0.01" inputmode="decimal"></div></div>
+    <label>Kilómetros (opcional)</label><input id="gKm" type="number" inputmode="numeric" placeholder="Si lo dejas vacío, se calcula con la última clase">
+    <div class="row2"><div><label>Fecha y hora</label><input id="gFec" type="datetime-local" value="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16)}"></div><div></div></div>
+    <div class="sub" style="margin-top:8px">Se paga con la tarjeta de la empresa.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="gOk">Guardar</button></div>`);
+  const v0 = S.vehiculos.find(v => v.id === vh); if (v0?.combustible === 'gasolina') $('#gCom').value = 'gasolina';
+  $('#gVeh').onchange = () => { const v = S.vehiculos.find(x => x.id === $('#gVeh').value); $('#gCom').value = v?.combustible === 'gasolina' ? 'gasolina' : 'gasoil'; };
+  $('#gOk').onclick = async () => {
+    if (!$('#gLit').value && !$('#gImp').value) return toast('Pon los litros o el importe');
+    const { error } = await sb.from('repostajes').insert({ centro_id: S.perfil.centro_id, vehiculo_id: $('#gVeh').value, profesor_id: yo?.id || null,
+      fecha: new Date($('#gFec').value).toISOString(), combustible: $('#gCom').value, litros: $('#gLit').value ? +$('#gLit').value : null,
+      importe: $('#gImp').value ? +$('#gImp').value : null, km: $('#gKm').value ? +$('#gKm').value : null });
+    if (error) return toast('Error: ' + error.message);
+    if ($('#gKm').value) await sb.from('vehiculos').update({ km: +$('#gKm').value }).eq('id', $('#gVeh').value);
+    cerrar(); toast('Repostaje guardado');
+    if (S.sec === 'ajustes') ajVehiculos();
+  };
+}
+// Km de un repostaje sin km: los de la última clase de ese vehículo antes de esa hora
+function kmEstimado(r) {
+  if (r.km) return { km: r.km, est: false };
+  const t = r.fecha.slice(0, 16);
+  const c = S.clases.filter(x => x.vehiculo_id === r.vehiculo_id && x.km_fin && (x.fecha + 'T' + (x.hora_inicio || '00:00')).slice(0, 16) <= t)
+    .sort((a, b) => (b.fecha + (b.hora_inicio || '')).localeCompare(a.fecha + (a.hora_inicio || '')))[0];
+  return c ? { km: c.km_fin, est: true } : { km: null, est: true };
+}
+async function cajaRepostajes() {
+  if (!S.clasesCargadasTodas) { await cargarPracticas(); S.clasesCargadasTodas = true; }
+  const { data } = await sb.from('repostajes').select('*').order('fecha', { ascending: false }).limit(60);
+  const reps = data || [];
+  const porVeh = S.vehiculos.map(v => {
+    const rs = reps.filter(r => r.vehiculo_id === v.id && r.combustible !== 'adblue');
+    const gasto = rs.reduce((s, r) => s + (+r.importe || 0), 0);
+    const conKm = rs.map(r => ({ ...r, k: kmEstimado(r).km })).filter(r => r.k).sort((a, b) => a.k - b.k);
+    let consumo = '';
+    if (conKm.length >= 2) { const kmT = conKm.at(-1).k - conKm[0].k; const lit = conKm.slice(1).reduce((s, r) => s + (+r.litros || 0), 0); if (kmT > 0 && lit) consumo = (lit / kmT * 100).toFixed(1) + ' l/100 km'; }
+    return { v, gasto, consumo, n: rs.length };
+  }).filter(x => x.n);
+  return `<div class="lhead" style="margin-top:22px"><div class="sect" style="margin:0">Repostajes</div><button class="btn sm" id="gNew">⛽ Repostaje</button></div>
+    ${porVeh.length ? `<div class="stats">${porVeh.map(x => `<div class="stat"><b>${euros(x.gasto)}</b><span>${esc(x.v.matricula)}${x.consumo ? ' · ' + x.consumo : ''}</span></div>`).join('')}</div>` : ''}
+    ${reps.length ? reps.slice(0, 20).map(r => { const k = kmEstimado(r); return `<div class="mrow" style="background:var(--soft)"><div><b>${esc(matVeh(r.vehiculo_id))}</b> · ${new Date(r.fecha).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${esc(nomProf(r.profesor_id) || 'Oficina')}
+      <div class="sub">${r.litros ? (+r.litros).toLocaleString('es-ES') + ' l ' : ''}${r.combustible}${k.km ? ` · ${k.km.toLocaleString('es-ES')} km${k.est ? ' (según la última clase)' : ''}` : ''}</div></div><b>${r.importe ? euros(r.importe) : ''}</b></div>`; }).join('')
+      : '<div class="sub">Aún no hay repostajes.</div>'}`;
+}
+
+/* ===================== COPIA DE SEGURIDAD ===================== */
+const TABLAS_COPIA = ['centros', 'secciones', 'perfiles', 'permisos', 'profesores', 'vehiculos', 'tarifas', 'alumnos', 'matriculas', 'documentos', 'cola', 'cola_historial',
+  'practicas', 'clases', 'avisos', 'recorridos', 'clases_recorridos', 'simulacros', 'repostajes', 'invitaciones'];
+async function copiaSeguridad() {
+  abrir(`<h3>Copia de seguridad</h3><div class="sub">Descarga todos los datos del centro en un archivo. Guárdalo en vuestro Drive o en un pendrive.</div>
+    <div class="sub" style="margin-top:8px">Las fotos de documentos no van en el archivo: siguen guardadas en el almacén privado.</div>
+    <div id="cProg" class="calc" style="margin-top:12px"></div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button><button class="btn" id="cOk">Descargar copia</button></div>`);
+  $('#cOk').onclick = async () => {
+    $('#cOk').disabled = true; const out = { app: 'enprácticas', centro: S.centro, fecha: new Date().toISOString(), tablas: {} };
+    for (const t of TABLAS_COPIA) {
+      $('#cProg').textContent = 'Copiando ' + t + '…';
+      let todo = [], desde = 0;
+      while (true) { const { data, error } = await sb.from(t).select('*').range(desde, desde + 999); if (error || !data?.length) break; todo = todo.concat(data); if (data.length < 1000) break; desde += 1000; }
+      out.tablas[t] = todo;
+    }
+    const n = Object.values(out.tablas).reduce((s, x) => s + x.length, 0);
+    const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `enpracticas-copia-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    $('#cProg').innerHTML = `✓ Copia descargada: <b>${n.toLocaleString('es-ES')}</b> registros.`; $('#cOk').disabled = false;
+    try { localStorage.setItem('ep_ultima_copia', new Date().toISOString()); } catch (e) {}
+  };
+}
 
 function vHorarios() {
   cabecera('Horarios', 'Horario de los profesores', subTabs(SECS[3].sub, S.sub));
@@ -1348,9 +1665,9 @@ function bannerAvisos() {
 const TILES = [
   ['secciones','Centro y secciones','Ólvega, Ágreda…'],['usuarios','Usuarios','Oficina y profesores'],['permisos','Permisos','B, C, C+E…'],
   ['profesores','Profesores','Permisos y sección'],['vehiculos','Vehículos','ITV y seguro'],['tarifas','Tarifas y promociones','Precios, packs y bonos'],
-  ['x','Recorridos','Fase 4'],['x','Motivos de cancelación','Fase 4'],['x','Avisos y notificaciones','Fase 8'],
+  ['recorridos','Recorridos','Programación de cada profesor'],['x','Motivos de cancelación','Fase 4'],['x','Avisos y notificaciones','Fase 8'],
   ['x','Contrato y documentos','Fase 3'],['x','Ordenadores','Sección fija por PC'],['x','Facturación','Verifactu · Fase 7'],
-  ['x','Conexiones','AUES (DGT) · Fase 8'],['x','Copias de seguridad','Fase 8']
+  ['x','Conexiones','AUES (DGT) · Fase 8'],['copias','Copia de seguridad','Descargar todos los datos']
 ];
 
 function vAjustes() {
@@ -1365,7 +1682,9 @@ function vAjustes() {
   }).join('')}</div>`;
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ({
     usuarios: () => ir('ajustes', 1), vehiculos: () => ir('ajustes', 2),
-    secciones: ajSecciones, permisos: ajPermisos, profesores: ajProfesores, tarifas: ajTarifas
+    secciones: ajSecciones, permisos: ajPermisos, profesores: ajProfesores, tarifas: ajTarifas,
+    recorridos: () => { if (!S.profesores.length) return toast('Primero da de alta a los profesores'); editorRecorridos(S.profesores.find(p => p.activo)?.id, 'ajustes'); },
+    copias: copiaSeguridad
   })[b.dataset.t]());
 }
 
@@ -1436,11 +1755,17 @@ function formPermiso(id) {
     <div><label>Orden</label><input id="xOrd" type="number" value="${p.orden}"></div></div>
     <label>Nombre</label><input id="xNom" value="${esc(p.nombre)}" placeholder="Permiso A2">
     <label class="chk"><input type="checkbox" id="xPro" ${p.profesional ? 'checked' : ''}> Dos fases (pista y circulación)</label>
+    <div class="paso" style="font-size:14px;margin-top:16px">Criterios de NO APTO (simulacro)</div>
+    <div class="sub">Con estas faltas o más, el simulacro da NO APTO. «D + L» son las leves que, junto a 1 deficiente, dan no apto.</div>
+    ${[['circulacion', 'Circulación', p.crit_circulacion], ['pista', 'Pista', p.crit_pista]].map(([k, t, c]) => { c = c || { e: 1, d: 2, dl: 5, l: 10 }; return `<label>${t}</label>
+      <div class="row2 crit"><div><small>Eliminatorias</small><input id="c_${k}_e" type="number" value="${c.e}"></div><div><small>Deficientes</small><input id="c_${k}_d" type="number" value="${c.d}"></div><div><small>D + L</small><input id="c_${k}_dl" type="number" value="${c.dl}"></div><div><small>Leves</small><input id="c_${k}_l" type="number" value="${c.l}"></div></div>`; }).join('')}
     <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
   $('#xOk').onclick = async () => {
     if (!$('#xCod').value.trim()) return toast('Falta el código');
     if (await guardar('permisos', id, { codigo: $('#xCod').value.trim(), nombre: $('#xNom').value.trim() || 'Permiso ' + $('#xCod').value.trim(),
-      profesional: $('#xPro').checked, orden: +$('#xOrd').value || 0 }, 'Permiso guardado')) { await cargarBase(); ajPermisos(); }
+      profesional: $('#xPro').checked, orden: +$('#xOrd').value || 0,
+      crit_circulacion: { e: +$('#c_circulacion_e').value, d: +$('#c_circulacion_d').value, dl: +$('#c_circulacion_dl').value, l: +$('#c_circulacion_l').value },
+      crit_pista: { e: +$('#c_pista_e').value, d: +$('#c_pista_d').value, dl: +$('#c_pista_dl').value, l: +$('#c_pista_l').value } }, 'Permiso guardado')) { await cargarBase(); ajPermisos(); }
   };
 }
 
@@ -1492,6 +1817,7 @@ function ajVehiculos() {
   $('#view').insertAdjacentHTML('afterbegin', '');
   const t = $('.ltitle'); if (t) t.insertAdjacentHTML('afterend', bannerAvisos());
   enlazarFilas(formVehiculo);
+  cajaRepostajes().then(h => { if (S.sec !== 'ajustes' || S.sub !== 2) return; $('#view').insertAdjacentHTML('beforeend', h); $('#gNew').onclick = () => formRepostaje(); });
 }
 function formVehiculo(id) {
   const v = S.vehiculos.find(x => x.id === id) || { matricula:'', tipo:'coche', modelo:'', permisos:['B'], combustible:'gasoil', profesor_id:null, seccion_id:S.perfil.seccion_defecto_id, itv:'', seguro:'', km:'', activo:true, notas:'' };
