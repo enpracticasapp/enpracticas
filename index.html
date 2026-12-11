@@ -409,6 +409,17 @@ label{font-size:11.5px;letter-spacing:.5px}
   #main{background:var(--bg)}
   #status{background:#fff}
 }
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+.cm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.cm b{display:block;font-size:14px;margin-bottom:6px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cg .ch{font-size:10.5px;color:var(--mut);text-align:center;font-weight:700}
+.cd{position:relative;aspect-ratio:1;border-radius:7px;font-size:12px;font-weight:600;color:var(--ink);background:transparent}.cd:hover:not(:disabled){outline:2px solid var(--c)}
+.cd.fin{background:#E3E8EC;color:var(--mut)}.cd.hoy{outline:2px solid var(--ink)}.cd:disabled{cursor:default}
+.cd i{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px;color:var(--mut);margin:8px 0}.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.leyenda .pt{background:#fff;border-radius:9px;box-shadow:0 0 0 1.5px var(--ink);width:7px;height:7px}
+.opt{display:flex!important;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:500;color:var(--ink);padding:12px 14px;margin:0;cursor:pointer;text-align:left}
+.opt input[type=radio]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--c)}.opt select{margin-left:auto}
+.toast{white-space:normal;max-width:min(560px,calc(100vw - 32px));width:max-content;text-align:center;border-radius:14px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -422,8 +433,8 @@ label{font-size:11.5px;letter-spacing:.5px}
   <div class="lbox">
     <img class="logoimg" alt="enprácticas" src="data:image/png;base64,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">
     <div class="lsub">Gestión de autoescuela</div>
-    <label>Correo</label>
-    <input id="lemail" type="email" autocomplete="username">
+    <label>Usuario o correo</label>
+    <input id="lemail" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
     <label>Contraseña</label>
     <input id="lpass" type="password" autocomplete="current-password">
     <button class="btn full" id="lbtn" style="background:#0E5566">Entrar</button>
@@ -525,6 +536,10 @@ const S = { perfil:null, centro:null, secciones:[], permisos:[], cola:[], alumno
 const ROLES = { admin:'Administración', secretaria:'Secretaría', profesor:'Profesor' };
 
 /* ===================== LOGIN ===================== */
+// Usuarios sin correo: «sara» entra como sara@usuarios.enpracticas.app (correo interno que nadie usa)
+const DOM_USU = 'usuarios.enpracticas.app';
+const aEmail = v => { v = (v || '').trim().toLowerCase(); return v.includes('@') ? v : `${v}@${DOM_USU}`; };
+const verUsuario = e => (e || '').endsWith('@' + DOM_USU) ? e.split('@')[0] : e;
 let modoAlta = false;
 $('#lmodo').onclick = () => {
   modoAlta = !modoAlta;
@@ -538,20 +553,34 @@ $('#lbtn').onclick = async () => {
   if (modoAlta) {
     const pass = $('#lpass').value;
     if (pass.length < 8) { $('#lerr').textContent = 'La contraseña debe tener al menos 8 caracteres'; return; }
-    const { data, error } = await sb.auth.signUp({ email: $('#lemail').value.trim(), password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
+    const { data, error } = await sb.auth.signUp({ email: aEmail($('#lemail').value), password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
     if (error) { $('#lerr').textContent = error.message; return; }
     if (data.session) return arrancar();
     $('#lerr').style.color = 'var(--ok)';
     $('#lerr').textContent = 'Listo. Revisa tu correo y pulsa el enlace para confirmar; después ya puedes entrar.';
     return;
   }
-  const { error } = await sb.auth.signInWithPassword({ email: $('#lemail').value.trim(), password: $('#lpass').value });
-  if (error) { $('#lerr').textContent = error.message.includes('Invalid') ? 'Correo o contraseña incorrectos' : error.message; return; }
-  recordarUsuario($('#lemail').value.trim()); arrancar();
+  const { error } = await sb.auth.signInWithPassword({ email: aEmail($('#lemail').value), password: $('#lpass').value });
+  if (error) { $('#lerr').textContent = error.message.includes('Invalid') ? 'Usuario o contraseña incorrectos' : error.message; return; }
+  recordarUsuario(verUsuario(aEmail($('#lemail').value))); arrancar();
 };
 $('#lpass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lbtn').click(); });
 const salir = async () => { await sb.auth.signOut(); location.hash = ''; location.reload(); };
-$('#logout').onclick = salir; $('#logout2').onclick = salir;
+function menuCuenta() {
+  abrir(`<h3>${esc(S.perfil?.nombre || 'Mi cuenta')}</h3><div class="sub">${ROLES[S.perfil?.rol] || ''}</div>
+    <div class="acts"><button class="act" id="mcPass">🔑 Cambiar mi contraseña</button><button class="act" id="mcSal">⏻ Salir</button></div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+  $('#mcSal').onclick = salir;
+  $('#mcPass').onclick = () => {
+    abrir(`<h3>Cambiar mi contraseña</h3><label>Contraseña nueva</label><input id="mcP1" type="password" autocomplete="new-password"><label>Repítela</label><input id="mcP2" type="password" autocomplete="new-password">
+      <div class="sub">Mínimo 8 caracteres.</div><div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="mcOk">Guardar</button></div>`);
+    $('#mcOk').onclick = async () => {
+      const p = $('#mcP1').value; if (p.length < 8) return toast('Mínimo 8 caracteres'); if (p !== $('#mcP2').value) return toast('No coinciden');
+      const { error } = await sb.auth.updateUser({ password: p }); if (error) return toast('Error: ' + error.message); cerrar(); toast('Contraseña cambiada ✓');
+    };
+  };
+}
+$('#logout').onclick = menuCuenta; $('#logout2').onclick = menuCuenta;
 
 async function arrancar() {
   const { data: { user } } = await sb.auth.getUser();
@@ -575,6 +604,8 @@ async function arrancar() {
   ir(S.sec, S.sub);
   cargarCruce().then(() => { if (['alumnos', 'practicas'].includes(S.sec) && !document.querySelector('.ov')) render(); });
   cargarNotificaciones();
+  registrarSW().then(() => setTimeout(ofrecerPush, 2500));
+  setTimeout(() => avisoDiasPendientes().catch(() => {}), 4000);
   sb.channel('cambios')
     .on('postgres_changes', { event:'*', schema:'public', table:'cola' }, () => cargar().then(render))
     .on('postgres_changes', { event:'*', schema:'public', table:'alumnos' }, () => cargar().then(render))
@@ -658,8 +689,8 @@ function ir(sec, sub = 0, mantenerCuenta) {
 }
 
 function secVisibles() {
-  if (S.perfil?.rol !== 'profesor') return SECS;
-  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos', 'Mis recorridos', 'Exámenes'] } : { ...s, sub: ['Día', 'Semana', 'Mes', 'Mis cuentas'] });
+  if (S.perfil?.rol !== 'profesor') return SECS.map(s => s.id === 'horarios' ? { ...s, sub: ['Día', 'Semana', 'Mes', 'Calendarios', ...(miProfesor() ? ['Mis cuentas'] : [])] } : s);
+  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos', 'Mis recorridos', 'Exámenes'] } : { ...s, sub: ['Día', 'Semana', 'Mes', 'Mi calendario', 'Mis cuentas'] });
 }
 function cabecera(titulo, sub, tabs) {
   $('#hTitle').textContent = titulo;
@@ -3034,15 +3065,63 @@ async function cargarNotificaciones() {
   const n = S.notifs.filter(x => !x.leida).length;
   document.querySelectorAll('.campana').forEach(b => { b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n > 9 ? '9+' : n}</i>`); });
 }
+/* ===================== NOTIFICACIONES PUSH (al móvil con la app cerrada) ===================== */
+const VAPID_PUBLIC = 'BLKegYUhqXFrQN81puUaTGQx8rzzUaCBhQJ07AJ1tal5Otiy184elL6jm4OB4ficmDar2hoKX7OBC5wPPqICOME';
+const pushPosible = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let swReg = null;
+async function registrarSW() { if (!('serviceWorker' in navigator)) return null; try { swReg = await navigator.serviceWorker.register('sw.js'); } catch (e) { swReg = null; } return swReg; }
+const b64aBytes = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+async function estadoPush() {
+  if (!pushPosible()) return 'no';
+  if (Notification.permission === 'denied') return 'bloqueado';
+  const reg = swReg || await registrarSW(); const sub = reg && await reg.pushManager.getSubscription();
+  return sub ? 'activo' : 'apagado';
+}
+async function activarPush() {
+  if (!pushPosible()) return toast(/iPhone|iPad/.test(navigator.userAgent) ? 'En iPhone: añade antes la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí' : 'Este navegador no admite avisos');
+  const per = await Notification.requestPermission();
+  if (per !== 'granted') return toast('No has dado permiso para los avisos');
+  const reg = swReg || await registrarSW(); if (!reg) return toast('No se pudo preparar el aviso');
+  await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(VAPID_PUBLIC) });
+  const j = sub.toJSON();
+  const disp = /Android/.test(navigator.userAgent) ? 'Android' : /iPhone|iPad/.test(navigator.userAgent) ? 'iPhone' : /Windows/.test(navigator.userAgent) ? 'PC Windows' : 'Otro';
+  await sb.from('push_suscripciones').delete().eq('endpoint', j.endpoint);
+  const { error } = await sb.from('push_suscripciones').insert({ centro_id: S.perfil.centro_id, usuario_id: S.perfil.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, dispositivo: disp });
+  if (error) return toast('Error: ' + error.message);
+  toast('Avisos activados en este dispositivo ✓'); ls.set('ep_push_preguntado', '1');
+}
+async function desactivarPush() {
+  const reg = swReg || await registrarSW(); const sub = reg && await reg.pushManager.getSubscription();
+  if (sub) { await sb.from('push_suscripciones').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  toast('Avisos desactivados en este dispositivo');
+}
+async function ofrecerPush() {   // una vez por dispositivo, si aún no los tiene
+  if (ls.get('ep_push_preguntado') || await estadoPush() !== 'apagado') return;
+  ls.set('ep_push_preguntado', '1');
+  abrir(`<h3>🔔 ¿Activar avisos en este dispositivo?</h3><div class="sub" style="margin-top:6px">Te llegarán al momento aunque tengas la app cerrada: clases nuevas o cambiadas, avisos de la oficina… Puedes cambiarlo cuando quieras en la campana.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Ahora no</button><button class="btn" id="opSi">Activar</button></div>`);
+  $('#opSi').onclick = async () => { cerrar(); await activarPush(); };
+}
+
 function panelNotificaciones() {
   const pref = S.perfil.notif || {};
   abrir(`<h3>🔔 Notificaciones</h3>
     ${S.notifs.length ? `<div style="margin-top:10px">${S.notifs.map(x => `<div class="mrow ${x.leida ? '' : 'nl'}" ${x.urgente && !x.leida ? 'style="border-left:4px solid var(--red)"' : ''}><div><b>${esc(x.texto)}</b><div class="sub">${new Date(x.created_at).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}${x.urgente ? ' · urgente' : ''}</div></div></div>`).join('')}</div>
       <button class="btn sm ghost" id="nTodas" style="margin-top:8px">Marcar todas como leídas</button>` : '<div class="empty">No tienes notificaciones.</div>'}
+    <div class="paso" style="font-size:14px;margin-top:18px">Avisos en este dispositivo</div><div id="nPush" class="sub">Comprobando…</div>
     <div class="paso" style="font-size:14px;margin-top:18px">Qué quiero que me avise</div>
     ${Object.entries(TIPOS_NOTIF).map(([k, t]) => `<label class="chk"><input type="checkbox" class="nPref" value="${k}" ${pref[k] !== false ? 'checked' : ''}> ${t}</label>`).join('')}
     <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button><button class="btn" id="nGua">Guardar preferencias</button></div>`);
   sb.from('notificaciones').update({ leida: true }).eq('leida', false).then(() => cargarNotificaciones());
+  const pintaPush = async () => { const e = await estadoPush(); const b = $('#nPush'); if (!b) return;
+    b.innerHTML = e === 'activo' ? '✅ Activados: te llegan aunque la app esté cerrada. <button class="btn sm ghost" id="nPushOff">Desactivar</button>'
+      : e === 'bloqueado' ? '🚫 Los avisos están bloqueados en este navegador. Actívalos en el candado de la barra de direcciones (o en Ajustes del móvil) y vuelve aquí.'
+      : e === 'no' ? (/iPhone|iPad/.test(navigator.userAgent) ? 'En iPhone primero añade la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí.' : 'Este navegador no admite avisos.')
+      : 'Apagados. <button class="btn sm" id="nPushOn">Activar avisos</button>';
+    if ($('#nPushOn')) $('#nPushOn').onclick = async () => { await activarPush(); pintaPush(); };
+    if ($('#nPushOff')) $('#nPushOff').onclick = async () => { await desactivarPush(); pintaPush(); }; };
+  pintaPush();
   if ($('#nTodas')) $('#nTodas').onclick = async () => { await sb.from('notificaciones').update({ leida: true }).eq('leida', false); cerrar(); cargarNotificaciones(); };
   $('#nGua').onclick = async () => {
     const p = {}; document.querySelectorAll('.nPref').forEach(i => p[i.value] = i.checked);
@@ -3687,93 +3766,327 @@ function formActividad(a, preset = {}) {
 }
 
 /* ===================== CUENTAS DEL PROFESOR ===================== */
-function calcMes(mes, prof, cls, acts, sin) {
-  const hoy = hoyISO(); const ini = mes + '-01'; const fin = addDias(addDias(ini, 32).slice(0, 8) + '01', -1);
-  const vac = new Set(acts.filter(a => confAct(a.tipo).v).map(a => a.fecha));
+/* ===================== CALENDARIO LABORAL DEL PROFESOR ===================== */
+// Festivos oficiales (España y Castilla y León). Se cargan una vez al año y luego cada profesor los edita.
+const FESTIVOS_OFICIALES = {
+  2026: [['2026-01-01', 'Año Nuevo', 'nacional'], ['2026-01-06', 'Epifanía del Señor', 'nacional'], ['2026-04-02', 'Jueves Santo', 'nacional'], ['2026-04-03', 'Viernes Santo', 'nacional'],
+    ['2026-04-23', 'Fiesta de Castilla y León', 'autonomico'], ['2026-05-01', 'Fiesta del Trabajo', 'nacional'], ['2026-08-15', 'Asunción de la Virgen', 'nacional'], ['2026-10-12', 'Fiesta Nacional de España', 'nacional'],
+    ['2026-11-02', 'Lunes siguiente a Todos los Santos', 'nacional'], ['2026-12-07', 'Lunes siguiente a la Constitución', 'nacional'], ['2026-12-08', 'Inmaculada Concepción', 'nacional'], ['2026-12-25', 'Natividad del Señor', 'nacional']],
+  2027: [['2027-01-01', 'Año Nuevo', 'nacional'], ['2027-01-06', 'Epifanía del Señor', 'nacional'], ['2027-03-25', 'Jueves Santo', 'nacional'], ['2027-03-26', 'Viernes Santo', 'nacional'],
+    ['2027-04-23', 'Fiesta de Castilla y León', 'autonomico'], ['2027-05-01', 'Fiesta del Trabajo', 'nacional'], ['2027-08-16', 'Lunes siguiente a la Asunción', 'nacional'], ['2027-10-12', 'Fiesta Nacional de España', 'nacional'],
+    ['2027-11-01', 'Todos los Santos', 'nacional'], ['2027-12-06', 'Día de la Constitución', 'nacional'], ['2027-12-08', 'Inmaculada Concepción', 'nacional'], ['2027-12-25', 'Natividad del Señor', 'nacional']]
+};
+const TIPOS_CAL = {
+  nacional: { n: 'Festivo nacional', c: '#C2410C' }, autonomico: { n: 'Festivo de Castilla y León', c: '#7A1E2E' }, local: { n: 'Festivo local', c: '#B9852F' },
+  convenio: { n: 'Festivo de convenio', c: '#3F5BA9' }, vacaciones: { n: 'Vacaciones', c: '#0F766E' }, compensado: { n: 'Libre por festivo trabajado', c: '#5B8FA3' }
+};
+const finMes = mes => addDias(addDias(mes + '-01', 32).slice(0, 8) + '01', -1);
+const esFinde = f => diaSem(f) > 5;
+function precioEn(precios, concepto, fecha) {
+  const ls = (precios || []).filter(p => p.concepto === concepto).sort((a, b) => a.desde.localeCompare(b.desde));
+  let p = ls[0]?.precio ?? null; ls.forEach(x => { if (x.desde <= fecha) p = x.precio; }); return p == null ? null : +p;
+}
+// Días festivos o de vacaciones (entre semana) en los que el profesor ha trabajado
+function festivosTrabajados(cal, cls, acts) {
+  const hoy = hoyISO();
+  const trab = new Set([...cls.filter(c => !c.en_banquillo).map(c => c.fecha), ...acts.filter(a => !confAct(a.tipo).v).map(a => a.fecha)]);
+  return cal.filter(c => c.tipo !== 'compensado' && !esFinde(c.fecha) && c.fecha <= hoy && trab.has(c.fecha))
+    .map(c => { const en = cal.find(x => x.tipo === 'compensado' && x.compensa === c.fecha); return { ...c, colocado: !!en, en: en?.fecha }; });
+}
+async function datosProfesor(profId, anio) {
+  const desde = anio + '-01-01', hasta = anio + '-12-31';
+  const [k, c, a] = await Promise.all([
+    sb.from('calendario_profesor').select('*').eq('profesor_id', profId).gte('fecha', desde).lte('fecha', hasta),
+    sb.from('clases').select('id, fecha, tipo, estado, practica_id, duracion_min, en_banquillo').eq('profesor_id', profId).gte('fecha', desde).lte('fecha', hasta),
+    sb.from('actividades').select('*').eq('profesor_id', profId).gte('fecha', desde).lte('fecha', hasta)
+  ]);
+  const acts = a.data || []; const ids = [...new Set(acts.map(x => x.curso_id).filter(Boolean))];
+  const cu = ids.length ? (await sb.from('cursos').select('id, tipo, nombre').in('id', ids)).data || [] : [];
+  return { cal: k.data || [], cls: c.data || [], acts, cursos: cu };
+}
+
+async function vCalendario() {
+  const yo = miProfesor();
+  S.cal = S.cal || { anio: +hoyISO().slice(0, 4) };
+  const prof = esProfesor() ? yo : S.profesores.find(p => p.id === (S.cal.prof || yo?.id)) || S.profesores.find(p => p.activo);
+  if (!prof) return $('#view').innerHTML = '<div class="empty">No hay profesores.</div>';
+  const mio = prof.id === yo?.id, anio = S.cal.anio;
+  $('#view').innerHTML = '<div class="empty">Cargando calendario…</div>';
+  const d = await datosProfesor(prof.id, anio);
+  const aj = mio ? (await sb.from('prof_ajustes').select('*').eq('profesor_id', prof.id).maybeSingle()).data : null;
+  const calM = Object.fromEntries(d.cal.map(c => [c.fecha, c]));
+  const trab = festivosTrabajados(d.cal, d.cls, d.acts); const pend = trab.filter(x => !x.colocado);
+  const trabSet = new Set(trab.map(x => x.fecha));
+  let lab = 0; for (let f = anio + '-01-01'; f <= anio + '-12-31'; f = addDias(f, 1)) if (!esFinde(f) && !calM[f]) lab++;
+  const vacUsadas = d.cal.filter(c => c.tipo === 'vacaciones' && !esFinde(c.fecha)).length, vacTot = aj?.vacaciones_dias ?? 22;
+  const festivos = d.cal.filter(c => ['nacional', 'autonomico', 'local', 'convenio'].includes(c.tipo)).length;
+  const hayOficiales = d.cal.some(c => ['nacional', 'autonomico'].includes(c.tipo));
+  const nomM = m => { const t = new Date(anio, m, 15).toLocaleDateString('es-ES', { month: 'long' }); return t[0].toUpperCase() + t.slice(1); };
+  const mesHtml = m => {
+    const pri = `${anio}-${String(m + 1).padStart(2, '0')}-01`, fin = finMes(pri.slice(0, 7)); let celdas = '';
+    for (let i = 1; i < diaSem(pri); i++) celdas += '<span></span>';
+    for (let f = pri; f <= fin; f = addDias(f, 1)) {
+      const c = calM[f], t = c && TIPOS_CAL[c.tipo];
+      celdas += `<button class="cd ${esFinde(f) ? 'fin' : ''} ${f === hoyISO() ? 'hoy' : ''}" data-cd="${f}" ${t ? `style="background:${t.c};color:#fff" title="${esc(c.nombre || t.n)}"` : ''} ${mio ? '' : 'disabled'}>${+f.slice(8)}${trabSet.has(f) ? '<i></i>' : ''}</button>`;
+    }
+    return `<div class="cm"><b>${nomM(m)}</b><div class="cg">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span class="ch">${x}</span>`).join('')}${celdas}</div></div>`;
+  };
+  $('#view').innerHTML = `<div class="hbar"><div class="hnav"><button id="caA">‹</button><button id="caH" style="width:auto;padding:0 14px">${anio}</button><button id="caS">›</button></div>
+      ${esProfesor() ? '' : `<select id="caP" class="selpill">${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === prof.id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>`}
+      <span class="hacts">${mio && !hayOficiales && FESTIVOS_OFICIALES[anio] ? `<button class="btn sm" id="caCar">Cargar festivos de ${anio}</button>` : ''}<button class="btn sm ghost" id="caPdf">🖨 PDF / imprimir</button></span></div>
+    ${mio && pend.length ? `<div class="aviso"><div class="tri">!</div><div style="flex:1"><b>Tienes ${pend.length} día${pend.length > 1 ? 's' : ''} pendiente${pend.length > 1 ? 's' : ''} de colocar</b> por trabajar en festivo o vacaciones: ${pend.map(x => `${fmt(x.fecha)} (${esc(x.nombre || TIPOS_CAL[x.tipo].n)}) <button class="btn sm" data-col="${x.fecha}">Colocar</button>`).join(' · ')}</div></div>` : ''}
+    ${!mio ? `<div class="sub" style="margin-bottom:8px">Solo lo puede cambiar ${esc(prof.nombre)} desde su usuario.</div>` : (!d.cal.length ? '<div class="nota" style="margin-bottom:10px">Empieza cargando los festivos del año y luego toca cada día para poner los locales, los de convenio y tus vacaciones.</div>' : '')}
+    <div class="stats"><div class="stat"><b>${lab}</b><span>Días laborables</span></div><div class="stat"><b>${festivos}</b><span>Festivos</span></div>
+      <div class="stat"><b>${vacUsadas}${mio ? ' / ' + vacTot : ''}</b><span>Vacaciones${mio ? ` · quedan ${vacTot - vacUsadas}` : ''}</span></div><div class="stat"><b style="color:${pend.length ? 'var(--red)' : 'inherit'}">${pend.length}</b><span>Días por colocar</span></div></div>
+    <div class="leyenda">${Object.values(TIPOS_CAL).map(t => `<span><i style="background:${t.c}"></i>${t.n}</span>`).join('')}<span><i style="background:#E3E8EC"></i>Fin de semana</span><span><i class="pt"></i>Trabajado</span></div>
+    <div class="cgrid">${[...Array(12).keys()].map(mesHtml).join('')}</div>`;
+  const ir2 = n => { S.cal.anio = anio + n; vCalendario(); };
+  $('#caA').onclick = () => ir2(-1); $('#caS').onclick = () => ir2(1); $('#caH').onclick = () => { S.cal.anio = +hoyISO().slice(0, 4); vCalendario(); };
+  if ($('#caP')) $('#caP').onchange = e => { S.cal.prof = e.target.value; vCalendario(); };
+  if ($('#caCar')) $('#caCar').onclick = async () => {
+    const filas = FESTIVOS_OFICIALES[anio].filter(([f]) => !calM[f]).map(([fecha, nombre, tipo]) => ({ centro_id: S.perfil.centro_id, profesor_id: prof.id, fecha, nombre, tipo }));
+    const { error } = await sb.from('calendario_profesor').insert(filas); if (error) return toast('Error: ' + error.message);
+    toast('Festivos cargados. Puedes cambiarlos tocando cada día'); vCalendario();
+  };
+  document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => colocarDia(prof, b.dataset.col, calM));
+  if (mio) document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => editarDiaCal(prof, b.dataset.cd, calM, pend, trabSet));
+  $('#caPdf').onclick = () => abrirDoc(`Calendario laboral ${anio} · ${prof.nombre}`, `<style>.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cm b{display:block;margin-bottom:4px;font-size:13px}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cg span,.cg button{font-size:10px;text-align:center;padding:3px 0;border:0;border-radius:4px;background:none;color:#0F1C24;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cg .ch{color:#56656F;font-weight:700}.cg .fin{background:#E3E8EC}.cg i{display:none}.leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;margin:10px 0}.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.leyenda .pt{display:none}@page{size:A4 landscape;margin:12mm}</style>
+    <h1>Calendario laboral ${anio}</h1><div class="sub">${esc(prof.nombre)} · ${esc(S.centro)} · ${lab} días laborables · ${festivos} festivos · ${vacUsadas} días de vacaciones</div>
+    ${document.querySelector('.leyenda').outerHTML}${document.querySelector('.cgrid').outerHTML}
+    <div class="tabla" style="margin-top:12px"><table><tr><th>Fecha</th><th>Tipo</th><th>Nota</th></tr>${d.cal.sort((a, b) => a.fecha.localeCompare(b.fecha)).map(c => `<tr><td>${fmtL(c.fecha)}</td><td>${TIPOS_CAL[c.tipo].n}</td><td>${esc(c.nombre || '')}${c.compensa ? ' (por el ' + fmt(c.compensa) + ')' : ''}</td></tr>`).join('')}</table></div>`);
+}
+function editarDiaCal(prof, fecha, calM, pend, trabSet) {
+  const c = calM[fecha]; const libres = pend.filter(p => !p.colocado);
+  abrir(`<h3>${fmtL(fecha)}</h3>${trabSet.has(fecha) ? '<div class="sub">Este día has trabajado: sus clases van aparte, fuera del objetivo.</div>' : ''}
+    <label>Qué es este día</label><div class="acts">
+    ${Object.entries(TIPOS_CAL).filter(([k]) => k !== 'compensado').map(([k, t]) => `<label class="act opt"><input type="radio" name="ct" value="${k}" ${c?.tipo === k ? 'checked' : ''}><i style="flex:none;width:12px;height:12px;border-radius:3px;background:${t.c}"></i>${t.n}</label>`).join('')}
+    ${libres.length || c?.tipo === 'compensado' ? `<label class="act opt"><input type="radio" name="ct" value="compensado" ${c?.tipo === 'compensado' ? 'checked' : ''}><i style="flex:none;width:12px;height:12px;border-radius:3px;background:${TIPOS_CAL.compensado.c}"></i>Libre por haber trabajado el…
+      <select id="ctComp" style="width:auto;margin-left:auto">${(c?.tipo === 'compensado' ? [{ fecha: c.compensa }] : []).concat(libres).map(p => `<option value="${p.fecha}">${fmt(p.fecha)}</option>`).join('')}</select></label>` : ''}</div>
+    <label>Nombre o nota</label><input id="ctN" value="${esc(c?.nombre || '')}" placeholder="Ej.: San Juan, fiestas de Ólvega…">
+    <label>Hasta (para poner varios días seguidos)</label><input id="ctH" type="date" min="${fecha}"><div class="sub">Solo se marcan los días entre semana.</div>
+    <div class="btns">${c ? '<button class="btn ghost" id="ctDel" style="color:var(--red)">Dejar laborable</button>' : ''}<button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="ctOk">Guardar</button></div>`);
+  $('#ctOk').onclick = async () => {
+    const tipo = document.querySelector('[name=ct]:checked')?.value; if (!tipo) return toast('Elige qué es el día');
+    const hasta = $('#ctH').value && $('#ctH').value > fecha ? $('#ctH').value : fecha; const fs = [];
+    for (let f = fecha; f <= hasta && fs.length < 60; f = addDias(f, 1)) if (f === fecha || !esFinde(f)) fs.push(f);
+    await sb.from('calendario_profesor').delete().eq('profesor_id', prof.id).in('fecha', fs);
+    const { error } = await sb.from('calendario_profesor').insert(fs.map(f => ({ centro_id: S.perfil.centro_id, profesor_id: prof.id, fecha: f, tipo, nombre: $('#ctN').value.trim() || null, compensa: tipo === 'compensado' ? $('#ctComp').value : null })));
+    if (error) return toast('Error: ' + error.message); cerrar(); toast(fs.length > 1 ? fs.length + ' días guardados' : 'Guardado'); vCalendario();
+  };
+  if ($('#ctDel')) $('#ctDel').onclick = async () => { await sb.from('calendario_profesor').delete().eq('id', c.id); cerrar(); vCalendario(); };
+}
+function colocarDia(prof, trabajado, calM) {
+  abrir(`<h3>Colocar el día libre</h3><div class="sub">Trabajaste el ${fmtL(trabajado)}. Elige qué día lo vas a coger: ese día no contará para el objetivo.</div>
+    <label>Día que coges</label><input id="cdF" type="date" min="${hoyISO()}">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="cdOk">Colocar</button></div>`);
+  $('#cdOk').onclick = async () => {
+    const f = $('#cdF').value; if (!f) return toast('Elige el día');
+    if (calM[f]) return toast('Ese día ya es festivo o vacaciones');
+    if (esFinde(f) && !confirm('Es fin de semana, ¿seguro?')) return;
+    const { error } = await sb.from('calendario_profesor').insert({ centro_id: S.perfil.centro_id, profesor_id: prof.id, fecha: f, tipo: 'compensado', compensa: trabajado, nombre: 'Por el ' + fmt(trabajado) });
+    if (error) return toast('Error: ' + error.message); cerrar(); toast('Día colocado el ' + fmt(f)); render();
+  };
+}
+async function avisoDiasPendientes() {
+  const yo = miProfesor(); if (!yo || S.avisoPend) return; S.avisoPend = true;
+  const d = await datosProfesor(yo.id, +hoyISO().slice(0, 4));
+  const n = festivosTrabajados(d.cal, d.cls, d.acts).filter(x => !x.colocado).length;
+  if (n) toast(`📅 Tienes ${n} día${n > 1 ? 's' : ''} trabajado${n > 1 ? 's' : ''} en festivo o vacaciones por colocar (Horarios → ${esProfesor() ? 'Mi calendario' : 'Calendarios'})`);
+}
+
+/* ===================== MIS PRECIOS Y PAGOS (solo el profesor) ===================== */
+async function misPrecios(prof, despues) {
+  const [p, a] = await Promise.all([sb.from('prof_precios').select('*').eq('profesor_id', prof.id).order('desde'), sb.from('prof_ajustes').select('*').eq('profesor_id', prof.id).maybeSingle()]);
+  const ps = p.data || [];
+  abrir(`<h3>Mis precios y vacaciones</h3><div class="sub">Solo los ves tú. Si un precio cambia, añade el nuevo con la fecha desde la que vale.</div>
+    <label>Días de vacaciones al año (laborables)</label><input id="mpV" type="number" value="${a.data?.vacaciones_dias ?? 22}">
+    <div class="fsub" style="margin-top:12px">Precios</div>
+    ${ps.map(x => `<div class="mrow"><span>${x.concepto === 'clase' ? 'Clase extra / superávit' : 'Hora de CAP (por defecto)'} · desde ${fmt(x.desde)}</span><span><b>${euros(x.precio)}</b> <button class="more" data-mpx="${x.id}">✕</button></span></div>`).join('') || '<div class="sub">Aún sin precios.</div>'}
+    <div class="row2" style="margin-top:8px"><div><label>Nuevo precio de</label><select id="mpC"><option value="clase">Clase extra / superávit</option><option value="cap">Hora de CAP</option></select></div><div><label>€</label><input id="mpP" type="number" step="0.01"></div></div>
+    <label>Desde</label><input id="mpD" type="date" value="${hoyISO().slice(0, 4)}-01-01">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button><button class="btn" id="mpOk">Guardar</button></div>`);
+  document.querySelectorAll('[data-mpx]').forEach(b => b.onclick = async () => { await sb.from('prof_precios').delete().eq('id', b.dataset.mpx); misPrecios(prof, despues); });
+  $('#mpOk').onclick = async () => {
+    await sb.from('prof_ajustes').upsert({ profesor_id: prof.id, centro_id: S.perfil.centro_id, vacaciones_dias: +$('#mpV').value || 22 });
+    if ($('#mpP').value) { const { error } = await sb.from('prof_precios').insert({ centro_id: S.perfil.centro_id, profesor_id: prof.id, concepto: $('#mpC').value, precio: r2(+$('#mpP').value), desde: $('#mpD').value || hoyISO() }); if (error) return toast('Error: ' + error.message); }
+    cerrar(); toast('Guardado'); if (despues) despues();
+  };
+}
+function apuntarPago(prof, cursos, pre = {}, despues) {
+  abrir(`<h3>Pago recibido</h3><div class="sub">Lo que te ha pagado la autoescuela. Solo lo ves tú.</div>
+    <div class="row2"><div><label>Fecha</label><input id="ppF" type="date" value="${hoyISO()}"></div><div><label>Importe €</label><input id="ppI" type="number" step="0.01" value="${pre.importe ?? ''}"></div></div>
+    <label>De qué</label><select id="ppC"><option value="clases" ${pre.concepto !== 'cap' ? 'selected' : ''}>Clases extra / superávit</option><option value="cap" ${pre.concepto === 'cap' ? 'selected' : ''}>Curso CAP / ADR</option></select>
+    <div id="ppCurBox" class="${pre.concepto === 'cap' ? '' : 'hidden'}"><label>Curso</label><select id="ppCur"><option value="">—</option>${cursos.map(c => `<option value="${c.id}" ${c.id === pre.curso_id ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('')}</select></div>
+    <label>Nota</label><input id="ppN" placeholder="Opcional">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="ppOk">Guardar</button></div>`);
+  $('#ppC').onchange = () => $('#ppCurBox').classList.toggle('hidden', $('#ppC').value !== 'cap');
+  $('#ppOk').onclick = async () => {
+    if (!(+$('#ppI').value)) return toast('Pon el importe');
+    const { error } = await sb.from('prof_pagos').insert({ centro_id: S.perfil.centro_id, profesor_id: prof.id, fecha: $('#ppF').value || hoyISO(), importe: r2(+$('#ppI').value), concepto: $('#ppC').value,
+      curso_id: $('#ppC').value === 'cap' ? ($('#ppCur').value || null) : null, nota: $('#ppN').value.trim() || null });
+    if (error) return toast('Error: ' + error.message); cerrar(); toast('Pago apuntado'); if (despues) despues();
+  };
+}
+function precioCurso(prof, cu, actual, despues) {
+  abrir(`<h3>${esc(cu.nombre)}</h3><div class="sub">Precio por hora que te pagan en este curso.</div>
+    <label>€ por hora</label><input id="pcP" type="number" step="0.01" value="${actual ?? ''}">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="pcOk">Guardar</button></div>`);
+  $('#pcOk').onclick = async () => {
+    const { error } = await sb.from('prof_cap').upsert({ centro_id: S.perfil.centro_id, profesor_id: prof.id, curso_id: cu.id, precio_hora: r2(+$('#pcP').value || 0) }, { onConflict: 'profesor_id,curso_id' });
+    if (error) return toast('Error: ' + error.message); cerrar(); if (despues) despues();
+  };
+}
+
+function calcMes(mes, prof, cls, acts, sin, ctx = {}) {
+  const hoy = hoyISO(); const ini = mes + '-01'; const fin = finMes(mes);
+  const cal = ctx.cal || []; const calM = Object.fromEntries(cal.map(c => [c.fecha, c]));
+  const usaCal = cal.some(c => c.fecha.slice(0, 4) === mes.slice(0, 4));
+  const vacAct = new Set(acts.filter(a => confAct(a.tipo).v).map(a => a.fecha));
+  const noLab = d => esFinde(d) || (usaCal ? !!calM[d] : (vacAct.has(d) || sin.some(s => s.fecha === d && (!s.seccion_id || s.seccion_id === prof.seccion_id))));
+  const festivo = d => usaCal && !!calM[d] && calM[d].tipo !== 'compensado';   // festivo o vacaciones del profesor
   let lab = 0, labHoy = 0;
-  for (let d = ini; d <= fin; d = addDias(d, 1)) {
-    if (diaSem(d) > 5 || vac.has(d)) continue;
-    if (sin.some(s => s.fecha === d && (!s.seccion_id || s.seccion_id === prof.seccion_id))) continue;
-    lab++; if (d <= hoy) labHoy++;
-  }
+  for (let d = ini; d <= fin; d = addDias(d, 1)) if (!noLab(d)) { lab++; if (d <= hoy) labHoy++; }
   const obj = +prof.objetivo_dia || 9;
+  const curso = id => (ctx.cursos || []).find(c => c.id === id);
+  // CAP continua, ADR y otros: siempre aparte. CAP inicial: aparte solo en fin de semana o festivo.
+  const capAparte = a => { if (!a.curso_id) return false; const c = curso(a.curso_id); if (!c) return !confAct(a.tipo).c; return /inicial/i.test(c.tipo) ? (esFinde(a.fecha) || festivo(a.fecha)) : true; };
+  const val = c => (c.duracion_min || 45) / 45;
   const delMes = cls.filter(c => c.fecha >= ini && c.fecha <= fin && !c.en_banquillo);
   const hechas = delMes.filter(c => c.fecha <= hoy), futuras = delMes.filter(c => c.fecha > hoy);
-  const val = c => (c.duracion_min || 45) / 45;
+  const normales = hechas.filter(c => !festivo(c.fecha)), extrasC = hechas.filter(c => festivo(c.fecha));
   const porPerm = {};
-  hechas.forEach(c => { const pr = (S.practicas || []).find(p => p.id === c.practica_id); const k = `${codPer(pr?.permiso_id) || '—'} · ${(TIPOS_CLASE[c.tipo] || c.tipo).split(' ')[0]}`;
+  normales.forEach(c => { const pr = (S.practicas || []).find(p => p.id === c.practica_id); const k = `${codPer(pr?.permiso_id) || '—'} · ${(TIPOS_CLASE[c.tipo] || c.tipo).split(' ')[0]}`;
     porPerm[k] = porPerm[k] || { n: 0, can: 0 }; porPerm[k].n += val(c); if (c.estado === 'cancelada') porPerm[k].can += val(c); });
-  const porAct = {};
-  acts.filter(a => a.fecha >= ini && a.fecha <= fin && a.fecha <= hoy && !confAct(a.tipo).v).forEach(a => { porAct[a.tipo] = (porAct[a.tipo] || 0) + a.minutos; });
-  const nClases = hechas.reduce((s, c) => s + val(c), 0);
+  const actsMes = acts.filter(a => a.fecha >= ini && a.fecha <= fin && a.fecha <= hoy && !confAct(a.tipo).v);
+  const cap = actsMes.filter(capAparte), resto = actsMes.filter(a => !capAparte(a));
+  const restoN = resto.filter(a => !festivo(a.fecha)), restoE = resto.filter(a => festivo(a.fecha));
+  const porAct = {}; restoN.forEach(a => { porAct[a.tipo] = (porAct[a.tipo] || 0) + a.minutos; });
+  const nClases = normales.reduce((s, c) => s + val(c), 0);
   const nAct = Object.entries(porAct).filter(([t]) => confAct(t).c).reduce((s, [, m]) => s + enClases(m), 0);
   const aparte = Object.entries(porAct).filter(([t]) => !confAct(t).c).reduce((s, [, m]) => s + m, 0);
+  // Extras: lo trabajado en festivos o vacaciones, por día (para valorarlo con el precio de ese día)
+  const extrasDias = {};
+  extrasC.forEach(c => extrasDias[c.fecha] = (extrasDias[c.fecha] || 0) + val(c));
+  const minE = {}; restoE.filter(a => confAct(a.tipo).c).forEach(a => minE[a.fecha] = (minE[a.fecha] || 0) + a.minutos);
+  Object.entries(minE).forEach(([f, m]) => extrasDias[f] = (extrasDias[f] || 0) + enClases(m));
+  const extras = Object.values(extrasDias).reduce((s, n) => s + n, 0);
+  const capCursos = {}; cap.forEach(a => { const k = a.curso_id; capCursos[k] = capCursos[k] || { min: 0, fechas: [] }; capCursos[k].min += a.minutos; capCursos[k].fechas.push(a.fecha); });
   const objetivo = lab * obj, objHoy = labHoy * obj, total = nClases + nAct;
   return { mes, lab, labHoy, obj, objetivo, objHoy, nClases, nAct, total, aparte, porPerm, porAct, futuras: futuras.reduce((s, c) => s + val(c), 0),
-    canceladas: hechas.filter(c => c.estado === 'cancelada').reduce((s, c) => s + val(c), 0), vac: vac.size,
-    saldo: total - (fin < hoy ? objetivo : objHoy), cerrado: fin < hoy };
+    canceladas: normales.filter(c => c.estado === 'cancelada').reduce((s, c) => s + val(c), 0), vac: usaCal ? cal.filter(c => c.fecha >= ini && c.fecha <= fin && !esFinde(c.fecha)).length : vacAct.size,
+    saldo: total - (fin < hoy ? objetivo : objHoy), cerrado: fin < hoy, extras, extrasDias, capCursos, usaCal };
 }
 async function vCuentas() {
-  const yo = miProfesor();
+  const prof = miProfesor();
+  if (!prof) return $('#view').innerHTML = '<div class="empty">Las cuentas son de cada profesor y solo las ve él desde su usuario.</div>';
   S.cu = S.cu || { mes: hoyISO().slice(0, 7), ver: 'mes' };
-  const prof = esProfesor() ? yo : S.profesores.find(p => p.id === (S.cu.prof || S.hor.prof)) || S.profesores.find(p => p.activo);
-  if (!prof) return $('#view').innerHTML = '<div class="empty">No hay profesores.</div>';
   const anio = S.cu.mes.slice(0, 4);
-  const desde = S.cu.ver === 'anio' ? anio + '-01-01' : S.cu.mes + '-01', hasta = S.cu.ver === 'anio' ? anio + '-12-31' : addDias(addDias(S.cu.mes + '-01', 32).slice(0, 8) + '01', -1);
   $('#view').innerHTML = '<div class="empty">Contando…</div>';
-  const [c, a, s] = await Promise.all([
-    sb.from('clases').select('id, fecha, tipo, estado, practica_id, duracion_min, en_banquillo').eq('profesor_id', prof.id).gte('fecha', desde).lte('fecha', hasta),
-    sb.from('actividades').select('*').eq('profesor_id', prof.id).gte('fecha', desde).lte('fecha', hasta),
-    sb.from('dias_sin_clase').select('*').gte('fecha', desde).lte('fecha', hasta)
+  const [d, s, pr, pc, pg] = await Promise.all([
+    datosProfesor(prof.id, +anio),
+    sb.from('dias_sin_clase').select('*').gte('fecha', anio + '-01-01').lte('fecha', anio + '-12-31'),
+    sb.from('prof_precios').select('*').eq('profesor_id', prof.id),
+    sb.from('prof_cap').select('*').eq('profesor_id', prof.id),
+    sb.from('prof_pagos').select('*').eq('profesor_id', prof.id).order('fecha', { ascending: false })
   ]);
-  const cls = c.data || [], acts = a.data || [], sin = s.data || [];
+  const { cls, acts, cal, cursos } = d, sin = s.data || [], precios = pr.data || [], capP = pc.data || [], pagos = pg.data || [];
+  const ctx = { cal, cursos };
+  const pend = festivosTrabajados(cal, cls, acts).filter(x => !x.colocado);
   const nomMes = m => { const t = new Date(m + '-15').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }); return t[0].toUpperCase() + t.slice(1); };
-  const sal = v => `<b style="color:${v >= 0 ? 'var(--ok)' : 'var(--red)'}">${v >= 0 ? '+' : ''}${(Math.round(v * 10) / 10).toLocaleString('es-ES')}</b>`;
   const n1 = v => (Math.round(v * 10) / 10).toLocaleString('es-ES');
-  const cab = `<div class="hbar"><div class="hnav"><button id="cuA">‹</button><button id="cuH" style="width:auto;padding:0 14px;white-space:nowrap;">${S.cu.ver === 'anio' ? anio : nomMes(S.cu.mes)}</button><button id="cuS">›</button></div>
-    ${esProfesor() ? '' : `<select id="cuP" class="selpill">${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === prof.id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>`}
+  const sal = v => `<b style="color:${v >= 0 ? 'var(--ok)' : 'var(--red)'}">${v >= 0 ? '+' : ''}${n1(v)}</b>`;
+  const cab = `<div class="hbar"><div class="hnav"><button id="cuA">‹</button><button id="cuH" style="width:auto;padding:0 14px;white-space:nowrap">${S.cu.ver === 'anio' ? anio : nomMes(S.cu.mes)}</button><button id="cuS">›</button></div>
     <div class="vtog" style="margin:0"><button data-cv="mes" class="${S.cu.ver === 'mes' ? 'on' : ''}">Mes</button><button data-cv="anio" class="${S.cu.ver === 'anio' ? 'on' : ''}">Año</button></div>
-    <span class="hacts"><button class="btn sm ghost" id="cuImp">🖨 Informe</button><button class="btn sm" id="cuNew">+ Actividad</button></span></div>`;
+    <span class="hacts"><button class="btn sm ghost" id="cuPre">€ Mis precios</button><button class="btn sm ghost" id="cuImp">🖨 Informe</button><button class="btn sm" id="cuNew">+ Actividad</button></span></div>
+    ${pend.length ? `<div class="aviso"><div class="tri">!</div><div style="flex:1">Tienes <b>${pend.length} día${pend.length > 1 ? 's' : ''}</b> trabajado${pend.length > 1 ? 's' : ''} en festivo o vacaciones por colocar: ${pend.map(x => fmt(x.fecha)).join(', ')}. <a href="#" id="cuIrCal">Colocarlos en el calendario</a></div></div>` : ''}
+    ${cal.length ? '' : '<div class="nota" style="margin-bottom:10px">Aún no tienes tu calendario laboral de este año: hasta que lo hagas, se usan los días sin clase de la autoescuela. Está en «Mi calendario».</div>'}`;
+  // ---- CAP por curso (año) y dinero
+  const capInfo = () => {
+    const acc = {}; for (let i = 1; i <= 12; i++) { const m = `${anio}-${String(i).padStart(2, '0')}`; const x = calcMes(m, prof, cls, acts, sin, ctx);
+      Object.entries(x.capCursos).forEach(([id, v]) => { acc[id] = acc[id] || { min: 0, fechas: [] }; acc[id].min += v.min; acc[id].fechas.push(...v.fechas); }); }
+    return Object.entries(acc).map(([id, v]) => { const cu = cursos.find(c => c.id === id) || { id, nombre: 'Curso', tipo: '' };
+      const ph = capP.find(c => c.curso_id === id)?.precio_hora ?? precioEn(precios, 'cap', v.fechas.sort()[0]);
+      const imp = ph == null ? null : r2(v.min / 60 * ph); const pag = pagos.filter(p => p.concepto === 'cap' && p.curso_id === id).reduce((s, p) => s + +p.importe, 0);
+      return { cu, min: v.min, ph, imp, pag }; });
+  };
   let cuerpo;
   if (S.cu.ver === 'anio') {
     const primero = [...cls, ...acts].map(x => x.fecha.slice(0, 7)).sort()[0] || hoyISO().slice(0, 7);
-    const ms = []; for (let i = 1; i <= 12; i++) { const m = `${anio}-${String(i).padStart(2, '0')}`; if (m + '-01' <= hoyISO() && m >= primero) ms.push(calcMes(m, prof, cls, acts, sin)); }
-    const tot = ms.reduce((t, x) => ({ obj: t.obj + (x.cerrado ? x.objetivo : x.objHoy), hechas: t.hechas + x.total, saldo: t.saldo + x.saldo, aparte: t.aparte + x.aparte }), { obj: 0, hechas: 0, saldo: 0, aparte: 0 });
+    const ms = []; for (let i = 1; i <= 12; i++) { const m = `${anio}-${String(i).padStart(2, '0')}`; if (m + '-01' <= hoyISO() && m >= primero) ms.push(calcMes(m, prof, cls, acts, sin, ctx)); }
+    const tot = ms.reduce((t, x) => ({ obj: t.obj + (x.cerrado ? x.objetivo : x.objHoy), hechas: t.hechas + x.total, saldo: t.saldo + x.saldo, extras: t.extras + x.extras }), { obj: 0, hechas: 0, saldo: 0, extras: 0 });
+    const extrasEur = ms.reduce((s, x) => s + Object.entries(x.extrasDias).reduce((a, [f, n]) => a + n * (precioEn(precios, 'clase', f) || 0), 0), 0);
+    const pClase = precioEn(precios, 'clase', hoyISO());
+    const superEur = tot.saldo > 0 && pClase ? tot.saldo * pClase : 0;
+    const caps = capInfo(); const capEur = caps.reduce((s, c) => s + (c.imp || 0), 0);
+    const pagAnio = pagos.filter(p => p.fecha.slice(0, 4) === anio);
+    const pagCl = pagAnio.filter(p => p.concepto === 'clases').reduce((s, p) => s + +p.importe, 0), pagCap = pagAnio.filter(p => p.concepto === 'cap').reduce((s, p) => s + +p.importe, 0);
+    const deben = extrasEur + superEur + capEur - pagCl - pagCap;
     cuerpo = `<div class="stats"><div class="stat"><b>${n1(tot.hechas)}</b><span>Clases hechas</span></div><div class="stat"><b>${n1(tot.obj)}</b><span>Objetivo a hoy</span></div>
-      <div class="stat"><b style="color:${tot.saldo >= 0 ? 'var(--ok)' : 'var(--red)'}">${tot.saldo >= 0 ? '+' : ''}${n1(tot.saldo)}</b><span>${tot.saldo >= 0 ? 'Superávit' : 'Déficit'} del año</span></div><div class="stat"><b>${durTxt(tot.aparte)}</b><span>Aparte (no cuenta)</span></div></div>
-      <div class="tabla"><table><tr><th>Mes</th><th>Días lab.</th><th>Objetivo</th><th>Clases</th><th>Actividades</th><th>Total</th><th>Saldo</th></tr>
-      ${ms.map(x => `<tr data-cm="${x.mes}" class="click"><td>${nomMes(x.mes)}${x.cerrado ? '' : ' <small>(en curso)</small>'}</td><td>${x.cerrado ? x.lab : x.labHoy + '/' + x.lab}</td><td>${n1(x.cerrado ? x.objetivo : x.objHoy)}</td><td>${n1(x.nClases)}</td><td>${x.nAct}</td><td><b>${n1(x.total)}</b></td><td>${sal(x.saldo)}</td></tr>`).join('')}</table></div>
-      <div class="sub" style="margin-top:8px">Empieza a contar desde el primer mes con clases apuntadas. A final de año se compensan los meses con más y con menos clases. Pulsa un mes para ver el detalle.</div>`;
+      <div class="stat"><b style="color:${tot.saldo >= 0 ? 'var(--ok)' : 'var(--red)'}">${tot.saldo >= 0 ? '+' : ''}${n1(tot.saldo)}</b><span>${tot.saldo >= 0 ? 'Superávit' : 'Déficit'} del año</span></div>
+      <div class="stat"><b>${n1(tot.extras)}</b><span>Extras en festivos</span></div><div class="stat"><b style="color:${deben > 0.009 ? 'var(--ocre)' : 'var(--ok)'}">${euros(deben)}</b><span>Te deben ahora</span></div></div>
+      <div class="fgrid" style="margin-top:8px">
+      <section class="fbox" style="grid-column:span 2"><div class="fbt"><h3>Mes a mes</h3></div><div class="tabla"><table><tr><th>Mes</th><th>Días lab.</th><th>Objetivo</th><th>Clases</th><th>Actividades</th><th>Total</th><th>Saldo</th><th>Extras</th></tr>
+      ${ms.map(x => `<tr data-cm="${x.mes}" class="click"><td>${nomMes(x.mes)}${x.cerrado ? '' : ' <small>(en curso)</small>'}</td><td>${x.cerrado ? x.lab : x.labHoy + '/' + x.lab}</td><td>${n1(x.cerrado ? x.objetivo : x.objHoy)}</td><td>${n1(x.nClases)}</td><td>${x.nAct}</td><td><b>${n1(x.total)}</b></td><td>${sal(x.saldo)}</td><td>${x.extras ? n1(x.extras) : '—'}</td></tr>`).join('')}</table></div>
+      <div class="sub" style="margin-top:6px">Los extras (clases en festivo o vacaciones) y el CAP que va aparte no entran en el objetivo ni en el saldo.</div></section>
+      <section class="fbox"><div class="fbt"><h3>Dinero ${anio}</h3><button class="btn sm" id="cuPag">+ Pago recibido</button></div>
+        <div class="mrow"><span>Clases extra en festivos (${n1(tot.extras)})</span><b>${euros(extrasEur)}</b></div>
+        <div class="mrow"><span>Superávit del año (${tot.saldo > 0 ? n1(tot.saldo) : 0} × ${pClase ? euros(pClase) : '—'})</span><b>${euros(superEur)}</b></div>
+        <div class="mrow"><span>CAP y cursos aparte</span><b>${euros(capEur)}</b></div>
+        <div class="mrow"><span>Pagado por clases</span><b>− ${euros(pagCl)}</b></div>
+        <div class="mrow"><span>Pagado por cursos</span><b>− ${euros(pagCap)}</b></div>
+        <div class="mrow" style="background:var(--soft)"><span><b>Te deben</b></span><b>${euros(deben)}</b></div>
+        ${!precios.length ? '<div class="sub">Pon tus precios en «€ Mis precios» para calcular el dinero.</div>' : '<div class="sub">El superávit es orientativo hasta que acabe el año.</div>'}</section>
+      <section class="fbox"><div class="fbt"><h3>Cursos aparte</h3></div>
+        ${caps.length ? caps.map(c => { const p = c.imp == null ? null : c.imp - c.pag; return `<div class="mrow click" data-cp="${c.cu.id}"><span><b>${esc(c.cu.nombre)}</b><br><small class="sub">${durTxt(c.min)} · ${c.ph == null ? 'sin precio' : euros(c.ph) + '/h'}</small></span>
+          <span style="text-align:right">${c.imp == null ? '—' : euros(c.imp)}<br>${c.imp == null ? '' : p <= 0.009 ? '<span class="pill ok">Pagado</span>' : c.pag ? `<span class="pill ad">Faltan ${euros(p)}</span>` : '<span class="pill no">Sin pagar</span>'}</span></div>`; }).join('')
+          : '<div class="sub">Sin cursos aparte este año. CAP continua y mercancías peligrosas siempre van aparte; CAP inicial solo en fin de semana o festivo.</div>'}</section>
+      <section class="fbox"><div class="fbt"><h3>Pagos recibidos</h3></div>
+        ${pagAnio.map(p => `<div class="mrow"><span>${fmt(p.fecha)} · ${p.concepto === 'cap' ? esc(cursos.find(c => c.id === p.curso_id)?.nombre || 'Curso') : 'Clases'}${p.nota ? ' · ' + esc(p.nota) : ''}</span><span><b>${euros(p.importe)}</b> <button class="more" data-px="${p.id}">✕</button></span></div>`).join('') || '<div class="sub">Aún no has apuntado pagos este año.</div>'}</section>
+      </div>`;
   } else {
-    const x = calcMes(S.cu.mes, prof, cls, acts, sin);
-    const filasP = Object.entries(x.porPerm).sort((p1, p2) => p2[1].n - p1[1].n);
-    const filasA = Object.entries(x.porAct).sort((p1, p2) => p2[1] - p1[1]);
+    const x = calcMes(S.cu.mes, prof, cls, acts, sin, ctx);
+    const filasP = Object.entries(x.porPerm).sort((p1, p2) => p2[1].n - p1[1].n), filasA = Object.entries(x.porAct).sort((p1, p2) => p2[1] - p1[1]);
     cuerpo = `<div class="stats"><div class="stat"><b>${n1(x.total)}</b><span>Clases hechas</span></div><div class="stat"><b>${n1(x.cerrado ? x.objetivo : x.objHoy)}</b><span>${x.cerrado ? 'Objetivo del mes' : 'Objetivo a hoy'}</span></div>
-      <div class="stat"><b style="color:${x.saldo >= 0 ? 'var(--ok)' : 'var(--red)'}">${x.saldo >= 0 ? '+' : ''}${n1(x.saldo)}</b><span>${x.saldo >= 0 ? 'Superávit' : 'Déficit'}</span></div><div class="stat"><b>${n1(x.futuras)}</b><span>Programadas que faltan</span></div></div>
+      <div class="stat"><b style="color:${x.saldo >= 0 ? 'var(--ok)' : 'var(--red)'}">${x.saldo >= 0 ? '+' : ''}${n1(x.saldo)}</b><span>${x.saldo >= 0 ? 'Superávit' : 'Déficit'}</span></div>
+      <div class="stat"><b>${n1(x.extras)}</b><span>Extras en festivos</span></div><div class="stat"><b>${n1(x.futuras)}</b><span>Programadas que faltan</span></div></div>
       <div class="fgrid" style="margin-top:8px">
       <section class="fbox"><div class="fbt"><h3>Clases por permiso</h3><span class="sub">${n1(x.nClases)}</span></div>
         ${filasP.length ? filasP.map(([k, v]) => `<div class="mrow"><span>${esc(k)}</span><span><b>${n1(v.n)}</b>${v.can ? ` <small class="sub">(${n1(v.can)} canceladas)</small>` : ''}</span></div>`).join('') : '<div class="sub">Sin clases todavía.</div>'}
-        ${x.canceladas ? `<div class="sub">Las canceladas cuentan como dadas.</div>` : ''}</section>
+        ${x.canceladas ? '<div class="sub">Las canceladas cuentan como dadas.</div>' : ''}</section>
       <section class="fbox"><div class="fbt"><h3>Otras actividades</h3><span class="sub">${x.nAct} clases</span></div>
         ${filasA.length ? filasA.map(([t, m]) => { const cf = confAct(t); return `<div class="mrow"><span><i class="dotc" style="background:${colAct(t)}"></i>${esc(t)}</span><span>${durTxt(m)} → <b>${cf.c ? enClases(m) + ' cl.' : 'aparte'}</b>${cf.c && m % 45 ? ` <small class="sub">sobran ${m % 45} min</small>` : ''}</span></div>`; }).join('') : '<div class="sub">Sin actividades este mes.</div>'}
         <div class="sub">Cada 45 min = 1 clase. Lo que sobra no pasa al mes siguiente.</div></section>
+      <section class="fbox"><div class="fbt"><h3>Aparte</h3></div>
+        ${Object.keys(x.extrasDias).length ? Object.entries(x.extrasDias).map(([f, n]) => `<div class="mrow"><span>Festivo trabajado · ${fmt(f)}</span><b>${n1(n)} cl.</b></div>`).join('') : ''}
+        ${Object.entries(x.capCursos).map(([id, v]) => `<div class="mrow"><span>${esc(cursos.find(c => c.id === id)?.nombre || 'Curso')}</span><b>${durTxt(v.min)}</b></div>`).join('')}
+        ${!Object.keys(x.extrasDias).length && !Object.keys(x.capCursos).length ? '<div class="sub">Nada aparte este mes.</div>' : '<div class="sub">No cuenta para el objetivo; se paga aparte (mira la vista «Año»).</div>'}</section>
       <section class="fbox"><div class="fbt"><h3>El mes</h3></div>
         <div class="mrow"><span>Días laborables</span><b>${x.lab}${x.cerrado ? '' : ` (${x.labHoy} hasta hoy)`}</b></div>
-        <div class="mrow"><span>Objetivo por día</span><b>${n1(x.obj)}</b></div>
-        <div class="mrow"><span>Objetivo del mes</span><b>${n1(x.objetivo)}</b></div>
-        ${x.vac ? `<div class="mrow"><span>Vacaciones / días libres</span><b>${x.vac}</b></div>` : ''}
-        ${x.aparte ? `<div class="mrow"><span>Aparte (no cuenta)</span><b>${durTxt(x.aparte)}</b></div>` : ''}
-        <div class="sub">Los días sin clases del centro y las vacaciones no cuentan como laborables.</div></section></div>`;
+        <div class="mrow"><span>Objetivo por día</span><b>${n1(x.obj)}</b></div><div class="mrow"><span>Objetivo del mes</span><b>${n1(x.objetivo)}</b></div>
+        ${x.vac ? `<div class="mrow"><span>Festivos, vacaciones y días libres</span><b>${x.vac}</b></div>` : ''}
+        <div class="sub">${x.usaCal ? 'Según tu calendario laboral.' : 'Sin calendario laboral: se usan los días sin clase de la autoescuela.'}</div></section></div>`;
   }
   $('#view').innerHTML = cab + cuerpo;
-  const mover = n => { if (S.cu.ver === 'anio') S.cu.mes = (+anio + n) + S.cu.mes.slice(4); else { const d = new Date(S.cu.mes + '-15'); d.setMonth(d.getMonth() + n); S.cu.mes = d.toISOString().slice(0, 7); } vCuentas(); };
+  const mover = n => { if (S.cu.ver === 'anio') S.cu.mes = (+anio + n) + S.cu.mes.slice(4); else { const dd = new Date(S.cu.mes + '-15'); dd.setMonth(dd.getMonth() + n); S.cu.mes = dd.toISOString().slice(0, 7); } vCuentas(); };
   $('#cuA').onclick = () => mover(-1); $('#cuS').onclick = () => mover(1); $('#cuH').onclick = () => { S.cu.mes = hoyISO().slice(0, 7); vCuentas(); };
-  if ($('#cuP')) $('#cuP').onchange = e => { S.cu.prof = e.target.value; vCuentas(); };
   document.querySelectorAll('[data-cv]').forEach(b => b.onclick = () => { S.cu.ver = b.dataset.cv; vCuentas(); });
   document.querySelectorAll('[data-cm]').forEach(r => r.onclick = () => { S.cu.mes = r.dataset.cm; S.cu.ver = 'mes'; vCuentas(); });
   $('#cuNew').onclick = () => formActividad(null, { fecha: hoyISO(), prof: prof.id });
+  $('#cuPre').onclick = () => misPrecios(prof, vCuentas);
+  if ($('#cuIrCal')) $('#cuIrCal').onclick = e => { e.preventDefault(); S.sub = 3; render(); };
+  if ($('#cuPag')) $('#cuPag').onclick = () => apuntarPago(prof, cursos, {}, vCuentas);
+  document.querySelectorAll('[data-px]').forEach(b => b.onclick = async () => { if (!confirm('¿Borrar este pago?')) return; await sb.from('prof_pagos').delete().eq('id', b.dataset.px); vCuentas(); });
+  document.querySelectorAll('[data-cp]').forEach(r => r.onclick = () => {
+    const c = capInfo().find(x => x.cu.id === r.dataset.cp);
+    abrir(`<h3>${esc(c.cu.nombre)}</h3><div class="sub">${durTxt(c.min)} · ${c.ph == null ? 'sin precio' : euros(c.ph) + ' la hora'} · ${c.imp == null ? '' : euros(c.imp)} · pagado ${euros(c.pag)}</div>
+      <div class="acts"><button class="act" id="cpPr">€ Precio por hora de este curso</button><button class="act" id="cpPa">✅ Me lo han pagado${c.imp != null && c.imp - c.pag > 0 ? ` (${euros(c.imp - c.pag)})` : ''}</button></div>
+      <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+    $('#cpPr').onclick = () => precioCurso(prof, c.cu, c.ph, vCuentas);
+    $('#cpPa').onclick = () => apuntarPago(prof, cursos, { concepto: 'cap', curso_id: c.cu.id, importe: c.imp != null ? r2(Math.max(0, c.imp - c.pag)) : '' }, vCuentas);
+  });
   $('#cuImp').onclick = () => abrirDoc(`Cuentas · ${prof.nombre}`, `<h1>Cuentas de ${esc(prof.nombre)}</h1><div class="sub">${S.cu.ver === 'anio' ? 'Año ' + anio : nomMes(S.cu.mes)} · ${esc(S.centro)}</div>` + $('#view').innerHTML.replace(/<div class="hbar">[\s\S]*?<\/span><\/div>/, ''));
 }
+
 /* ===================== TEÓRICA ===================== */
 async function vTeorica() {
   cabecera('Teórica', 'Matriculados que aún no han aprobado el teórico', subTabs(SECS.find(s => s.id === 'teorica').sub, S.sub));
@@ -4335,9 +4648,10 @@ async function vHorarios() {
   const f = S.hor.fecha;
   const titulo = S.sub === 0 ? new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
     : S.sub === 1 ? `Semana del ${fmt(lunesDe(f))}` : new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-  cabecera('Horarios', S.sub === 3 ? 'Clases, actividades y objetivo' : titulo, subTabs(secVisibles().find(x => x.id === 'horarios').sub, S.sub));
+  cabecera('Horarios', S.sub === 3 ? 'Calendario laboral' : S.sub === 4 ? 'Clases, actividades, objetivo y pagos' : titulo, subTabs(secVisibles().find(x => x.id === 'horarios').sub, S.sub));
   if (!S.practicasCargadas) { await cargarPracticas(); S.practicasCargadas = true; }
-  if (S.sub === 3) return vCuentas();
+  if (S.sub === 3) return vCalendario();
+  if (S.sub === 4) return vCuentas();
   const desde = S.sub === 0 ? f : S.sub === 1 ? lunesDe(f) : lunesDe(f.slice(0, 8) + '01');
   const hasta = S.sub === 0 ? f : S.sub === 1 ? addDias(lunesDe(f), 6) : addDias(desde, 41);
   $('#view').innerHTML = '<div class="empty">Cargando horario…</div>';
@@ -4733,11 +5047,11 @@ function formProfesor(id) {
     <label>Permisos que enseña</label>${chkPermisos(p.permisos)}
     <label>Color en el horario</label><div class="cols">${COLORES.map(c => `<button type="button" class="col ${c === p.color ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
     <label class="chk"><input type="checkbox" id="xAct" ${p.activo ? 'checked' : ''}> En activo</label>
-    ${id && !p.perfil_id && esAdmin() ? `<button class="act" id="xInv" style="margin-top:12px;width:100%">✉️ Darle usuario para la app<small>Le preparamos el acceso con su correo</small></button>` : ''}
+    ${id && !p.perfil_id && esAdmin() ? `<button class="act" id="xInv" style="margin-top:12px;width:100%">🔑 Darle usuario para la app<small>Usuario y contraseña, sin correo</small></button>` : ''}
     <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
   let color = p.color;
   document.querySelectorAll('.col').forEach(b => b.onclick = () => { document.querySelectorAll('.col').forEach(x => x.classList.remove('on')); b.classList.add('on'); color = b.dataset.c; });
-  if ($('#xInv')) $('#xInv').onclick = () => formInvitar({ nombre: p.nombre, rol:'profesor', seccion_id: p.seccion_id, profesor_id: p.id });
+  if ($('#xInv')) $('#xInv').onclick = () => formCrearUsuario({ nombre: p.nombre, rol:'profesor', seccion_id: p.seccion_id, profesor_id: p.id });
   $('#xOk').onclick = async () => {
     if (!$('#xNom').value.trim()) return toast('Falta el nombre');
     if (await guardar('profesores', id, { nombre: $('#xNom').value.trim(), dni: $('#xDni').value.trim().toUpperCase() || null, telefono: $('#xTel').value.trim(), seccion_id: $('#xSec').value || null,
@@ -4889,7 +5203,7 @@ async function ajUsuarios() {
     esAdmin() ? sb.from('invitaciones').select('*').order('created_at') : Promise.resolve({ data: [] })
   ]);
   $('#view').innerHTML = `
-    <div class="lhead"><span></span>${esAdmin() ? '<button class="btn sm" id="aNew">+ Invitar usuario</button>' : ''}</div>
+    <div class="lhead"><span></span>${esAdmin() ? '<span style="display:flex;gap:6px"><button class="btn sm ghost" id="aNew">Invitar por correo</button><button class="btn sm" id="aCre">+ Crear usuario</button></span>' : ''}</div>
     <div class="sect">Usuarios del centro</div>
     <div class="lista2">${(us || []).map(u => `
       <div class="card ${esAdmin() && u.id !== S.perfil.id ? 'click' : ''}" data-u="${u.id}"><div class="pos" style="background:#4A5058">${esc(iniciales(u.nombre))}</div>
@@ -4900,12 +5214,47 @@ async function ajUsuarios() {
       <div class="pills"><span class="pill">${esc(i.email)}</span><span class="pill">${ROLES[i.rol]}</span></div></div>
       <button class="more" data-del="${esc(i.email)}" title="Anular">✕</button></div>`).join('')}` : ''}
     <div class="soon" style="margin-top:18px"><span class="tag">Cómo entra un usuario nuevo</span>
-      <p style="margin-top:4px">1. Le invitas aquí con su correo. 2. Entra en la app, pulsa «Es mi primera vez» y se pone su contraseña. 3. Confirma el correo que le llega y ya puede entrar con su rol y su sección.</p></div>`;
+      <p style="margin-top:4px">Lo más fácil: «+ Crear usuario». Le pones usuario y contraseña, le mandas los datos y entra directamente. Dentro puede cambiar su contraseña; si la olvida, aquí se la restableces.</p></div>`;
   if ($('#aNew')) $('#aNew').onclick = () => formInvitar({});
+  if ($('#aCre')) $('#aCre').onclick = () => formCrearUsuario({});
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
     await sb.from('invitaciones').delete().eq('email', b.dataset.del); toast('Invitación anulada'); ajUsuarios();
   });
   if (esAdmin()) document.querySelectorAll('.card.click[data-u]').forEach(c => c.onclick = () => formUsuario((us || []).find(u => u.id === c.dataset.u)));
+}
+const genPass = () => { const a = 'abcdefghjkmnpqrstuvwxyz', n = '23456789'; let p = ''; for (let i = 0; i < 6; i++) p += a[Math.floor(Math.random() * a.length)]; for (let i = 0; i < 3; i++) p += n[Math.floor(Math.random() * n.length)]; return p; };
+const slugUsu = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().split(/\s+/).slice(0, 2).join('.').replace(/[^a-z0-9.]/g, '');
+function formCrearUsuario(pre) {
+  abrir(`<h3>Crear usuario</h3><div class="sub">Entrará con este usuario y contraseña, sin correo. Luego puede cambiar la contraseña.</div>
+    <label>Nombre</label><input id="cuNom" value="${esc(pre.nombre || '')}">
+    <label>Usuario</label><input id="cuUsu" value="${esc(slugUsu(pre.nombre))}" autocapitalize="none" spellcheck="false" placeholder="ej.: sara, oficina.olvega">
+    <label>Contraseña inicial</label><input id="cuPas" value="${genPass()}">
+    <div class="row2"><div><label>Rol</label><select id="cuRol">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${k === (pre.rol || 'secretaria') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    <div><label>Sección</label><select id="cuSec">${optSecciones(pre.seccion_id || S.perfil.seccion_defecto_id)}</select></div></div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="cuOk">Crear</button></div>`);
+  $('#cuNom').oninput = () => { if (!$('#cuUsu').dataset.tocado) $('#cuUsu').value = slugUsu($('#cuNom').value); };
+  $('#cuUsu').oninput = () => $('#cuUsu').dataset.tocado = '1';
+  $('#cuOk').onclick = async () => {
+    const usu = $('#cuUsu').value.trim().toLowerCase(), pass = $('#cuPas').value, nombre = $('#cuNom').value.trim();
+    if (!nombre || !/^[a-z0-9._-]{3,}$/.test(usu)) return toast('Pon el nombre y un usuario de al menos 3 letras, sin espacios');
+    if (pass.length < 8) return toast('La contraseña debe tener al menos 8 caracteres');
+    const email = aEmail(usu); $('#cuOk').disabled = true;
+    const inv = await sb.from('invitaciones').upsert({ email, centro_id: S.perfil.centro_id, nombre, rol: $('#cuRol').value, seccion_id: $('#cuSec').value || null, profesor_id: pre.profesor_id || null });
+    if (inv.error) { $('#cuOk').disabled = false; return toast('Error: ' + inv.error.message); }
+    let ok = false, msg = '';
+    try { const r = await sb.functions.invoke('admin-usuarios', { body: { accion: 'crear', email, password: pass } }); if (!r.error && r.data?.ok) ok = true; else msg = r.data?.error || ''; } catch (e) {}
+    if (!ok && !msg) {   // sin la función: alta normal (necesita «Confirm email» desactivado en Supabase)
+      const tmp = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: 'ep_tmp' } });
+      const r = await tmp.auth.signUp({ email, password: pass });
+      if (r.error) msg = r.error.message; else if (!r.data.session) msg = 'Supabase pide confirmar el correo: desactiva «Confirm email» (Authentication → Sign In / Providers → Email)'; else ok = true;
+    }
+    if (!ok) { $('#cuOk').disabled = false; return toast(/registered|exists/i.test(msg) ? 'Ese usuario ya existe, elige otro' : 'No se pudo crear: ' + msg); }
+    const texto = `Hola ${nombre.split(' ')[0]}, ya tienes acceso a enprácticas:\n${location.origin + location.pathname}\nUsuario: ${usu}\nContraseña: ${pass}\n(Puedes cambiarla dentro de la app)`;
+    abrir(`<h3>✅ Usuario creado</h3><div class="nota" style="white-space:pre-wrap;margin-top:10px">${esc(texto)}</div>
+      <div class="acts"><button class="act" id="cuCop">📋 Copiar los datos</button><a class="act" target="_blank" href="https://wa.me/?text=${encodeURIComponent(texto)}">${WA} Mandar por WhatsApp</a></div>
+      <div class="btns"><button class="btn" onclick="cerrar();ir('ajustes',1)">Hecho</button></div>`);
+    $('#cuCop').onclick = async () => { try { await navigator.clipboard.writeText(texto); toast('Copiado'); } catch (e) { toast('No se pudo copiar'); } };
+  };
 }
 function formInvitar(pre) {
   abrir(`<h3>Invitar usuario</h3><div class="sub">Tendrá acceso cuando se registre con este correo</div>
@@ -4929,7 +5278,18 @@ function formUsuario(u) {
     <div class="row2"><div><label>Rol</label><select id="xRol">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${k === u.rol ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <div><label>Sección</label><select id="xSec">${optSecciones(u.seccion_defecto_id)}</select></div></div>
     <label class="chk"><input type="checkbox" id="xAct" ${u.activo ? 'checked' : ''}> Puede entrar en la app</label>
+    <button class="act" id="xRes" style="width:100%;margin-top:12px">🔑 Restablecer su contraseña<small>Si la ha olvidado: le pones una nueva y se la das</small></button>
     <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
+  $('#xRes').onclick = () => {
+    const np = genPass();
+    abrir(`<h3>Nueva contraseña para ${esc(u.nombre)}</h3><label>Contraseña</label><input id="rpP" value="${np}"><div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="rpOk">Cambiarla</button></div>`);
+    $('#rpOk').onclick = async () => {
+      const p = $('#rpP').value; if (p.length < 8) return toast('Mínimo 8 caracteres');
+      let r; try { r = await sb.functions.invoke('admin-usuarios', { body: { accion: 'password', usuario_id: u.id, password: p } }); } catch (e) { r = { error: e }; }
+      if (r.error || !r.data?.ok) return toast(r.data?.error || 'No se pudo: falta instalar la función «admin-usuarios» en Supabase');
+      abrir(`<h3>✅ Contraseña cambiada</h3><div class="nota" style="margin-top:10px">Nueva contraseña de ${esc(u.nombre)}: <b>${esc(p)}</b></div><div class="btns"><button class="btn" onclick="cerrar()">Hecho</button></div>`);
+    };
+  };
   $('#xOk').onclick = async () => {
     const { error } = await sb.from('perfiles').update({ nombre: $('#xNom').value.trim(), rol: $('#xRol').value,
       seccion_defecto_id: $('#xSec').value || null, activo: $('#xAct').checked }).eq('id', u.id);
