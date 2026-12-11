@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7A1E2E">
+<title>enprácticas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAiMklEQVR4Xu19CXQc1ZnuXWrpVa3WZlm25RW8gcHGEDZDbIcAwxJISHJegEfIEEKYkEkmL2/O4bzJJPPCJITJJGR5eWTCHMgQmACTB4FglgAOYPbN4BXvtmTL2qXeq+re+85/b3WrLUst2ZKsUnd9pyxvVb3U/erf///i25uXIR8lgQmy0qL5dOO8ayNWRmBSKferYr7o2IARmrnUgN8qCT45RgBGiNkoXEsa5uuOVUFiAyGfHCOCIGaLutlasApzZ8Szywq+5BgVpi/UR3VeecEnxwjgDJkRXNusMVv4NoePAWAMOqW6UQvHCXPgrxUFX3KU9mJBctQ2U6pjJCqKGL5BOgoQguIzNcFHcWrZwZccpSA40oM41kAZE5WmU3xXthQwRtxBoRgJxghnqNKsUZ8cIxocIlJLdRP7asXHYHCOovWEUFSB1qgvOUZGpJZWnpviwjdIh4dAhILNATqlwiIcCj45hoUQiOo4EKlQg8MnR0k/ViDNAFdWcFGRgsOXHMMBg+TQDKwZWAhfrfgoAkZIcKEZmOq+WvFxNKRBWjlFgUfDN0hLGaSaiQmp0CCHb5D6KAVfcvgYFj45SqIyXdg8fHIM78xi5OQEr9TwqG9zjCA2mIMEK31SOcOXHEMD4l4YM0swp7J6VYrhk2NYdoBasQSzoAYMgqSVB58cw9scBDkWks2xFWqX+uQoZZByR2RTvlrxcTQwYgylezmUFvtqxcdgCJTqkuSoSPhqpRQwQf2drGJDHT45hofMyqa6mJOtULPDJ8ewEEAOnO7l6X5OqCz5qTD45CgFQsCVTbQzSiuMFxI+OUobHdC60tXCoOTHlxw+joA0O7r3OxU4nMOXHCNAdSf0trFUD6daxQkPX62MAEJRNsG7DjCoNK4wzeKTY1Ro+8ge1XnlBZ8co9IsHXvtbIJDR3UlwSfHSACzAyW7ePtuR6uwWQw+OUYHgVo2WaM7tXzgk2NkCA59kW07nEQnp3oF+Sw+OUYFooHPcuBDy22drQz45BgdZMBj//s5f9cEH4OhxjH0HGQHt9qVMyLMlxyjhoCS452vZytnsqBPjtFCCKSbuGOP07bDNgIVMZfBJ8cxY9tfMoxVxJB8nxzHABAeAXx4p9OyyTZgHNQxXDsVUWHkwAgTTCghlBJKMSH4qOphjDEm7gmEEmhaKT5HgFu79YWMXQG1g9pUZPSxQq03Qog5jmNZzLYF51AFqFHN0IEl+eUXQjDGmGUzx1FXUUOnuk41ihCWV8EsqO5WtuO13NK1gWxSyBcuT5Q1OaQIEII7WcvO5TDGwVisdk5z7ZxZ9fPn1jTPDNVUR+vrzEgYU6p6U4TDrEwm2dGVaO/oaWnt3L2/c8++vtZD6d4+wbkWMPUADPsxgnzb+syMJXqkljK7bGfmlyc5MAFeMMtO9yc0Q6+fN3f2WcvnnXvWzNNOic+aYYSCo3/SrXSmt+Vg64dbdr/25p7X3+nYuduxbDMStLP6pmez510XZuWbzMfltq8s6AJsZbJWOlvV1LD4Ex9ffvXlc89aYUbCBUIIUA6uMXm0zYEQKBd1ckEfKeSSqX1vv7fxyWc3P/NCb2urYPqqG+rnnWXkEoyA6Cm3rZzKiBwYYUrtTDaXyTQuWXjGZz+14tOX1zbPUuuqzAVYbHykgTkihAu4jLr2RV9b+8Ynn379gUcPbdn8ya/V1M6KsBxXcwdxGVGkTMiBKeGMpfsSdfPnXPjVG8/8/KcD0YjihBIA4/NQS57AC0or1LGsN//zyU1P3z/39L3BaJQSDSNekEVl0ERZDuTAGs30JzQzcO6NX1jztzdH62oRQpyxIT3VcQFwhHMiu1nSvam9bz3UtetBO9NnhqIECdgOTqqrqc6PKU4OgoUQqZ6++eeddeU/3T5n5emKFoSQE7EywBCXIsmuPTtfvrtz11/MYJhSECFSgZ2ITzFxmMLkwJTYOYs5zurbvnzJ3/8t1fUJlRbDARSN4FjWl+5796HdG36JhWWYYSwYOE1TmR9T1ZXFlOZSKaMqeu1P7lh2+cXKvFBy/gRDGjRUuj949or/Fpt+6uZ138n07g2EYpgzSQ/l+JzgzzUOmHrhPRjlJo2M+Ozmr/7h/mWXX8wdBwmhjMRRQhkNnLFhD+ndjH4WGDjQGAvOqqefsvLzv47N/Fg62c0RgVeRRuxU7Hk5hhvqBQiECCXpvv7GpQtv+a/7Zp66lDsO0bRRPZiSD5wx16cdSKBAnmXwodIuGCv2FCIfpYEJFZyb4brln/5pw8JL04kejgjjbuRkyvFjiqkVTGm6P9G4+OSb//M3semNYHtqI38FFfWC5c8L90R3d2fLwY59B/o7u7paD2b6+pjDCKVGMBifPi1WXxef3ljfPKumqZHmX19FSkY0dbEM2FPNXHb5P3+AtcNbnwhG4ogzCm6M8mO88JSNCiPfWQ+BklwqHZ8z86YHfu0yYyQjw02wUYIRZY6zZ+OHm1/asO3VN1u370h0dGZTacS54DJ0IX9JoQKejh4wQ7Gq+uaZc04/dfH55yw+7+x44zS1rMDIku8LryADbsv+6nsbBTu87alwJM4kPxCGnsqpwo8p460IjJnjEEO/9f/9x6zTThlxhYpDEW2797z66OPvrHuuZfO2bDKpaZphGJoO+VjXn1DLLndkksJfGiQOsy3LtixMSXx648JzzzrnmqtO+8Rq3TSAIpyDFCkBYAFijv3uH77Zu//VYDiGEYf3G6eA3AnA1CAHrBfB2UTq+t/8dPlVl7l2xvDgjBMZ6t6/eeu6/3vv20+s62/vNEwzEAxSmYCFJ1sWcylW4CMm4KsgKGgAeMalOLEsK5vOIIKbly395M03Xnjt5zAh8C6Dqj2OhBAcY5JLdr72uxtZ5rBhBikWYMxMEedlCpADjFCNJrp6Vn3lhmvu/O6IMkOd0N/V/fiPf/Hi/Q+me3rDVVFdl03yAixwDEwbeICVQilYAlJwuHJEuStwnbyGC5FJpS3bWnje2Z/9X99efP45SsiUcJQUP7oPvPf2I181dE3TgLRTJT42FciBsZ3NVs+e9c1nHg3GqtxcyVBwEx8Yb3x+/X3f/ofWrR9Fq2O6piEuCAwxgqouuTRKJihCuHnZI8jhep6SGXBIrxY630C7CYyS/QmiaRf/zU2fuf1bummW5qvgDBO66/X7Plr/r6FonBKlXKaA/PC6K6ty5w5zrvjOt0PVMdjFcxhzTjmoCImH77jrrs9+sWvfgZr6Op0QwrmOMRwE65hoGGvuT0zlHyga4ig+LX8+gT8IRLmoqqoKmOYTd/3szquvbd+7n1DK2bC7Kyj/Zd5Z18ebz3bsJOdEZgOnALxODkxJJpFYfNHqZZd9UsZAh/7AijR2Lvfzv/7aI//7R8FAIBQMEcY0oAXNrzShkhCKDVAPhJE8ZAArD/XXwn/BJUheBaxySUM51zCuqa/fseH1f/6ra3a8+U5Jfkj7hdDZK7/RtpcQgwsMmzF4PzLmdXKAU6Dra2/7cnENzlF2H9iOdjZ39w23bHjo0dqGBooRFUI+8QOiQq6xWnVZxAMjaF3LQ6mYIw/4L3WC4koxS5TIwYzFquPJ9s4fX/PfN7+0oQQ/pPXKpp+8RAt86pXfHYK4XQCcaI+HxTxNDkJINpE66YJz5p19JgSghowuqPC0EPd87X+89fifaurrkcM0lH/Kkas41ALn1/sYtudSjMmzBO6XIpkUJIQwFg6HWSb3yxtu2fP+h8CPYXSGUnmX/t1XOlvqnvlZx/4PbblpLeLMu5FTT5MDwglInHP952XaYmhFreIND3//rpce+H28vh4xprtWBVG6AGxP1wIdU/Apb726Vm2eIgQzHgoFrf7kL2/4avfBQ7KkeYjZYcr1rWqoX3vrtZ2tidd+n375t4meVscIS4pwL1LEu+TAGFvZbP2CeQtXn18ovhoEVU7x7tN/fvxffl5dV4sZ12DqsLItpGEBHqjrm7iQDQdwUCoPMvpDNrxAS4uEpsEvTdegbSEai3Xv23//N28vscjg8Qpx/vVfqJ/fLJDVus1+4deJtx5Npbp5IIw1ufW1pxSNd8PnmBA7m1v6yY8HIpEhfUXlnmT6Ew/94x2GpoHfIYRLCxUDL6aFal0RAlpXbJs7TIqi41wLtbu9ioJwma1nQmiUbnj40bkrTrvq778xZPwUyzRetL525WeufObHv4jX1wqb7Xgt2/KhNXu5Oe9MMz6DCg67Droh9snLwign3rvkkO1DxpK1H3djmEdBFXA8f98DLR9ujdfVEsYLMkOFNAqmBVSYOizT348ICdfEa+bNjtbXBWNVMiA15GzigaiHpIGMianAqYqPgP0Af5UZecRltF0Q6jDWffBQpj8RrIrmXesjAJcLcfbnrn7p3v+wcrZGiBHCzEHbX87ueTs3Y4k+d6VZN0c3TLmDmAMrVAjInAAoTmAMk4yo5lVyyM337Nj0aTNOWSx1yuCHSNmnqb7+F/79d6FQCHOQGURqk2JmyDsLKf5ANLL8mk8tu+KSGacujjVO0wPmxN3rIhoNhox5iKbFJ590/tmb1v05Gotx+OQICsc42vuutX+jVdOsNZ9qTF+sR2spJojZLkvcMO64i5N81QomLiccG3W3OK2bLa9KDoIdy6qbPydSF1cZzsHuK+eY0neefPrwrt2xeJxADFS6JG7EU3WRYM55NtW/7IpLLvrWrTNPXTrwIvk68vGHG/wcFuqTr7jy0o1/eo7LuLyMwcNPIwS6qnu/07HbCTyP6+fpTYv0+rlapIZQHXOGmCNgOoiyd1XI/9i54sZ91WsQaP2FQBBBdk70HGTtO+2D26yuA8zJCY+SAyPMHWfawgUIYc6HSJGrdMa7655TQS1peKrGkXwujUAWl3Px6Tu/u+qm6wdaVyBXptqVjv2+jgfU+y664LxYY0MukQxoeuFVFUU0A2smbGnbssk68IEViOJ4k1Y3R6ufo1U10EAUgnpIgIPDGdg7cOTzQaWg0ogYnHtCYUMIIUB5pXt5bxvr2O107HP6DzM7KwiFz2CGsUfJoXR8ddP0Ib+tUufpvv6WzdtM08RCuIHOgtiA3Q4YY/z6e/512RWXcM6levHELo9Ks8SbGmedtnTzc+sDMQND4qZYqLmK3wgCjZiNDu+0D223qYYCURKtp9WNNDaNRmppqBobIaLsgyNdssGQRdAgeJwcyqZYuocnOlhvG+s/zJJdLJsCklEN5p6ZYdfShhmK4/EwTATApIhOqx/6paU1333wUH9HJ6RbVVItH+KE7Bgh6Z7U1T/8zrIrLmG2Q3VvfU2lWRacfebGp/4sbdthvqUUJBjDRCF1mpUW7bvsto9s+Mo6MgLYCJNABJthYoaxHiCaARNEXCMbI+6AsnBywsqIXErkkhx+prmdBfUEUoSCIFEsVMZH8dARb921AQELe1nQSG1NkaIo/l9Q1b1t7U42ZwThm7mVFypQRUimP7nkkjUX3nwDZ0xOT/Aa4IPOPeN0GjAY45DqKbmbS8FKwBTpNF9eIMBytLt5okNawEq5DAOlUJStTkiebUMRohgeJYd6ZDTpUwxnG6R7+7lt01AIC4h0FUr9OBfENC7+9m3ulZNkW5SAcr6aFp0Uqa9zevuxSUcbb1EKKM8CaUCAOTlaszR/ebFNWgLejZAiIZxcrkS+zQgFINtSNJ1LbkBPsqnUvLNXNi9fNlmdLCNCWcLRutqaWU22ZUmVeJxQ7ROuWaqM0xKHqk8ZNbwrOTjjqc6eIb+IMvhjDQ26aYIpVXxzZanpwtWrVFvKiBXIkwVVP1bdOO0AY94TbS48Sg4VaU60tw+9ePJ2xpumhatjuZ4+3Rh48jjjejC48MJzVR/K0Jd7AfKzzVy6aOMfnvSg4lPwKDkkRLKze1jJIUT1tIYZi0/e/uIrQdPMJ0kg6mWEgltfeHnf+5sch8lMloyAy0SLdGjyglXp+eLHVgU/QFAXMsCF84vLCIcLkBRijYUT3D+AkSGNBWiVkM0QgjMjEGzZtE0zTdUb4UF4lhzgynbu2ls6H7vsojVbnlsvm0HUvYf4B7Osx757p8Oh2MqRjSuQYZNsc+0+Nyopl+PIhR7sVxbOGc3yFRNp0PnF7yKNJE2jViIdiITi8bhgbFi+TSo8Sg7BBTWMjl17rXTGCAWPTmKpCOnKqy57+qe/svoTpq4XMmQY41CsiiMB8UMBLl6+QniycART1CipZGf32ddcuXTNBX/87o9QIHC86eGJxfHbyRMKSMmaRue+/Ye2fTSkw6LyJvHp0z7+pevSiQSmtCjMKHeDZRzLWl55CMjmT+7BoTIZmnoZT3d1r/nSdV9/6N4FH1vJbGuyAvkjwqOSA5qYCEknU5vXvzJ7xWlDPliqPOyiW/9641PPtm3eFo5GBZNhcrmVMjygst+EFPLro1ENEwJQKvBJNM3KZDHB19/1/TW33IgQyqZShTljHoRHJYeyEDTD+OCZ52Fe7FCNh+qBC0Qj1/3kBzQQsKwcDPpxDQkIBuYrPVU98KQd8DEIMXTdSiSjtTW3PvBva265kdkwNgJqTieNsiPDu+TgnJuh4N53P9jxxtuQpIVJBoOhqrrnrFj2xV/9i+MwK2dhGSwvVAXLhG2+LUXVDp7wA6oJKUl398xdufybTzy0ZO0FMIFINr6pQrKRV2mS4F1yKD+FW9b6ex8okXKUDQF8+RWXfvm+/6OHg6meXkxlQlpVPLidKao/pcRRaFcpbloZ8apSJ8i3xlTTnJyV7U9eePMXb3vsgYb5c4tDczAvBHm3w8nT5OCMhauiG9c9t+fdjUCUYQrQCcyZ5Msu/cTfrXtk4ZpVib7eTCoFNotiiVtnN0RvSr7C4egz3P8aop1lqNcZ9I9AMPnujLFEV1esqfGG39z92bu+ZwSDAxF95VvL+Q/DhU0mHZ4mB5illLJs7rE7fgz1wMOnBhQ/Gk+a/7X/+u2X/v0Xs89akUmlEt09uVSaObJRMb+CbmObbGwaNjTpVsW45+avGRnK9HQsK5NIJrt6jWjkom/9zTeefmT51ZerOVJFxhOwo7+ry2GOHyE9TmDGI1VVm597cf39D62+8VruMDJMCp5QohIWK666bPmVl27/y4YP1z2//70Pelpas739A70k7oAFGRwlWDOgHGRQ6pc5jqSUaw6oANtQX6A4mqYsYUx1LdJQ13DS/MVrL1h2+cXxmU0l5r207z/AHea7sscJgmHwQSgS+cP3frjgzBWzTllcIp2mnks1nGPR6lWLVq9ijPUdbOs/3JHfRkOFruEn1fXD23f+8R9/QDUou3PLvAnJJJPLr77s3C9+wbYsQmmplkV3UkM++gqbBOpmJByf0RSpU5Uo7qzcIbI80tVq3fqR9LQ9Cu/GOdxHEWEiuK7rqUTy377yjf/55O8j8erSIzGg4QBKLCFoTimtmTWjZtaMIW9/uBamMRGkyXp82YWAEbPt6pkz5p171lhWTM0VUpbH0a8DpfMYZ1OpnW++YwYDwzXzTTo8b3PIymHEeSgaad205Z6bboOdUwhokFL3Dgrg5MLIyHk+3ZUH41B7zHgulXKg6yQ/ocWdxgHd+oJzJWxGBuOFw30jmeIp3uNnEODDY7x5/Ya2nbvMQMCz3qzXyQEOoQxnIcaq4vFNz75wz01fdyxbRThGfraUNan6H0kesDkXNDZCabvsZHbbEFXhDASnjrqkBNweSXhB941GLtCATOEz99xLkBwC5dVQh9fJ4W55ICdkwMiDmpp3HvvT3dfelOjqAUdGjqcdmSLDQMWg3NlOrthQYYcJtANg7B0lLz34yJYXX4lEo8jDIVKvk0MVD6txTQQRxHisJr7pmRd+ePnndr39LgwJlWVBx8kP2AIDVqdoxrC7acYEgTkO1bTd72188PZ/CoZDBEFThWfhdXIURSggHCn1C4/Fqw9v3/mjT33hiZ/80rFsaVsIoMixSxEpJwZqK5UUOrKPZHygbBeqaXs2fvjTa2+ykilDNygMsPMuOwaTA6QrzETDXP5U3Xrw+AoBLYf5Q5r28j4ecfJEfU81Y6OQS0OMhyNhKtDD/3DH9y/9zNtPPg0xC0rz06hHOzJHFQgVaRE3oFHKfT0m5Cesq9HHhJCXHnz4zquv6z/cEQyFCOdUTtE+ppc8kQBXtrC7IRaCckE5I8oww4gTwghmlHBC5YRm97NpjEGRBONEnqyS45xgOF/SRXXJuEnS8YAcpyAI7KYFZGVC6JTGa2v2v/fBz6+7edGqc9Z86frTL15r5jf3U06K+85HLYCKxINz4YqKY0B+1P1whsxA44AaoK4Wf+urbzx596/eX/dcIBgMhcIuM4Zp8vcIgBy6w2B6O0a2pqVCZiIc6I8E+8PBVMjMBIycoVsajEd0pGeooDNGGTdsx7TsUNaKpHJVqUw0mYmmssGcpTlcYMQocQhRRClImuOGK8IkP1SpJxR6MRGJRJjg219+betLr85YsvD0i9eesvqC5lMWR2trIAM3DNTwYT0QGPL/S7sb7kZxowBznMO792579Y03Hntq64ZXedaKxqrAOedCI7LFV80Q8SqAHJ3Vkfbaqvbaqu5YJBkO5AyNwaIimPELUkEN+z1CDOSwBgoF1gr2JALJLECcBHN2VSJT25uc1tVX152oSmU0hwFLKIWti8YmS5RxCh9IDhdWIkR9vGhVlAvU/tGuP36w+amf3ROfMX36yfObTlowbf6caE1NVV2tJmdSqwnWqrSdUtqyZRs4QQMjMEZYJxXAaN93oKv1ELRYFo98gxcWjmUnunpSvX09bYcP7dzdtmt3++69ye4eSmkoEtECIcS5LO/IT6/zbFpFQnt87Rm90aBtQJSQyoo6zeEaYkeW2sopz0UEJ+6cRPff3B17Mc4YeqrBbGmMYzErkLNr+pIzDvfMbOuu60kGLcvRKIifsQkSlxRIUAELyxFmCIwhjkQ4FAqFww7nycMdm/e1bHz6eVBtlGq6jgo6MT/uhyCsEWLqEDsfPDF2GO9Y9bg+e+/9j/7gJ7G6GkiLHOn1giyzbFl6Aq+pG4ZumNXxOJBOlirCXumylbUwLcLTkqO7OkwZN3Pu1rl5I3QEayFvxbmPWuFmEiGo7RjyCWUEt9VXt06reW/J7Nre1JyWjrktHfG+lNRfFG7esTsXCgUVozgLEVQlVKQVoSOkmWYwYLqhCxkgLXZA8u4xtKjm51wfYZWU9lYobGGuG5ouyVk0D0R9sEBoYDqx2o9BJuVlj2rxlEvVLOFhcxRK5B2mPI7xUnxS3bhLqEuicIw74pG2utj7i5tnHupetOfQjMPdGuOWDrrp+CjiqhgZJ1DDXWB8k8BcblkBhMi7IgKBA+xWTeT3syjUmaqRL4XHtzDzusTdEKAakBSAcNekLyrbXQq0VZxwX1S2/+enReXHXSpSjN9NnxjA8kzMK0sNnyeK7jDDgca/XbOn7WluaOzoXbqzdXZLp2k7OYO625AcO9xGJUkI5V6pCV+FLMlA3MIlbP7LujNJ5Ry5AZsjL5lK3hJFCDXEsmjAftFFrkAYqCEq0EhS4rhn8pxonKCsrGIJRsi0QH+BummIN3b1nb5l39zWTiSEpWvgPx878oEYddMLLHEHouTJ4c63KIg015jNz05SYcpRvr/iBJBDblyr5oKoH/lfA5ZtfjyEK0uPd1TT5OAEkaMAJah029ER6qiJPrtq2cxDXSs37Wlq77F0DfYvGeUSHYkBgVDMknyNzoDZXISihSxcXWBnSdEhuBqN7Qb1hzId3OuLmTuhCZuJwYkmh0KeIgwh1tJYc6ihesnO1jM27Q3krJyhH58IyT+c7u+utzWwPO47F1THkecXiOQ+4qVRqBot2qNj6CtLsszrmBxyFFPEsB2B8cZFs/c31Z3z3o55BzpyxvEbqoNlw2CMbrFKSi9CYK8nFYhTtqjHnY7jxuQn3pQUCWatRCjw9Kplr6w8GWbnOkzF1iYFpTVb0VDUgU0XyhKTTw4FTrDGmGE77y9qfnLN8r6qUMCyJ5EfPqD03zt3QYVbglm7vbbqsbUrds9qCOasCfW0h8fx+E3lBw+RoyBCdNthlD57/qnvLplTCN16Byq1UwnwHDmULyNTPOzVFSdvOONkXXYlndBnueSbqek/lQAvkkMNLAArNWe9v2T2ix9bojEmS0Y88sB65GNMOCbTlR0RHEwQa+v8JoHR6te3OJgWxvdMLEZY/cqQG94eGCe9GMWPeU1IoDVvbLFO0DhiKPg4um5Z/QuMiPFyon384GnJUTBRQ1lr64Im07bPf+ejnCH3lp4oQEaXwsbRQ0yqVO1rRtAd4eUVLTdhmALkUFGQUNZ6f1FzKGudsWlPxjTGEmIvBSGMgLn/vQ/W/+a3DmOIEOh3UvsxyUGRum7seed9wwwUJiefIE03GcAzv37rZLzv8QDL5O1Fr25asO9wdmwpmCEBtUICcYyy2Uw6nYFJlbJ6CDom4QI1SgoFJajcnTRfDlKemBqSIw+sMf6XMxfF+tO1vSlbp+OuX8ASFUI3A9FAUO6KBGXMqiVOJVCAEPn9UMoeHnVlh36yMSKc2xpd/7ElsHfeeFseqq9Ww9hA2BQohEgYkSpMY0iTB63CNIxICJMgoYbclFoW+5QtphI5VHzMsFl7bfT15ScZtjPuyRdVm6O2rdcxNjExMTUJDRD4aWLghC5p4W5nXLbEAEwxcijjNJCzN8+f8dHsxglKzhUVGrqd96r/flDLddlj6pFDmoZY4+y15QuSoQAdagSlj3HBlCSHQEhjPBkOvHXqXJ1B9fy43AsfgzAlyaEip2bO3j636cD0WsO2fX5MBKYqOVxg9NYpcxkZf5/Wx5Q0SAuQnotzqL56x5xppjX+nouPqS05lPGxcWFzJqB7esT81MQUJwfGOmNd8cjO2dMmIuxR4Zja5JAVYhBT3zJ/Rs44zp45H8Nh6pMDQx9DZzy6d0adaoHxF3u8MOXJoYCF2D5vOiNktA2vPkaBciAHuC0OuC0dtVU6TJQYxff2MQqUAznUgBRb03bNaqBQfuGzY3xQJuQAs9Rh+5pq0wGDjncqv2JRLuTAMK6uLxpqq49ptp9tGR+UCTnU9AtO8IHpteNeBFSxKB9ySM3CD9VXZ02deHja/BRCGZEDI8p4XzTYHQtTP48/HigfcsgsorA1rb22iubnVvsYC8qKHHKKsDhcF8sPX/cxJpQVORDClPPuqnB2YrviKgVlRQ5ldqRCZjIMtaV+qHSMKCtyqCSLpWv9kSCFTTP8UOmYUHbkkNGOvmjInVLrYwwoN3Io9EWCZdzffMJQbuQQCLb7SIZMGF7vY2woN3KA2cF5NmAw6pekjxXlRg4YNidETtdsnxxjRrmRI1/bQR2N+DbpGFGG5JDN1oQR2KbHd2bHgjIkBxaCEWLrmtwhwzdLjx9lSA6pWtxJpj7GgjIlh4/xgE8OH8OiPMlBhNCYqgabuIml5Y8yJAeEOhiHiT++MTo2lCU5IHGvORw2SPcFxxhQbuSQgS9sOExjju/HjhHlRg6YMUuwmbN0kBxjvDmVjvIjB4wLC2ctwnn5T66fYJQbOWA7WYyiqSyBplkfY0K5kUMRoiqRcXcG9zEGlBs5YH4t47FEmvlTXMaMciMHxziQtWOpDCdk3PdUqDSUFTlUPrYqlQlmLE7K6qtNCsrtDjKK67sTOux2Pin3s6xQbuTAQkzr7BOVsUHfROP/A2O483aP6yh4AAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="enprácticas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--c:#7A1E2E;--ink:#1F2326;--mut:#6B7176;--line:#E6E8EA;--soft:#F6F7F8;--ok:#1C6E6A;--red:#D93025;--ocre:#8A6020}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+svg{display:block}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.circ{position:absolute;border-radius:50%}
+.lbox{position:relative;z-index:1;width:100%;max-width:370px;background:#fff;border-radius:24px;padding:34px 28px;box-shadow:0 24px 70px rgba(0,0,0,.14)}
+.logo{font-weight:800;font-size:34px;letter-spacing:-1.3px;line-height:1}
+.logo b{color:#7A1E2E;font-weight:800}
+.lsub{color:var(--mut);margin:8px 0 24px;font-size:14px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--c)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:700;background:var(--c);color:#fff}
+.btn.full{width:100%;margin-top:20px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.sm{padding:9px 16px;font-size:13px}
+.err{color:var(--red);font-size:13px;margin-top:12px;min-height:16px}
+
+/* ---------- ESTRUCTURA ---------- */
+#app{display:flex;height:100vh}
+#side{display:none}
+#body{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh}
+#hdr{position:relative;background:var(--c);color:#fff;padding:18px 18px 0;overflow:hidden;flex:none;transition:background .25s}
+#hdr .c1{width:260px;height:260px;background:rgba(255,255,255,.09);top:-140px;right:-70px}
+#hdr .c2{width:120px;height:120px;background:rgba(255,255,255,.07);top:30px;right:120px}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;position:relative;gap:10px}
+.htitle{font-size:28px;font-weight:800;letter-spacing:-.9px;line-height:1.05}
+.hsub{font-size:13px;opacity:.82;margin-top:4px}
+.hsel{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:8px 12px;width:auto;font-weight:600;font-size:13px}
+.hsel option{color:var(--ink)}
+.mobonly{display:flex;gap:6px;align-items:center;position:relative}
+.tabs{display:flex;gap:6px;margin-top:16px;position:relative;overflow-x:auto;scrollbar-width:none;min-height:8px}
+.tab{padding:10px 16px;border-radius:14px 14px 0 0;color:#fff;opacity:.78;font-weight:700;white-space:nowrap}
+.tab.on{background:#fff;color:var(--c);opacity:1}
+.tab .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;margin-left:6px}
+.tab.on .n{background:color-mix(in srgb,var(--c) 12%,#fff)}
+#main{flex:1;overflow:auto;padding:16px 14px 120px}
+.wrap{max-width:820px;margin:0 auto}
+#status{display:none}
+
+/* Barra inferior (móvil) */
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#9AA0A5;padding:4px 0}
+.bi .ic{width:44px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.bi.on{color:var(--ink)}
+.bi.on .ic{background:var(--bc);color:#fff}
+
+/* ---------- PC (programa de escritorio) ---------- */
+@media(min-width:1000px){
+  #side{display:flex;flex-direction:column;width:250px;flex:none;background:#F3F4F5;border-right:1px solid var(--line);height:100vh}
+  .slogo{padding:22px 22px 14px}
+  .slogo .logo{font-size:27px}
+  .slogo small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
+  .ssec{margin:4px 14px 10px}
+  .ssec select{padding:9px 12px;font-size:13px;font-weight:600;background:#fff}
+  .snav{flex:1;overflow:auto;padding:4px 10px}
+  .sgrp{margin-bottom:4px}
+  .sh{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;color:#3B4146}
+  .sh .dot{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+  .sh.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .ssub{padding:2px 0 6px 50px}
+  .ssub button{display:block;width:100%;text-align:left;font-size:13px;color:var(--mut);padding:5px 8px;border-radius:8px}
+  .ssub button:hover{background:#fff}
+  .ssub button.on{color:var(--ink);font-weight:600}
+  .suser{border-top:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:10px}
+  .av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+  .suser .nm{font-weight:700;font-size:13px}.suser .rl{font-size:11px;color:var(--mut)}
+  .suser button{margin-left:auto;font-size:12px;color:var(--mut);text-decoration:underline}
+  #hdr{padding:20px 28px 0}
+  #hdr .mobonly{display:none!important}
+  .htitle{font-size:26px}
+  #main{padding:22px 28px 60px;background:#fff}
+  .wrap{max-width:1100px;margin:0}
+  #status{display:flex;gap:18px;align-items:center;flex:none;height:30px;padding:0 18px;border-top:1px solid var(--line);background:#F3F4F5;font-size:11.5px;color:var(--mut)}
+  #status .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2DB37A;margin-right:6px}
+  #bnav{display:none}
+  .fab{bottom:50px!important;right:32px!important}
+  .lista2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
+
+/* ---------- COMPONENTES ---------- */
+.stats{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.stat{flex:1;min-width:68px;background:var(--soft);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-weight:800}
+.stat span{font-size:12px;color:var(--mut)}
+.sect{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:18px 4px 8px}
+.card{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px;background:#fff}
+.pos{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:14px}
+.card.pausa .pos{background:#B5B9BD}
+.cinfo{flex:1;min-width:0}
+.cname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.pill{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.pill.ok{background:#E3F0EF;color:var(--ok)}
+.pill.no{background:#FDECEA;color:var(--red)}
+.pill.ad{background:#FBF1DF;color:var(--ocre)}
+.pill.es{background:#F4E8EA;color:#7A1E2E}
+.more{width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:20px;line-height:1;flex:none}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.fab{position:fixed;right:18px;bottom:86px;z-index:7;width:60px;height:60px;border-radius:50%;background:var(--c);color:#fff;font-size:32px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.search{position:relative;margin-bottom:12px}
+.search input{padding-left:40px;border-radius:999px;background:var(--soft);border-color:transparent}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
+
+/* Próximamente */
+.soon{position:relative;overflow:hidden;border-radius:26px;background:var(--soft);padding:28px 24px;margin-top:4px}
+.soon .circ{background:var(--c);opacity:.12}
+.soon h2{font-size:22px;font-weight:800;letter-spacing:-.5px;position:relative}
+.soon .tag{display:inline-block;margin-bottom:12px;background:var(--c);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;position:relative;text-transform:uppercase;letter-spacing:.4px}
+.soon p{color:var(--mut);margin-top:6px;position:relative;font-size:14px}
+.soon ul{list-style:none;margin-top:16px;position:relative;display:grid;gap:8px}
+.soon li{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center}
+.soon li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+@media(min-width:1000px){.soon ul{grid-template-columns:1fr 1fr}}
+
+/* Ajustes */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1200px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;overflow:hidden;text-align:left;border-radius:20px;background:var(--soft);padding:16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .ti{width:34px;height:34px;border-radius:11px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
+.tile b{font-size:14px;margin-top:12px;display:block}
+.tile small{font-size:11.5px;color:var(--mut)}
+.tile.off{opacity:.55}
+.tile.off .ti{background:#9AA0A5}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.trow span{color:var(--mut);font-size:13px}
+
+/* Hojas */
+.ov{position:fixed;inset:0;background:rgba(20,22,24,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:92vh;overflow:auto}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.sheet .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.chk{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;font-weight:500;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.chk input{width:20px;height:20px;accent-color:var(--c)}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.act{display:block;text-align:left;padding:14px 16px;border-radius:14px;background:var(--soft);font-weight:600}
+.act small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.act.dan{color:var(--red)}
+.btns{display:flex;gap:10px;margin-top:20px}.btns .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:30;white-space:nowrap}
+
+.lalt{text-align:center;margin-top:6px}.lalt button{font-size:13px;color:var(--mut);text-decoration:underline}
+.aviso{display:flex;gap:12px;align-items:flex-start;background:#FDECEA;color:#8C1D12;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.5}
+.tri{flex:none;width:26px;height:24px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%);color:#fff;font-weight:800;display:flex;align-items:flex-end;justify-content:center;font-size:13px;padding-bottom:1px}
+.tile .badge{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.ndot{position:absolute;margin-left:22px;margin-top:-4px;background:var(--red);color:#fff;font-size:9.5px;font-weight:800;min-width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.bi{position:relative}.bi .ndot{top:2px;left:50%;margin:0 0 0 8px}
+.sh{position:relative}.sh .ndot{position:static;margin:0 0 0 auto}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.back{font-weight:600;color:var(--mut);font-size:14px;padding:6px 0}
+.ltitle{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:4px 0 12px}
+.card.click{cursor:pointer}.card.click:hover{border-color:#cfd3d6}
+.chev{color:#B5B9BD;font-size:22px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip input{display:none}.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:13px;cursor:pointer}
+.chip input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.cols{display:flex;gap:8px;flex-wrap:wrap}.col{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}.col.on{box-shadow:0 0 0 2.5px var(--ink)}
+.precio{font-weight:800;font-size:16px;flex:none;text-align:right}.precio s{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.card.promo{background:linear-gradient(90deg,#FBF1DF 0,#fff 60%);border-color:#EEDCB8}
+.incl{font-size:12.5px;color:var(--ink);margin-top:3px}
+.irow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.irow input{width:64px;padding:8px 10px}.irow span{flex:1}.irow small{color:var(--mut);margin-left:4px}.irow button{color:var(--red);font-size:16px;padding:4px 8px}
+.calc{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}.calc:empty{display:none}
+
+textarea{resize:vertical}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+label.btn{text-transform:none;letter-spacing:0;margin:0;font-size:13px;color:var(--ink)}
+.paso{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin:22px 0 4px}
+.paso span{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+@media(min-width:700px){.docs{grid-template-columns:repeat(4,1fr)}}
+.doc{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--line);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;text-transform:none;letter-spacing:0;margin:0;color:var(--ink);font-size:13px}
+.doc input{display:none}.doc small{color:var(--mut);font-size:11.5px;font-weight:500}
+.dimg{width:64px;height:48px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+.dimg img{width:100%;height:100%;object-fit:cover}
+.doc.ok{border-style:solid;border-color:var(--ok);background:#F3F9F8}
+.fhead{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
+.fav{width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.fhead h2{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.fgrid{display:grid;gap:12px}
+@media(min-width:1000px){.fgrid{grid-template-columns:1.1fr 1fr 1fr;align-items:start}}
+.fbox{background:var(--soft);border-radius:20px;padding:16px}
+.fbt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.fbt h3{font-size:15px;font-weight:800}
+.datos{display:grid;gap:0}
+.dato{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #E8EAEC;font-size:13.5px}
+.dato span{color:var(--mut)}.dato b{font-weight:600;text-align:right}
+.nota{background:#fff;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:6px;font-size:14px}
+.mrow.click{cursor:pointer}
+.fsub{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 6px}
+
+.tri.sm{display:inline-flex;width:16px;height:14px;font-size:9px;margin-right:6px;vertical-align:1px}
+.cbar{height:7px;border-radius:999px;background:#E3E6E8;margin-top:8px;overflow:hidden}.cbar-in{height:100%;background:var(--c);border-radius:999px}
+.cbar-t{font-size:11.5px;color:var(--mut);margin-top:3px}
+.selpill{width:auto;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;background:var(--soft);border-color:transparent}
+.hora{width:52px;flex:none;font-weight:800;font-size:16px;text-align:center}.hora small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.card.cancel,.mrow.cancel{opacity:.75}.card.cancel .cname,.mrow.cancel b{color:var(--red);text-decoration:line-through}
+.cnum{width:26px;height:26px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
+.pad{position:relative;border:1.5px dashed #B5B9BD;border-radius:14px;background:#fff;height:150px;margin-top:4px}
+.pad canvas{width:100%;height:100%;touch-action:none;display:block;border-radius:14px}
+.pad button{position:absolute;right:8px;top:8px;font-size:12px;color:var(--mut);background:var(--soft);border-radius:999px;padding:4px 10px}
+.firmas{display:flex;gap:10px;margin:12px 0}.firmas div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.firmas img{max-width:100%;height:60px;object-fit:contain}.firmas span{display:block;font-size:11px;color:var(--mut)}
+@media(max-width:999px){.fbox[style*="span 2"]{grid-column:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login">
+  <div class="circ" style="width:540px;height:540px;background:#7A1E2E;top:-270px;right:-210px"></div>
+  <div class="circ" style="width:300px;height:300px;background:#B9852F;top:120px;right:-170px;opacity:.9"></div>
+  <div class="circ" style="width:360px;height:360px;background:#1C6E6A;bottom:-180px;left:-150px"></div>
+  <div class="circ" style="width:160px;height:160px;background:#4A5058;bottom:60px;left:150px;opacity:.85"></div>
+  <div class="lbox">
+    <div class="logo">en<b>prácticas</b></div>
+    <div class="lsub">Gestión de autoescuela</div>
+    <label>Correo</label>
+    <input id="lemail" type="email" autocomplete="username">
+    <label>Contraseña</label>
+    <input id="lpass" type="password" autocomplete="current-password">
+    <button class="btn full" id="lbtn" style="background:#7A1E2E">Entrar</button>
+    <div class="err" id="lerr"></div>
+    <div class="lalt"><button id="lmodo">Es mi primera vez · crear mi contraseña</button></div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="hidden">
+  <aside id="side">
+    <div class="slogo"><div class="logo">en<b>prácticas</b></div><small id="sCentro"></small></div>
+    <div class="ssec"><select id="sSec"></select></div>
+    <nav class="snav" id="snav"></nav>
+    <div class="suser"><div class="av" id="uAv"></div><div><div class="nm" id="uNm"></div><div class="rl" id="uRl"></div></div><button id="logout2">Salir</button></div>
+  </aside>
+
+  <div id="body">
+    <header id="hdr">
+      <div class="circ c1"></div><div class="circ c2"></div>
+      <div class="hrow">
+        <div><div class="htitle" id="hTitle"></div><div class="hsub" id="hSub"></div></div>
+        <div class="mobonly">
+          <select class="hsel" id="mSec"></select>
+          <button class="hsel" id="logout" title="Salir">Salir</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </header>
+    <main id="main"><div class="wrap" id="view"></div></main>
+    <footer id="status"><span><i class="live"></i>Conectado</span><span id="stCentro"></span><span id="stSec"></span><span id="stUser"></span><span style="margin-left:auto" id="stFecha"></span></footer>
+  </div>
+
+  <nav id="bnav"></nav>
+  <button class="fab hidden" id="fab" title="Añadir">+</button>
+</section>
+
+<div id="ovl"></div>
+
+<script>
+/* ===================== CONFIGURACIÓN ===================== */
+const SUPABASE_URL = 'https://vtfazxtvzcocgcdugyrb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_e4r8R707siqoHSXPBNIpOA_1XYknj4c';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const I = { // iconos
+  alumnos:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  espera:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+  practicas:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4 15l6-2M20 15l-6-2"/></svg>',
+  horarios:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  ajustes:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  lupa:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+};
+
+const SECS = [
+  { id:'alumnos',   nom:'Alumnos',   col:'#1F2326', sub:['Todos','Matrícula','Archivo'] },
+  { id:'espera',    nom:'Espera',    col:'#7A1E2E', sub:['Listas por permiso','Estadísticas'] },
+  { id:'practicas', nom:'Prácticas', col:'#1C6E6A', sub:['En prácticas','Exámenes','Listas de examen'] },
+  { id:'horarios',  nom:'Horarios',  col:'#B9852F', sub:['Día','Semana','Mes'] },
+  { id:'ajustes',   nom:'Ajustes',   col:'#4A5058', sub:['General','Usuarios','Vehículos'] }
+];
+
+const PROX = {
+  practicas: { fase:'Fase 4', txt:'Seguimiento de cada alumno desde que sale de la lista hasta que aprueba.', items:[
+    'Asignar profesor y estimación de clases','Ficha oficial de la DGT con firma en cada clase','Recorridos y subrecorridos del profesor',
+    'Simulacro de examen dentro de la clase','Avisos de la oficina con triángulo rojo','Repostajes y kilómetros','Listas de examen con checklist','Citaciones, salidas y examinadores'] },
+  horarios: { fase:'Fase 5', txt:'El horario de cada profesor en vista de día, semana y mes.', items:[
+    'Disponibilidad de cada profesor','Ventanas de cada alumno','Parejas de 3 h y clases sueltas de 1 h 30','Recogidas Ólvega · Ágreda · Tarazona',
+    'Aviso de luz para la pista','Arrastrar clases y banquillo','Crear, cancelar y editar clases','Aviso si un alumno se queda sin clases'] },
+  matricula: { fase:'Fase 3', txt:'Alta completa del alumno desde el móvil, la tablet o el PC.', items:[
+    'Datos con lectura del DNI','Contrato rellenado y firmado en la tablet','Documentos escaneados con el móvil','Reconocimiento médico y tasas'] },
+  archivo: { fase:'Fase 3', txt:'Alumnos aprobados y dados de baja, solo para la oficina.', items:[
+    'Ficha completa y fichas de la DGT','Facturas y recibís','Borrado automático a los 6 años'] },
+  examenes: { fase:'Fase 6', txt:'Exámenes de cada profesor y de todos, con salidas y examinadores.', items:[
+    'Citaciones por día y turno','Salida propuesta y editable','Examinador por turno','Resultados y estadísticas por examinador'] },
+  listas: { fase:'Fase 6', txt:'Preparar la lista de alumnos que van a examen.', items:[
+    'Elegir alumnos (teórico o práctico)','Checklist: tasas, documentos, reconocimiento, cambio de expediente','Avisos de lo que falta','Lista lista para enviar a la DGT'] },
+  estadisticas: { fase:'Fase 8', txt:'Tiempos de espera y reparto entre secciones.', items:[
+    'Espera media por permiso','Entradas y salidas por mes','Reparto Ólvega / Ágreda','Alumnos nuevos a sacar tras cada examen'] }
+};
+
+const $ = s => document.querySelector(s);
+const S = { perfil:null, centro:null, secciones:[], permisos:[], cola:[], alumnos:[], profesores:[], vehiculos:[], tarifas:[],
+            sec:'espera', sub:0, ficha:null, buscarArch:'', practicas:[], clases:[], avisos:[], practica:null, practicasCargadas:false, filtroProf:'todos', permisoSel:null, seccionSel:'todas', buscar:'' };
+const ROLES = { admin:'Administración', secretaria:'Secretaría', profesor:'Profesor' };
+
+/* ===================== LOGIN ===================== */
+let modoAlta = false;
+$('#lmodo').onclick = () => {
+  modoAlta = !modoAlta;
+  $('#lbtn').textContent = modoAlta ? 'Crear mi contraseña' : 'Entrar';
+  $('#lmodo').textContent = modoAlta ? 'Ya tengo contraseña · entrar' : 'Es mi primera vez · crear mi contraseña';
+  $('.lsub').textContent = modoAlta ? 'Usa el correo con el que te han invitado' : 'Gestión de autoescuela';
+  $('#lerr').textContent = '';
+};
+$('#lbtn').onclick = async () => {
+  $('#lerr').textContent = '';
+  if (modoAlta) {
+    const pass = $('#lpass').value;
+    if (pass.length < 8) { $('#lerr').textContent = 'La contraseña debe tener al menos 8 caracteres'; return; }
+    const { data, error } = await sb.auth.signUp({ email: $('#lemail').value.trim(), password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) { $('#lerr').textContent = error.message; return; }
+    if (data.session) return arrancar();
+    $('#lerr').style.color = 'var(--ok)';
+    $('#lerr').textContent = 'Listo. Revisa tu correo y pulsa el enlace para confirmar; después ya puedes entrar.';
+    return;
+  }
+  const { error } = await sb.auth.signInWithPassword({ email: $('#lemail').value.trim(), password: $('#lpass').value });
+  if (error) { $('#lerr').textContent = error.message.includes('Invalid') ? 'Correo o contraseña incorrectos' : error.message; return; }
+  arrancar();
+};
+$('#lpass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lbtn').click(); });
+const salir = async () => { await sb.auth.signOut(); location.hash = ''; location.reload(); };
+$('#logout').onclick = salir; $('#logout2').onclick = salir;
+
+async function arrancar() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  const { data: p, error } = await sb.from('perfiles').select('*, centros(nombre)').eq('id', user.id).single();
+  if (error || !p) { $('#lerr').textContent = 'Tu usuario no tiene perfil en ningún centro.'; await sb.auth.signOut(); return; }
+  S.perfil = p; S.centro = p.centros?.nombre || '';
+  try { S.seccionSel = localStorage.getItem('ep_seccion') || 'todas'; } catch (e) { S.seccionSel = 'todas'; }
+  await cargarBase();
+
+  const ini = p.nombre.split(' ').map(x => x[0]).slice(0, 2).join('');
+  $('#uAv').textContent = ini; $('#uNm').textContent = p.nombre; $('#uRl').textContent = ROLES[p.rol] || p.rol;
+  $('#sCentro').textContent = S.centro; $('#stCentro').textContent = S.centro; $('#stUser').textContent = p.nombre;
+  $('#stFecha').textContent = new Date().toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  const h = location.hash.slice(1).split('/');
+  if (SECS.some(s => s.id === h[0])) { S.sec = h[0]; S.sub = +h[1] || 0; }
+  if (p.rol === 'profesor' && !['practicas', 'horarios'].includes(S.sec)) { S.sec = 'practicas'; S.sub = 0; }
+  await cargar();
+  ir(S.sec, S.sub);
+  sb.channel('cambios')
+    .on('postgres_changes', { event:'*', schema:'public', table:'cola' }, () => cargar().then(render))
+    .on('postgres_changes', { event:'*', schema:'public', table:'alumnos' }, () => cargar().then(render))
+    .on('postgres_changes', { event:'*', schema:'public', table:'profesores' }, () => cargar())
+    .on('postgres_changes', { event:'*', schema:'public', table:'vehiculos' }, () => cargar())
+    .on('postgres_changes', { event:'*', schema:'public', table:'clases' }, () => cargarPracticas().then(() => { if (S.sec === 'practicas' && !document.querySelector('.ov')) render(); }))
+    .on('postgres_changes', { event:'*', schema:'public', table:'avisos' }, () => cargarPracticas().then(() => { if (S.sec === 'practicas' && !document.querySelector('.ov')) render(); }))
+    .on('postgres_changes', { event:'*', schema:'public', table:'practicas' }, () => cargarPracticas())
+    .subscribe();
+}
+
+async function cargarBase() {
+  const [sec, per] = await Promise.all([
+    sb.from('secciones').select('*').order('nombre', { ascending: false }),
+    sb.from('permisos').select('*').order('orden')
+  ]);
+  S.secciones = sec.data || []; S.permisos = per.data || [];
+  if (!S.permisos.some(p => p.id === S.permisoSel)) S.permisoSel = S.permisos[0]?.id;
+  if (S.seccionSel !== 'todas' && !S.secciones.some(s => s.id === S.seccionSel)) S.seccionSel = 'todas';
+  const opts = '<option value="todas">Todas las secciones</option>' +
+    S.secciones.filter(s => s.activa).map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('');
+  ['#sSec', '#mSec'].forEach(id => { $(id).innerHTML = opts; $(id).value = S.seccionSel; $(id).onchange = e => cambiarSeccion(e.target.value); });
+}
+function marcarAvisos() {
+  const n = avisosVehiculos().length;
+  document.querySelectorAll('[data-s="ajustes"]').forEach(b => {
+    b.querySelector('.ndot')?.remove();
+    if (n && !b.dataset.i) b.insertAdjacentHTML('beforeend', `<span class="ndot">${n}</span>`);
+  });
+}
+
+function cambiarSeccion(v) {
+  S.seccionSel = v; try { localStorage.setItem('ep_seccion', v); } catch (e) {}
+  $('#sSec').value = v; $('#mSec').value = v; render();
+}
+
+/* ===================== DATOS ===================== */
+async function cargar() {
+  const [c, a, p, v, t] = await Promise.all([
+    sb.from('cola').select('*, alumnos(nombre, apellidos, telefono)').in('estado', ['esperando', 'pausado']),
+    sb.from('alumnos').select('*, cola(estado, permiso_id)').eq('archivado', false).order('apellidos'),
+    sb.from('profesores').select('*').order('nombre'),
+    sb.from('vehiculos').select('*').order('matricula'),
+    sb.from('tarifas').select('*').order('orden')
+  ]);
+  if (c.error) toast('Error al cargar: ' + c.error.message);
+  S.cola = c.data || []; S.alumnos = a.data || [];
+  S.profesores = p.data || []; S.vehiculos = v.data || []; S.tarifas = t.data || [];
+  marcarAvisos();
+}
+
+/* ===================== NAVEGACIÓN ===================== */
+function ir(sec, sub = 0) {
+  S.sec = sec; S.sub = sub; S.ficha = null; S.practica = null;
+  history.replaceState(null, '', '#' + sec + (sub ? '/' + sub : ''));
+  const d = SECS.find(s => s.id === sec);
+  document.documentElement.style.setProperty('--c', d.col);
+  document.querySelector('meta[name=theme-color]').content = d.col;
+
+  // barra lateral (PC)
+  const VIS = secVisibles();
+  $('#snav').innerHTML = VIS.map(s => `
+    <div class="sgrp">
+      <button class="sh ${s.id === sec ? 'on' : ''}" data-s="${s.id}"><span class="dot" style="background:${s.col}">${I[s.id]}</span>${s.nom}</button>
+      ${s.id === sec ? `<div class="ssub">${s.sub.map((x, i) => `<button class="${i === sub ? 'on' : ''}" data-s="${s.id}" data-i="${i}">${x}</button>`).join('')}</div>` : ''}
+    </div>`).join('');
+  // barra inferior (móvil)
+  $('#bnav').innerHTML = VIS.map(s => `
+    <button class="bi ${s.id === sec ? 'on' : ''}" data-s="${s.id}" style="--bc:${s.col}"><span class="ic">${I[s.id]}</span>${s.nom}</button>`).join('');
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => ir(b.dataset.s, +(b.dataset.i || 0)));
+  marcarAvisos();
+  $('#main').scrollTop = 0;
+  render();
+}
+
+function secVisibles() {
+  if (S.perfil?.rol !== 'profesor') return SECS;
+  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos'] } : s);
+}
+function cabecera(titulo, sub, tabs) {
+  $('#hTitle').textContent = titulo;
+  $('#hSub').textContent = sub || '';
+  $('#tabs').innerHTML = tabs || '';
+  $('#stSec').textContent = S.seccionSel === 'todas' ? 'Todas las secciones' : nombreSec(S.seccionSel);
+}
+
+function render() {
+  $('#fab').classList.add('hidden');
+  ({ alumnos: vAlumnos, espera: vEspera, practicas: vPracticas, horarios: vHorarios, ajustes: vAjustes })[S.sec]();
+}
+
+/* ===================== UTILIDADES ===================== */
+const nombreSec = id => S.secciones.find(s => s.id === id)?.nombre || '—';
+const codPer = id => S.permisos.find(p => p.id === id)?.codigo || '';
+const fmt = d => d ? new Date(d).toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit', year:'2-digit' }) : '';
+const dias = d => Math.floor((Date.now() - new Date(d)) / 864e5);
+const filtroSec = x => S.seccionSel === 'todas' || x.seccion_id === S.seccionSel;
+const esc = t => (t ?? '').toString().replace(/[&<>"]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[m]));
+const subTabs = (lista, act) => lista.map((x, i) => `<button class="tab ${i === act ? 'on' : ''}" onclick="ir('${S.sec}',${i})">${x}</button>`).join('');
+
+function proximamente(k) {
+  const p = PROX[k];
+  return `<div class="soon"><div class="circ" style="width:260px;height:260px;right:-90px;top:-110px"></div>
+    <div class="circ" style="width:120px;height:120px;right:90px;bottom:-60px"></div>
+    <span class="tag">Próximamente · ${p.fase}</span><h2>Aquí irá</h2><p>${p.txt}</p>
+    <ul>${p.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+}
+
+/* ===================== ALUMNOS ===================== */
+const TIPOS_DOC = { dni_anverso:'DNI · delante', dni_reverso:'DNI · detrás', foto:'Foto', reconocimiento:'Reconocimiento médico', contrato:'Contrato firmado', permiso_previo:'Permiso que ya tiene', otro:'Otro documento' };
+const MOTIVOS_ARCH = ['Aprobado', 'Baja voluntaria', 'Traslado a otra autoescuela', 'Sin actividad', 'Otro'];
+const hoyISO = () => new Date().toISOString().slice(0, 10);
+const edad = f => { if (!f) return null; const d = new Date(f), h = new Date(); let e = h.getFullYear() - d.getFullYear(); if (h < new Date(h.getFullYear(), d.getMonth(), d.getDate())) e--; return e; };
+const telLimpio = t => (t || '').replace(/\D/g, '');
+
+function vAlumnos() {
+  cabecera('Alumnos', S.centro, subTabs(SECS[0].sub, S.sub));
+  if (S.ficha) return fichaAlumno(S.ficha);
+  if (S.sub === 1) return formMatricula();
+  if (S.sub === 2) return listaArchivo();
+
+  const q = S.buscar.toLowerCase();
+  const lista = S.alumnos.filter(filtroSec).filter(a => !q || `${a.nombre} ${a.apellidos} ${a.telefono} ${a.dni}`.toLowerCase().includes(q));
+  const estado = a => {
+    const c = (a.cola || []).find(x => ['esperando', 'pausado'].includes(x.estado));
+    if (c) return `<span class="pill es">${c.estado === 'pausado' ? 'En pausa' : 'En espera'} · ${codPer(c.permiso_id)}</span>`;
+    if ((a.cola || []).some(x => x.estado === 'salido')) return '<span class="pill ok">En prácticas</span>';
+    return '<span class="pill">Matriculado</span>';
+  };
+  $('#view').innerHTML = `
+    <div class="search">${I.lupa}<input id="qAl" placeholder="Buscar por nombre, teléfono o DNI" value="${esc(S.buscar)}"></div>
+    <div class="stats"><div class="stat"><b>${lista.length}</b><span>Alumnos</span></div>
+      ${S.secciones.filter(s => s.activa).map(s => `<div class="stat"><b>${S.alumnos.filter(a => a.seccion_id === s.id).length}</b><span>${esc(s.nombre)}</span></div>`).join('')}</div>
+    <div class="lista2">${lista.length ? lista.map(a => `
+      <div class="card click" data-al="${a.id}"><div class="pos" style="background:#1F2326">${esc(iniciales(a.nombre + ' ' + (a.apellidos || '')))}</div>
+        <div class="cinfo"><div class="cname">${esc(a.nombre)} ${esc(a.apellidos)}</div>
+        <div class="pills">${estado(a)}<span class="pill">${nombreSec(a.seccion_id)}</span>${a.dni ? `<span class="pill">${esc(a.dni)}</span>` : ''}</div></div>
+        <span class="chev">›</span></div>`).join('') : '<div class="empty">No hay alumnos que coincidan.</div>'}</div>`;
+  const inp = $('#qAl');
+  inp.oninput = e => { S.buscar = e.target.value; const pos = e.target.selectionStart; vAlumnos(); const n = $('#qAl'); n.focus(); n.setSelectionRange(pos, pos); };
+  document.querySelectorAll('[data-al]').forEach(c => c.onclick = () => abrirFicha(c.dataset.al));
+  $('#fab').classList.remove('hidden');
+  $('#fab').onclick = () => ir('alumnos', 1);
+}
+function abrirFicha(id) { S.ficha = id; $('#main').scrollTop = 0; render(); }
+function cerrarFicha() { S.ficha = null; render(); }
+
+/* ---------- Comprimir fotos antes de subirlas ---------- */
+function comprimir(file, max = 1600, calidad = 0.82) {
+  if (!file.type.startsWith('image/')) return Promise.resolve(file);
+  return new Promise(res => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => { URL.revokeObjectURL(url); res(b || file); }, 'image/jpeg', calidad);
+    };
+    img.onerror = () => res(file);
+    img.src = url;
+  });
+}
+async function subirDocumento(alumnoId, tipo, file, caducidad) {
+  const blob = await comprimir(file);
+  const ext = blob.type === 'image/jpeg' ? 'jpg' : (file.name.split('.').pop() || 'bin').toLowerCase();
+  const ruta = `${S.perfil.centro_id}/${alumnoId}/${tipo}-${Date.now()}.${ext}`;
+  const up = await sb.storage.from('documentos').upload(ruta, blob, { contentType: blob.type || file.type, upsert: false });
+  if (up.error) throw up.error;
+  const { error } = await sb.from('documentos').insert({ centro_id: S.perfil.centro_id, alumno_id: alumnoId, tipo, nombre: file.name, ruta, caducidad: caducidad || null });
+  if (error) throw error;
+}
+async function verDocumento(d) {
+  const { data, error } = await sb.storage.from('documentos').createSignedUrl(d.ruta, 120);
+  if (error) return toast('No se puede abrir: ' + error.message);
+  sb.from('documentos_accesos').insert({ centro_id: S.perfil.centro_id, documento_id: d.id });
+  window.open(data.signedUrl, '_blank');
+}
+
+/* ---------- Campos de datos personales (se usan en matrícula y en editar) ---------- */
+function camposPersonales(a = {}) {
+  return `
+    <div class="row2"><div><label>Nombre *</label><input id="pNom" value="${esc(a.nombre)}"></div><div><label>Apellidos</label><input id="pApe" value="${esc(a.apellidos)}"></div></div>
+    <div class="row2"><div><label>DNI / NIE</label><input id="pDni" value="${esc(a.dni)}" style="text-transform:uppercase"></div><div><label>Fecha de nacimiento</label><input id="pNac" type="date" value="${a.fecha_nacimiento || ''}"></div></div>
+    <div class="row2"><div><label>Teléfono</label><input id="pTel" type="tel" value="${esc(a.telefono)}"></div><div><label>Correo</label><input id="pEma" type="email" value="${esc(a.email)}"></div></div>
+    <label>Dirección</label><input id="pDir" value="${esc(a.direccion)}">
+    <div class="row2"><div><label>C. P.</label><input id="pCp" value="${esc(a.cp)}"></div><div><label>Localidad</label><input id="pLoc" value="${esc(a.localidad)}"></div></div>
+    <div class="row2"><div><label>Provincia</label><input id="pPro" value="${esc(a.provincia)}"></div><div><label>Nacionalidad</label><input id="pNat" value="${esc(a.nacionalidad || 'Española')}"></div></div>
+    <div id="pTutor" class="${edad(a.fecha_nacimiento) !== null && edad(a.fecha_nacimiento) < 18 ? '' : 'hidden'}">
+      <div class="row2"><div><label>Padre / madre / tutor</label><input id="pTuN" value="${esc(a.tutor_nombre)}"></div><div><label>Teléfono del tutor</label><input id="pTuT" type="tel" value="${esc(a.tutor_telefono)}"></div></div></div>
+    <label>Permisos que ya tiene</label>
+    <div class="chips" id="pPrev">${['AM','A1','A2','A','B','C1','C','D','BE','C+E'].map(p => `<label class="chip"><input type="checkbox" value="${p}" ${(a.permisos_previos || []).includes(p) ? 'checked' : ''}><span>${p}</span></label>`).join('')}</div>
+    <div class="row2"><div><label>Sección</label><select id="pSec">${optSecciones(a.seccion_id || (S.seccionSel !== 'todas' ? S.seccionSel : S.perfil.seccion_defecto_id), false)}</select></div>
+    <div><label>¿Cómo nos conoció?</label><input id="pCom" value="${esc(a.como_nos_conocio)}" placeholder="Amigos, redes, cartel…"></div></div>
+    <label>Notas</label><textarea id="pNot" rows="2">${esc(a.notas)}</textarea>`;
+}
+function enlazarPersonales() {
+  $('#pNac').onchange = () => { const e = edad($('#pNac').value); $('#pTutor').classList.toggle('hidden', !(e !== null && e < 18)); };
+}
+function leerPersonales() {
+  return {
+    nombre: $('#pNom').value.trim(), apellidos: $('#pApe').value.trim(), dni: $('#pDni').value.trim().toUpperCase() || null,
+    fecha_nacimiento: $('#pNac').value || null, telefono: $('#pTel').value.trim(), email: $('#pEma').value.trim() || null,
+    direccion: $('#pDir').value.trim() || null, cp: $('#pCp').value.trim() || null, localidad: $('#pLoc').value.trim() || null,
+    provincia: $('#pPro').value.trim() || null, nacionalidad: $('#pNat').value.trim() || null,
+    tutor_nombre: $('#pTuN').value.trim() || null, tutor_telefono: $('#pTuT').value.trim() || null,
+    permisos_previos: [...document.querySelectorAll('#pPrev input:checked')].map(i => i.value),
+    seccion_id: $('#pSec').value || null, como_nos_conocio: $('#pCom').value.trim() || null, notas: $('#pNot').value.trim() || null
+  };
+}
+
+/* ---------- Bloque de matrícula (permiso, tarifa, lista de espera) ---------- */
+function camposMatricula(perSel) {
+  return `
+    <div class="row2"><div><label>Permiso</label><select id="mPer">${S.permisos.map(p => `<option value="${p.id}" ${p.id === perSel ? 'selected' : ''}>${esc(p.codigo)} · ${esc(p.nombre)}</option>`).join('')}</select></div>
+    <div><label>Fecha</label><input id="mFec" type="date" value="${hoyISO()}"></div></div>
+    <label>Tarifa o promoción</label><select id="mTar"></select>
+    <div class="row2"><div><label>Precio acordado</label><input id="mPre" type="number" step="0.01"></div><div></div></div>
+    <label class="chk"><input type="checkbox" id="mTeo" checked> Hace la teórica con nosotros</label>
+    <label class="chk"><input type="checkbox" id="mCola"> Apuntar ya en la lista de espera de prácticas</label>
+    <div id="mColaBox" class="hidden">
+      <div class="row2"><div><label>Aprobó el teórico el</label><input id="mApr" type="date"></div>
+      <div id="mFaseBox"><label>Fase</label><select id="mFase"><option value="pista">Pista</option><option value="circulacion">Circulación</option></select></div></div>
+      <label class="chk"><input type="checkbox" id="mPag"> Todo pagado</label>
+      <label class="chk" id="mCapBox"><input type="checkbox" id="mCap"> CAP con nosotros</label>
+    </div>
+    <label>Notas de la matrícula</label><input id="mNot">`;
+}
+function enlazarMatricula() {
+  const prof = () => S.permisos.find(p => p.id === $('#mPer').value)?.profesional;
+  const tar = () => {
+    const per = $('#mPer').value;
+    const ops = S.tarifas.filter(t => t.activo && (t.permiso_id === per || !t.permiso_id) && ['matricula', 'oferta'].includes(t.tipo) && (t.tipo !== 'oferta' || vigente(t)));
+    $('#mTar').innerHTML = '<option value="">— Sin elegir —</option>' + ops.map(t => `<option value="${t.id}" data-p="${t.precio}">${t.tipo === 'oferta' ? '🎁 ' : ''}${esc(t.concepto)} · ${euros(t.precio)}</option>`).join('');
+    $('#mFaseBox').classList.toggle('hidden', !prof()); $('#mCapBox').classList.toggle('hidden', !prof());
+  };
+  $('#mPer').onchange = tar; tar();
+  $('#mTar').onchange = () => { const o = $('#mTar').selectedOptions[0]; $('#mPre').value = o?.dataset.p || ''; };
+  $('#mCola').onchange = () => $('#mColaBox').classList.toggle('hidden', !$('#mCola').checked);
+}
+async function guardarMatricula(alumnoId, seccionId) {
+  const per = $('#mPer').value; const prof = S.permisos.find(p => p.id === per)?.profesional;
+  const { error } = await sb.from('matriculas').insert({ centro_id: S.perfil.centro_id, alumno_id: alumnoId, permiso_id: per, seccion_id: seccionId,
+    fecha: $('#mFec').value || hoyISO(), tarifa_id: $('#mTar').value || null, precio_acordado: $('#mPre').value ? +$('#mPre').value : null,
+    teorica_aqui: $('#mTeo').checked, teorico_aprobado: $('#mCola').checked ? ($('#mApr').value || null) : null, notas: $('#mNot').value.trim() || null });
+  if (error) throw error;
+  if ($('#mCola').checked) {
+    const { data: c, error: e2 } = await sb.from('cola').insert({ centro_id: S.perfil.centro_id, alumno_id: alumnoId, permiso_id: per, seccion_id: seccionId,
+      fase: prof ? $('#mFase').value : null, pagado: $('#mPag').checked, fecha_pago: $('#mPag').checked ? hoyISO() : null,
+      fecha_aprobado: $('#mApr').value || null, teorica_con_nosotros: $('#mTeo').checked, cap_con_nosotros: !!prof && $('#mCap').checked, created_by: S.perfil.id }).select().single();
+    if (e2) throw e2;
+    await log(c, 'alta', 'Entra en la lista desde la matrícula');
+  }
+}
+
+/* ---------- Casillas para documentos con la cámara ---------- */
+function camposDocs() {
+  return `<div class="docs">${['dni_anverso', 'dni_reverso', 'foto', 'reconocimiento'].map(t => `
+    <label class="doc" data-doc="${t}"><input type="file" accept="image/*,application/pdf" capture="environment" data-t="${t}">
+      <span class="dimg">📷</span><b>${TIPOS_DOC[t]}</b><small>Hacer foto o elegir</small></label>`).join('')}</div>
+    <div class="row2"><div><label>El reconocimiento caduca el</label><input id="dCad" type="date"></div><div></div></div>`;
+}
+function enlazarDocs(store) {
+  document.querySelectorAll('.doc input').forEach(inp => inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return; store[inp.dataset.t] = f;
+    const box = inp.closest('.doc'); box.classList.add('ok');
+    box.querySelector('small').textContent = f.name.length > 22 ? f.name.slice(0, 20) + '…' : f.name;
+    if (f.type.startsWith('image/')) { const u = URL.createObjectURL(f); box.querySelector('.dimg').innerHTML = `<img src="${u}">`; }
+    else box.querySelector('.dimg').textContent = '📄';
+  });
+}
+
+/* ---------- Nueva matrícula (alumno nuevo) ---------- */
+function formMatricula() {
+  const docs = {};
+  $('#view').innerHTML = `
+    <h2 class="ltitle">Nueva matrícula</h2>
+    <div class="paso"><span>1</span>Datos del alumno</div>${camposPersonales()}
+    <div class="paso"><span>2</span>Matrícula</div>${camposMatricula(S.permisoSel)}
+    <div class="paso"><span>3</span>Documentos</div>${camposDocs()}
+    <div class="soon" style="margin-top:14px;padding:16px 18px"><span class="tag">Contrato</span><p style="margin-top:2px">En cuanto tengamos vuestro modelo de contrato, aquí saldrá relleno con estos datos para firmarlo en la tablet o el móvil.</p></div>
+    <div class="btns"><button class="btn ghost" id="mCan">Cancelar</button><button class="btn" id="mOk">Guardar matrícula</button></div>`;
+  enlazarPersonales(); enlazarMatricula(); enlazarDocs(docs);
+  $('#mCan').onclick = () => ir('alumnos', 0);
+  $('#mOk').onclick = async () => {
+    const datos = leerPersonales();
+    if (!datos.nombre) return toast('Falta el nombre');
+    if (datos.dni) {
+      const { data: ya } = await sb.from('alumnos').select('id, nombre, apellidos, archivado').eq('dni', datos.dni).maybeSingle();
+      if (ya) return confirmar('Ya existe un alumno con ese DNI', `${esc(ya.nombre)} ${esc(ya.apellidos)}${ya.archivado ? ' (en el archivo)' : ''}. ¿Abrir su ficha para añadirle la matrícula?`, () => { cerrar(); S.sub = 0; abrirFicha(ya.id); });
+    }
+    const b = $('#mOk'); b.disabled = true; b.textContent = 'Guardando…';
+    try {
+      const { data: al, error } = await sb.from('alumnos').insert({ ...datos, centro_id: S.perfil.centro_id }).select().single();
+      if (error) throw error;
+      await guardarMatricula(al.id, datos.seccion_id);
+      for (const [t, f] of Object.entries(docs)) await subirDocumento(al.id, t, f, t === 'reconocimiento' ? $('#dCad').value : null);
+      toast('Matrícula guardada'); await cargar(); S.sub = 0; abrirFicha(al.id);
+    } catch (e) { toast('Error: ' + e.message); b.disabled = false; b.textContent = 'Guardar matrícula'; }
+  };
+}
+
+/* ---------- Ficha del alumno ---------- */
+async function fichaAlumno(id) {
+  $('#fab').classList.add('hidden');
+  $('#view').innerHTML = '<div class="empty">Cargando ficha…</div>';
+  const [a, m, d, c] = await Promise.all([
+    sb.from('alumnos').select('*').eq('id', id).single(),
+    sb.from('matriculas').select('*').eq('alumno_id', id).order('fecha', { ascending: false }),
+    sb.from('documentos').select('*').eq('alumno_id', id).order('created_at', { ascending: false }),
+    sb.from('cola').select('*').eq('alumno_id', id).order('fecha_entrada', { ascending: false })
+  ]);
+  if (a.error) { toast('No se encuentra el alumno'); return cerrarFicha(); }
+  const al = a.data, mats = m.data || [], docs = d.data || [], cola = c.data || [];
+  const tel = telLimpio(al.telefono); const e = edad(al.fecha_nacimiento);
+  const reco = docs.filter(x => x.tipo === 'reconocimiento' && x.caducidad).sort((x, y) => y.caducidad.localeCompare(x.caducidad))[0];
+  const nReco = reco ? diasHasta(reco.caducidad) : null;
+  const dato = (t, v) => v ? `<div class="dato"><span>${t}</span><b>${v}</b></div>` : '';
+  const estCola = x => ({ esperando: 'En espera', pausado: 'En pausa', salido: 'En prácticas', baja: 'Baja de la lista' })[x.estado];
+  const tarNom = id => S.tarifas.find(t => t.id === id)?.concepto;
+
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="fBack">‹ ${al.archivado ? 'Archivo' : 'Alumnos'}</button>
+      <span style="display:flex;gap:8px">${tel ? `<a class="btn sm ghost" href="tel:${tel}">📞 Llamar</a><a class="btn sm ghost" target="_blank" href="https://wa.me/34${tel.slice(-9)}">💬 WhatsApp</a>` : ''}</span></div>
+    <div class="fhead"><div class="fav">${esc(iniciales(al.nombre + ' ' + (al.apellidos || '')))}</div>
+      <div><h2>${esc(al.nombre)} ${esc(al.apellidos)}</h2>
+      <div class="pills">${al.archivado ? `<span class="pill no">Archivado · ${esc(al.motivo_archivo || '')}</span>` : ''}
+      ${mats.filter(x => x.estado === 'activa').map(x => `<span class="pill es">${codPer(x.permiso_id)}</span>`).join('')}
+      <span class="pill">${nombreSec(al.seccion_id)}</span>${e !== null ? `<span class="pill">${e} años</span>` : ''}</div></div></div>
+    ${nReco !== null && nReco <= 30 ? `<div class="aviso"><div class="tri">!</div><div>El reconocimiento médico ${nReco < 0 ? 'caducó hace ' + (-nReco) + ' días' : 'caduca en ' + nReco + ' días'} (${fmt(reco.caducidad)})</div></div>` : ''}
+    ${e !== null && e < 18 ? `<div class="aviso" style="background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Menor de edad${al.tutor_nombre ? ' · tutor: ' + esc(al.tutor_nombre) + (al.tutor_telefono ? ' · ' + esc(al.tutor_telefono) : '') : ' · faltan los datos del tutor'}</div></div>` : ''}
+
+    <div class="fgrid">
+      <section class="fbox"><div class="fbt"><h3>Datos</h3><button class="btn sm ghost" id="fEdit">Editar</button></div>
+        <div class="datos">${dato('DNI', esc(al.dni))}${dato('Nacimiento', al.fecha_nacimiento ? fmt(al.fecha_nacimiento) : '')}${dato('Teléfono', esc(al.telefono))}${dato('Correo', esc(al.email))}
+        ${dato('Dirección', [al.direccion, al.cp, al.localidad, al.provincia].filter(Boolean).map(esc).join(', '))}${dato('Nacionalidad', esc(al.nacionalidad))}
+        ${dato('Ya tiene', (al.permisos_previos || []).join(', '))}${dato('Nos conoció', esc(al.como_nos_conocio))}${dato('Alta', fmt(al.created_at))}</div>
+        ${al.notas ? `<div class="nota">${esc(al.notas)}</div>` : ''}</section>
+
+      <section class="fbox"><div class="fbt"><h3>Matrículas</h3>${al.archivado ? '' : '<button class="btn sm ghost" id="fMat">+ Matrícula</button>'}</div>
+        ${mats.length ? mats.map(x => `<div class="mrow"><div><b>${codPer(x.permiso_id)}</b> · ${fmt(x.fecha)}
+          <div class="pills">${x.estado === 'activa' ? '<span class="pill ok">Activa</span>' : x.estado === 'aprobado' ? '<span class="pill es">Aprobado</span>' : '<span class="pill no">Baja</span>'}
+          ${tarNom(x.tarifa_id) ? `<span class="pill ad">${esc(tarNom(x.tarifa_id))}</span>` : ''}${x.precio_acordado ? `<span class="pill">${euros(x.precio_acordado)}</span>` : ''}
+          ${x.teorico_aprobado ? `<span class="pill">Teórico ${fmt(x.teorico_aprobado)}</span>` : (x.teorica_aqui ? '<span class="pill">Teórica aquí</span>' : '')}</div></div>
+          ${x.estado === 'activa' ? `<button class="more" data-mat="${x.id}">⋯</button>` : ''}</div>`).join('') : '<div class="sub">Sin matrículas</div>'}
+        ${cola.length ? `<div class="fsub">Lista de espera</div>${cola.map(x => `<div class="mrow"><div>${codPer(x.permiso_id)} · ${estCola(x)}<div class="sub">desde ${fmt(x.fecha_entrada)}${x.fecha_salida ? ' hasta ' + fmt(x.fecha_salida) : ''}</div></div></div>`).join('')}` : ''}</section>
+
+      <section class="fbox"><div class="fbt"><h3>Documentos</h3><label class="btn sm ghost" style="cursor:pointer">+ Añadir<input type="file" id="fDoc" accept="image/*,application/pdf" capture="environment" hidden></label></div>
+        ${docs.length ? docs.map(x => `<div class="mrow click" data-doc="${x.id}"><div>📄 <b>${TIPOS_DOC[x.tipo]}</b>
+          <div class="sub">${fmt(x.created_at)}${x.caducidad ? ' · caduca ' + fmt(x.caducidad) : ''}</div></div><span class="chev">›</span></div>`).join('') : '<div class="sub">Sin documentos. Puedes hacer una foto con el móvil.</div>'}
+        <div class="sub" style="margin-top:8px">🔒 Solo los ve la oficina. Cada vez que alguien abre uno queda registrado.</div></section>
+    </div>
+    <div class="btns" style="max-width:520px">${al.archivado ? '<button class="btn ghost" id="fDesarch">Sacar del archivo</button>' : '<button class="btn ghost" id="fArch">Archivar alumno</button>'}</div>`;
+
+  $('#fBack').onclick = () => { S.ficha = null; render(); };
+  $('#fEdit').onclick = () => editarAlumno(al);
+  if ($('#fMat')) $('#fMat').onclick = () => nuevaMatricula(al);
+  document.querySelectorAll('[data-mat]').forEach(b => b.onclick = () => menuMatricula(mats.find(x => x.id === b.dataset.mat), al));
+  document.querySelectorAll('[data-doc]').forEach(r => r.onclick = () => verDocumento(docs.find(x => x.id === r.dataset.doc)));
+  $('#fDoc').onchange = () => { const f = $('#fDoc').files[0]; if (f) elegirTipoDoc(al, f); };
+  if ($('#fArch')) $('#fArch').onclick = () => archivar(al);
+  if ($('#fDesarch')) $('#fDesarch').onclick = async () => {
+    const { error } = await sb.from('alumnos').update({ archivado: false, fecha_archivo: null, motivo_archivo: null, borrar_despues: null }).eq('id', al.id);
+    if (error) return toast('Error: ' + error.message);
+    toast('Vuelve a la lista de alumnos'); await cargar(); fichaAlumno(al.id);
+  };
+}
+
+function editarAlumno(al) {
+  abrir(`<h3>Editar datos</h3>${camposPersonales(al)}
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="eOk">Guardar</button></div>`);
+  enlazarPersonales();
+  $('#eOk').onclick = async () => {
+    const datos = leerPersonales(); if (!datos.nombre) return toast('Falta el nombre');
+    const { error } = await sb.from('alumnos').update(datos).eq('id', al.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Datos guardados'); await cargar(); fichaAlumno(al.id);
+  };
+}
+function nuevaMatricula(al) {
+  abrir(`<h3>Nueva matrícula</h3><div class="sub">${esc(al.nombre)} ${esc(al.apellidos)}</div>${camposMatricula(S.permisoSel)}
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="nOk">Guardar</button></div>`);
+  enlazarMatricula();
+  $('#nOk').onclick = async () => {
+    try { await guardarMatricula(al.id, al.seccion_id); cerrar(); toast('Matrícula guardada'); await cargar(); fichaAlumno(al.id); }
+    catch (e) { toast('Error: ' + e.message); }
+  };
+}
+function menuMatricula(m, al) {
+  const enCola = S.cola.some(c => c.alumno_id === al.id && c.permiso_id === m.permiso_id);
+  abrir(`<h3>Matrícula ${codPer(m.permiso_id)}</h3><div class="sub">${esc(al.nombre)} · desde ${fmt(m.fecha)}</div>
+    <div class="acts">
+      ${!m.teorico_aprobado ? '<button class="act" data-m="teo">✅ Ha aprobado el teórico<small>Y apuntarlo en la lista de espera</small></button>' : ''}
+      ${m.teorico_aprobado && !enCola ? '<button class="act" data-m="cola">📋 Apuntar en la lista de espera</button>' : ''}
+      <button class="act" data-m="apr">🎉 Ha aprobado el práctico<small>Cierra esta matrícula</small></button>
+      <button class="act dan" data-m="baja">✕ Baja de esta matrícula</button>
+    </div><div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.m;
+    if (k === 'teo' || k === 'cola') {
+      const prof = S.permisos.find(p => p.id === m.permiso_id)?.profesional;
+      abrir(`<h3>Lista de espera · ${codPer(m.permiso_id)}</h3>
+        <label>Aprobó el teórico el</label><input id="tFec" type="date" value="${m.teorico_aprobado || hoyISO()}">
+        ${prof ? '<label>Fase</label><select id="tFase"><option value="pista">Pista</option><option value="circulacion">Circulación</option></select><label class="chk"><input type="checkbox" id="tCap"> CAP con nosotros</label>' : ''}
+        <label class="chk"><input type="checkbox" id="tPag"> Todo pagado</label>
+        <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="tOk">Apuntar</button></div>`);
+      $('#tOk').onclick = async () => {
+        await sb.from('matriculas').update({ teorico_aprobado: $('#tFec').value || hoyISO() }).eq('id', m.id);
+        const { data: c, error } = await sb.from('cola').insert({ centro_id: S.perfil.centro_id, alumno_id: al.id, permiso_id: m.permiso_id, seccion_id: al.seccion_id,
+          fase: prof ? $('#tFase').value : null, fecha_aprobado: $('#tFec').value || hoyISO(), teorica_con_nosotros: m.teorica_aqui,
+          cap_con_nosotros: !!prof && !!$('#tCap')?.checked, pagado: $('#tPag').checked, fecha_pago: $('#tPag').checked ? hoyISO() : null, created_by: S.perfil.id }).select().single();
+        if (error) return toast('Error: ' + error.message);
+        await log(c, 'alta', 'Entra en la lista desde la ficha');
+        cerrar(); toast('Apuntado en la lista de espera'); await cargar(); fichaAlumno(al.id);
+      };
+      return;
+    }
+    const estado = k === 'apr' ? 'aprobado' : 'baja';
+    confirmar(k === 'apr' ? '¿Ha aprobado?' : '¿Dar de baja esta matrícula?', k === 'apr' ? 'Se cierra la matrícula. Si no tiene otra activa, te propondré archivarlo.' : 'La matrícula queda cerrada como baja.', async () => {
+      const { error } = await sb.from('matriculas').update({ estado, fecha_fin: hoyISO() }).eq('id', m.id);
+      if (error) return toast('Error: ' + error.message);
+      cerrar(); toast(k === 'apr' ? '¡Enhorabuena!' : 'Matrícula cerrada');
+      const { data: resto } = await sb.from('matriculas').select('id').eq('alumno_id', al.id).eq('estado', 'activa');
+      if (!(resto || []).length) archivar(al, k === 'apr' ? 'Aprobado' : 'Baja voluntaria'); else fichaAlumno(al.id);
+    });
+  });
+}
+function elegirTipoDoc(al, f) {
+  abrir(`<h3>¿Qué documento es?</h3><div class="sub">${esc(f.name)}</div>
+    <label>Tipo</label><select id="dTip">${Object.entries(TIPOS_DOC).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select>
+    <div id="dCadBox"><label>Caduca el (si tiene caducidad)</label><input id="dCad2" type="date"></div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="dOk">Subir</button></div>`);
+  $('#dOk').onclick = async () => {
+    $('#dOk').disabled = true; $('#dOk').textContent = 'Subiendo…';
+    try { await subirDocumento(al.id, $('#dTip').value, f, $('#dCad2').value); cerrar(); toast('Documento guardado'); fichaAlumno(al.id); }
+    catch (e) { toast('Error: ' + e.message); $('#dOk').disabled = false; $('#dOk').textContent = 'Subir'; }
+  };
+}
+function archivar(al, motivoPre) {
+  abrir(`<h3>Archivar a ${esc(al.nombre)}</h3><div class="sub">Sale de la lista de alumnos. La oficina lo sigue viendo en el Archivo; los profesores ya no.</div>
+    <label>Motivo</label><select id="aMot">${MOTIVOS_ARCH.map(x => `<option ${x === motivoPre ? 'selected' : ''}>${x}</option>`).join('')}</select>
+    <div class="sub" style="margin-top:10px">Por protección de datos, sus datos se borrarán automáticamente dentro de 6 años.</div>
+    <div class="btns"><button class="btn ghost" id="aNo">${motivoPre ? 'Ahora no' : 'Cancelar'}</button><button class="btn" id="aOk">Archivar</button></div>`);
+  $('#aNo').onclick = () => { cerrar(); fichaAlumno(al.id); };
+  $('#aOk').onclick = async () => {
+    const f = new Date(); const b = new Date(f); b.setFullYear(b.getFullYear() + 6);
+    const { error } = await sb.from('alumnos').update({ archivado: true, fecha_archivo: hoyISO(), motivo_archivo: $('#aMot').value, borrar_despues: b.toISOString().slice(0, 10) }).eq('id', al.id);
+    if (error) return toast('Error: ' + error.message);
+    await sb.from('cola').update({ estado: 'baja', fecha_salida: new Date().toISOString() }).eq('alumno_id', al.id).in('estado', ['esperando', 'pausado']);
+    cerrar(); toast('Alumno archivado'); await cargar(); S.ficha = null; ir('alumnos', 2);
+  };
+}
+
+/* ---------- Archivo ---------- */
+async function listaArchivo() {
+  $('#view').innerHTML = '<div class="empty">Cargando archivo…</div>';
+  const { data } = await sb.from('alumnos').select('*').eq('archivado', true).order('fecha_archivo', { ascending: false });
+  const q = (S.buscarArch || '').toLowerCase();
+  const lista = (data || []).filter(filtroSec).filter(a => !q || `${a.nombre} ${a.apellidos} ${a.telefono} ${a.dni}`.toLowerCase().includes(q));
+  $('#view').innerHTML = `
+    <div class="search">${I.lupa}<input id="qAr" placeholder="Buscar en el archivo" value="${esc(S.buscarArch || '')}"></div>
+    <div class="stats"><div class="stat"><b>${lista.length}</b><span>Archivados</span></div>
+      <div class="stat"><b>${lista.filter(a => a.motivo_archivo === 'Aprobado').length}</b><span>Aprobados</span></div></div>
+    <div class="lista2">${lista.length ? lista.map(a => `
+      <div class="card click" data-al="${a.id}"><div class="pos" style="background:#9AA0A5">${esc(iniciales(a.nombre + ' ' + (a.apellidos || '')))}</div>
+      <div class="cinfo"><div class="cname">${esc(a.nombre)} ${esc(a.apellidos)}</div>
+      <div class="pills"><span class="pill ${a.motivo_archivo === 'Aprobado' ? 'ok' : ''}">${esc(a.motivo_archivo || 'Archivado')}</span><span class="pill">${fmt(a.fecha_archivo)}</span><span class="pill">${nombreSec(a.seccion_id)}</span></div></div>
+      <span class="chev">›</span></div>`).join('') : '<div class="empty">El archivo está vacío.</div>'}</div>`;
+  const inp = $('#qAr');
+  inp.oninput = e => { S.buscarArch = e.target.value; const pos = e.target.selectionStart; listaArchivo().then(() => { const n = $('#qAr'); n.focus(); n.setSelectionRange(pos, pos); }); };
+  document.querySelectorAll('[data-al]').forEach(c => c.onclick = () => abrirFicha(c.dataset.al));
+}
+
+/* ===================== ESPERA ===================== */
+const nuestros = c => (c.teorica_con_nosotros ? 1 : 0) + (c.cap_con_nosotros ? 1 : 0);
+function ordenar(lista) {
+  // 1 adelantados · 2 todo pagado · 3 hecho con nosotros (2 cosas > 1 > 0) · 4 fecha de aprobado · 5 fecha de entrada
+  const f = c => c.fecha_aprobado || '9999-12-31';
+  const base = [...lista].sort((a, b) =>
+    (b.adelantado - a.adelantado) || (b.pagado - a.pagado) || (nuestros(b) - nuestros(a)) ||
+    f(a).localeCompare(f(b)) || a.fecha_entrada.localeCompare(b.fecha_entrada));
+  const manual = base.filter(c => c.posicion_manual).sort((a, b) => a.posicion_manual - b.posicion_manual);
+  const resto = base.filter(c => !c.posicion_manual);
+  manual.forEach(c => resto.splice(Math.min(c.posicion_manual - 1, resto.length), 0, c));
+  return resto;
+}
+
+function vEspera() {
+  if (S.sub === 1) { cabecera('Espera', 'Estadísticas', subTabs(SECS[1].sub, 1)); return $('#view').innerHTML = proximamente('estadisticas'); }
+
+  const tabs = S.permisos.map(p => {
+    const n = S.cola.filter(c => c.permiso_id === p.id && c.estado === 'esperando' && filtroSec(c)).length;
+    return `<button class="tab ${p.id === S.permisoSel ? 'on' : ''}" data-p="${p.id}">${p.codigo}<span class="n">${n}</span></button>`;
+  }).join('');
+  cabecera('Espera', 'Listas de espera por permiso', tabs);
+  document.querySelectorAll('[data-p]').forEach(t => t.onclick = () => { S.permisoSel = t.dataset.p; render(); });
+
+  const permiso = S.permisos.find(p => p.id === S.permisoSel);
+  const delPermiso = S.cola.filter(c => c.permiso_id === S.permisoSel && filtroSec(c));
+  const esperando = ordenar(delPermiso.filter(c => c.estado === 'esperando'));
+  const pausados = delPermiso.filter(c => c.estado === 'pausado');
+  const porSec = S.secciones.map(s => {
+    const n = S.cola.filter(c => c.permiso_id === S.permisoSel && c.estado === 'esperando' && c.seccion_id === s.id).length;
+    return `<div class="stat"><b>${n}</b><span>${s.nombre}</span></div>`;
+  }).join('');
+  const media = esperando.length ? Math.round(esperando.reduce((t, c) => t + dias(c.fecha_entrada), 0) / esperando.length) : 0;
+
+  const tarjeta = (c, i, enPausa) => {
+    const a = c.alumnos || {};
+    const pills = [
+      c.pagado ? '<span class="pill ok">Pagado</span>' : '<span class="pill no">Pendiente pago</span>',
+      c.adelantado ? '<span class="pill ad">Adelantado</span>' : '',
+      c.posicion_manual ? `<span class="pill ad">Puesto ${c.posicion_manual} a mano</span>` : '',
+      c.fecha_aprobado ? `<span class="pill">Aprobado ${fmt(c.fecha_aprobado)}</span>` : '',
+      c.teorica_con_nosotros ? '<span class="pill es">Teórica aquí</span>' : '',
+      c.cap_con_nosotros ? '<span class="pill es">CAP aquí</span>' : '',
+      c.fase ? `<span class="pill">${c.fase === 'pista' ? 'Pista' : 'Circulación'}</span>` : '',
+      `<span class="pill">${nombreSec(c.seccion_id)}</span>`,
+      enPausa && c.motivo_pausa ? `<span class="pill">⏸ ${esc(c.motivo_pausa)}</span>` : `<span class="pill">${dias(c.fecha_entrada)} días</span>`
+    ].join('');
+    return `<div class="card ${enPausa ? 'pausa' : ''}"><div class="pos">${enPausa ? '⏸' : i + 1}</div>
+      <div class="cinfo"><div class="cname">${esc(a.nombre)} ${esc(a.apellidos)}</div><div class="pills">${pills}</div></div>
+      <button class="more" data-id="${c.id}">⋯</button></div>`;
+  };
+
+  $('#view').innerHTML = `
+    <div class="stats"><div class="stat"><b>${esperando.length}</b><span>En espera</span></div>${porSec}<div class="stat"><b>${media}</b><span>Días de media</span></div></div>
+    <div class="sect">Lista ${permiso?.nombre || ''}</div>
+    ${esperando.length ? esperando.map((c, i) => tarjeta(c, i, false)).join('') : '<div class="empty">No hay nadie esperando.<br>Pulsa + para añadir.</div>'}
+    ${pausados.length ? `<div class="sect">En pausa (${pausados.length})</div>` + pausados.map(c => tarjeta(c, 0, true)).join('') : ''}`;
+  document.querySelectorAll('.more[data-id]').forEach(b => b.onclick = () => menuAlumno(b.dataset.id));
+  $('#fab').classList.remove('hidden');
+  $('#fab').onclick = altaEspera;
+}
+
+/* ===================== PRÁCTICAS / HORARIOS ===================== */
+/* ===================== PRÁCTICAS ===================== */
+const TIPOS_CLASE = { circulacion:'Circulación', pista:'Pista (destreza)', teorica:'Teórica', examen:'Examen' };
+const MOTIVOS_CANCEL = ['Cancela el alumno', 'No se presenta', 'Error de administración', 'Avería del vehículo', 'Otros'];
+const esProfesor = () => S.perfil?.rol === 'profesor';
+const miProfesor = () => S.profesores.find(p => p.perfil_id === S.perfil?.id);
+const nomProf = id => S.profesores.find(p => p.id === id)?.nombre || '';
+const colProf = id => S.profesores.find(p => p.id === id)?.color || '#9AA0A5';
+const matVeh = id => S.vehiculos.find(v => v.id === id)?.matricula || '';
+const horaFin = (h, min) => { if (!h) return ''; const [a, b] = h.split(':').map(Number); const t = a * 60 + b + (min || 45); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const hhmm = h => (h || '').slice(0, 5);
+const dadas = pid => S.clases.filter(c => c.practica_id === pid && c.estado === 'dada' && c.tipo !== 'examen').length;
+
+async function cargarPracticas() {
+  const [p, c, a] = await Promise.all([
+    sb.from('practicas').select('*, alumnos(nombre, apellidos, telefono, dni)').in('estado', ['en_curso', 'pausado']).order('fecha_inicio'),
+    sb.from('clases').select('id, practica_id, alumno_id, profesor_id, vehiculo_id, fecha, hora_inicio, duracion_min, tipo, estado, firmada_at, km_fin'),
+    sb.from('avisos').select('*').eq('activo', true).order('created_at', { ascending: false })
+  ]);
+  S.practicas = p.data || []; S.clases = c.data || []; S.avisos = a.data || [];
+}
+const avisosDe = alumnoId => S.avisos.filter(a => a.alumno_id === alumnoId);
+const triangulo = n => n ? `<span class="tri sm" title="Aviso de la oficina">!</span>` : '';
+
+function barraClases(pr) {
+  const d = dadas(pr.id), e = pr.clases_estimadas;
+  const pct = e ? Math.min(100, Math.round(d / e * 100)) : 0;
+  return `<div class="cbar"><div class="cbar-in" style="width:${e ? pct : 0}%"></div></div><div class="cbar-t">${d}${e ? ' de ' + e : ''} clases</div>`;
+}
+
+async function vPracticas() {
+  const subs = esProfesor() ? ['Hoy', 'Mis alumnos'] : SECS[2].sub;
+  cabecera(esProfesor() ? 'Mis prácticas' : 'Prácticas', esProfesor() ? (miProfesor()?.nombre || S.perfil.nombre) : 'Alumnos en prácticas', subTabs(subs, S.sub));
+  if (!S.practicasCargadas) { $('#view').innerHTML = '<div class="empty">Cargando…</div>'; await cargarPracticas(); S.practicasCargadas = true; }
+  if (S.practica) return fichaPractica(S.practica);
+  if (esProfesor()) {
+    if (!miProfesor()) return $('#view').innerHTML = '<div class="empty">Tu usuario aún no está unido a ningún profesor. Pide a la oficina que te dé usuario desde Ajustes → Profesores.</div>';
+    return S.sub === 0 ? vHoyProfesor() : listaPracticas(true);
+  }
+  if (S.sub === 0) return listaPracticas(false);
+  $('#view').innerHTML = proximamente(S.sub === 1 ? 'examenes' : 'listas');
+}
+function abrirPractica(id) { S.practica = id; $('#main').scrollTop = 0; render(); }
+
+/* ---------- Lista de alumnos en prácticas ---------- */
+function listaPracticas(soloMios) {
+  const yo = miProfesor()?.id;
+  const filtroP = S.filtroProf || 'todos';
+  let lista = S.practicas.filter(filtroSec);
+  if (soloMios) lista = lista.filter(p => p.profesor_id === yo || S.clases.some(c => c.practica_id === p.id && c.profesor_id === yo));
+  else if (filtroP === 'sin') lista = lista.filter(p => !p.profesor_id);
+  else if (filtroP !== 'todos') lista = lista.filter(p => p.profesor_id === filtroP);
+  const hace7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const sinClase = p => !S.clases.some(c => c.practica_id === p.id && c.estado !== 'cancelada' && c.fecha >= hace7);
+
+  let html = '';
+  if (!soloMios) html += `
+    <div class="stats"><div class="stat"><b>${lista.length}</b><span>En prácticas</span></div>
+      <div class="stat"><b>${S.practicas.filter(p => !p.profesor_id).length}</b><span>Sin profesor</span></div>
+      <div class="stat"><b>${lista.filter(sinClase).length}</b><span>Sin clase en 7 días</span></div></div>
+    <div class="lhead"><select id="fProf" class="selpill"><option value="todos">Todos los profesores</option><option value="sin" ${filtroP === 'sin' ? 'selected' : ''}>Sin profesor</option>
+      ${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === filtroP ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></div>`;
+  html += S.permisos.map(per => {
+    const ps = lista.filter(p => p.permiso_id === per.id);
+    if (!ps.length) return '';
+    return `<div class="sect">${esc(per.nombre)} (${ps.length})</div><div class="lista2">${ps.map(p => {
+      const a = p.alumnos || {};
+      return `<div class="card click" data-pr="${p.id}"><div class="pos" style="background:${colProf(p.profesor_id)}">${esc(iniciales(a.nombre + ' ' + (a.apellidos || '')))}</div>
+        <div class="cinfo"><div class="cname">${triangulo(avisosDe(p.alumno_id).length)}${esc(a.nombre)} ${esc(a.apellidos)}</div>
+        <div class="pills">${p.profesor_id ? `<span class="pill">${esc(nomProf(p.profesor_id))}</span>` : '<span class="pill no">Sin profesor</span>'}
+        ${p.fase ? `<span class="pill">${p.fase === 'pista' ? 'Pista' : 'Circulación'}</span>` : ''}${p.estado === 'pausado' ? '<span class="pill ad">En pausa</span>' : ''}
+        ${sinClase(p) && p.estado === 'en_curso' ? '<span class="pill no">Sin clase 7 días</span>' : ''}</div>${barraClases(p)}</div><span class="chev">›</span></div>`;
+    }).join('')}</div>`;
+  }).join('') || '<div class="empty">No hay alumnos en prácticas. Salen de la lista de espera con «Pasa a prácticas».</div>';
+  $('#view').innerHTML = html;
+  if ($('#fProf')) $('#fProf').onchange = e => { S.filtroProf = e.target.value; render(); };
+  document.querySelectorAll('[data-pr]').forEach(c => c.onclick = () => abrirPractica(c.dataset.pr));
+}
+
+/* ---------- Hoy (profesor) ---------- */
+function vHoyProfesor() {
+  const yo = miProfesor().id; const hoy = hoyISO();
+  const mias = S.clases.filter(c => c.profesor_id === yo && c.fecha === hoy).sort((a, b) => (a.hora_inicio || '').localeCompare(b.hora_inicio || ''));
+  const misAvisos = S.avisos.filter(a => (a.profesor_id === yo || !a.profesor_id) && !a.visto_at);
+  const alumnoDe = c => S.practicas.find(p => p.id === c.practica_id)?.alumnos || {};
+  $('#view').innerHTML = `
+    ${misAvisos.map(a => `<div class="aviso"><div class="tri">!</div><div style="flex:1"><b>${esc(nombreAlumno(a.alumno_id))}</b> · ${esc(a.texto)}</div><button class="btn sm ghost" data-visto="${a.id}">Visto</button></div>`).join('')}
+    <div class="lhead"><div class="sect" style="margin:0">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</div><button class="btn sm" id="hNew">+ Crear clase</button></div>
+    ${mias.length ? mias.map(c => { const a = alumnoDe(c); return `
+      <div class="card click ${c.estado === 'cancelada' ? 'cancel' : ''}" data-cl="${c.id}"><div class="hora">${hhmm(c.hora_inicio) || '—'}<small>${horaFin(c.hora_inicio, c.duracion_min)}</small></div>
+      <div class="cinfo"><div class="cname">${triangulo(avisosDe(c.alumno_id).length)}${esc(a.nombre)} ${esc(a.apellidos)}</div>
+      <div class="pills"><span class="pill">${TIPOS_CLASE[c.tipo]}</span>${c.vehiculo_id ? `<span class="pill">${esc(matVeh(c.vehiculo_id))}</span>` : ''}${estadoClase(c)}</div></div><span class="chev">›</span></div>`; }).join('')
+      : '<div class="empty">Hoy no tienes clases apuntadas.<br>Pulsa «+ Crear clase».</div>'}`;
+  document.querySelectorAll('[data-visto]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ visto_at: new Date().toISOString() }).eq('id', b.dataset.visto); await cargarPracticas(); render(); });
+  document.querySelectorAll('[data-cl]').forEach(c => c.onclick = () => abrirClase(c.dataset.cl));
+  $('#hNew').onclick = () => elegirAlumnoClase();
+}
+const nombreAlumno = id => { const p = S.practicas.find(x => x.alumno_id === id); const a = p?.alumnos || S.alumnos.find(x => x.id === id) || {}; return `${a.nombre || ''} ${a.apellidos || ''}`.trim(); };
+const estadoClase = c => c.estado === 'cancelada' ? '<span class="pill no">Cancelada</span>' : c.firmada_at ? '<span class="pill ok">✓ Firmada</span>' : '<span class="pill ad">Sin firmar</span>';
+
+function elegirAlumnoClase() {
+  const yo = miProfesor()?.id;
+  const lista = S.practicas.filter(p => !esProfesor() || p.profesor_id === yo || true);
+  abrir(`<h3>Crear clase</h3><div class="sub">Busca al alumno por su nombre</div>
+    <div class="search" style="margin-top:12px">${I.lupa}<input id="bAl" placeholder="Escribe parte del nombre"></div><div id="bRes"></div>`);
+  const pinta = () => {
+    const q = $('#bAl').value.toLowerCase();
+    const r = lista.filter(p => !q || `${p.alumnos?.nombre} ${p.alumnos?.apellidos}`.toLowerCase().includes(q)).slice(0, 12);
+    $('#bRes').innerHTML = r.map(p => `<div class="mrow click" data-p="${p.id}"><div><b>${esc(p.alumnos?.nombre)} ${esc(p.alumnos?.apellidos)}</b><div class="sub">${codPer(p.permiso_id)}${p.profesor_id ? ' · ' + esc(nomProf(p.profesor_id)) : ''}</div></div><span class="chev">›</span></div>`).join('') || '<div class="sub">Nadie coincide</div>';
+    document.querySelectorAll('#bRes [data-p]').forEach(x => x.onclick = () => formClase(S.practicas.find(p => p.id === x.dataset.p)));
+  };
+  $('#bAl').oninput = pinta; pinta(); $('#bAl').focus();
+}
+
+/* ---------- Ficha de prácticas de un alumno ---------- */
+async function fichaPractica(id) {
+  const pr = S.practicas.find(p => p.id === id);
+  if (!pr) { S.practica = null; return render(); }
+  const { data: cl } = await sb.from('clases').select('*').eq('practica_id', id).order('fecha').order('hora_inicio');
+  const clases = cl || []; const a = pr.alumnos || {}; const tel = telLimpio(a.telefono);
+  const avisos = avisosDe(pr.alumno_id);
+  const ofi = !esProfesor();
+  let n = 0;
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="pBack">‹ ${esProfesor() ? 'Mis alumnos' : 'Prácticas'}</button>
+      <span style="display:flex;gap:8px">${tel ? `<a class="btn sm ghost" href="tel:${tel}">📞</a><a class="btn sm ghost" target="_blank" href="https://wa.me/34${tel.slice(-9)}">💬</a>` : ''}<button class="btn sm ghost" id="pDgt">📄 Ficha DGT</button></span></div>
+    <div class="fhead"><div class="fav">${esc(iniciales(a.nombre + ' ' + (a.apellidos || '')))}</div>
+      <div><h2>${esc(a.nombre)} ${esc(a.apellidos)}</h2><div class="pills"><span class="pill es">${codPer(pr.permiso_id)}</span>
+      ${pr.fase ? `<span class="pill">${pr.fase === 'pista' ? 'Pista' : 'Circulación'}</span>` : ''}<span class="pill">Desde ${fmt(pr.fecha_inicio)}</span>${pr.estado === 'pausado' ? '<span class="pill ad">En pausa</span>' : ''}</div></div></div>
+    ${avisos.map(v => `<div class="aviso"><div class="tri">!</div><div style="flex:1">${esc(v.texto)}<div class="sub" style="color:inherit;opacity:.7">${fmt(v.created_at)}${v.visto_at ? ' · visto' : ''}</div></div>${ofi ? `<button class="btn sm ghost" data-qav="${v.id}">Quitar</button>` : (!v.visto_at ? `<button class="btn sm ghost" data-visto="${v.id}">Visto</button>` : '')}</div>`).join('')}
+    <div class="fgrid">
+      <section class="fbox"><div class="fbt"><h3>Seguimiento</h3></div>
+        <label>Profesor</label><select id="pProf" ${ofi ? '' : 'disabled'}><option value="">— Sin asignar —</option>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === pr.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>
+        <label>Clases estimadas para el examen</label><input id="pEst" type="number" min="0" value="${pr.clases_estimadas ?? ''}" placeholder="Ej.: 25">
+        <div style="margin-top:12px">${barraClases(pr)}</div>
+        <label>Notas internas</label><textarea id="pNot" rows="2">${esc(pr.notas)}</textarea>
+        <label>Observaciones de la ficha DGT</label><textarea id="pObs" rows="2" placeholder="Conductas de riesgo, evaluación…">${esc(pr.obs_ficha)}</textarea>
+        <div class="btns" style="margin-top:12px"><button class="btn sm" id="pSave">Guardar</button></div>
+        ${ofi ? `<div class="acts" style="margin-top:14px"><button class="act" id="pAviso">🔺 Nota para el profesor<small>Le sale con triángulo rojo en sus clases</small></button>
+          <button class="act" id="pEstado">⋯ Aprobado, pausa o baja</button></div>` : ''}</section>
+      <section class="fbox" style="grid-column:span 2"><div class="fbt"><h3>Clases</h3><button class="btn sm" id="pNew">+ Clase</button></div>
+        ${clases.length ? `<div class="tclases">${clases.map(c => {
+          const num = c.estado === 'dada' && c.tipo !== 'examen' ? ++n : '';
+          return `<div class="mrow click ${c.estado === 'cancelada' ? 'cancel' : ''}" data-cl="${c.id}"><div class="cnum">${num}</div><div style="flex:1">
+            <b>${fmt(c.fecha)}</b> · ${hhmm(c.hora_inicio)}${c.hora_inicio ? '–' + horaFin(c.hora_inicio, c.duracion_min) : ''} <span class="sub">${esc(nomProf(c.profesor_id))}</span>
+            <div class="pills"><span class="pill">${TIPOS_CLASE[c.tipo]}</span>${c.vehiculo_id ? `<span class="pill">${esc(matVeh(c.vehiculo_id))}</span>` : ''}${estadoClase(c)}${c.motivo_cancelacion ? `<span class="pill">${esc(c.motivo_cancelacion)}</span>` : ''}${c.editada_oficina ? '<span class="pill ad">Corregida por la oficina</span>' : ''}</div>
+            ${c.ejercicios ? `<div class="sub">${esc(c.ejercicios)}</div>` : ''}</div><span class="chev">›</span></div>`;
+        }).join('')}</div>` : '<div class="sub">Todavía no hay clases.</div>'}</section>
+    </div>`;
+  $('#pBack').onclick = () => { S.practica = null; render(); };
+  $('#pDgt').onclick = () => fichaDGT(pr, clases);
+  $('#pNew').onclick = () => formClase(pr);
+  $('#pSave').onclick = async () => {
+    const d = { clases_estimadas: $('#pEst').value ? +$('#pEst').value : null, notas: $('#pNot').value.trim() || null, obs_ficha: $('#pObs').value.trim() || null };
+    if (ofi) d.profesor_id = $('#pProf').value || null;
+    const { error } = await sb.from('practicas').update(d).eq('id', pr.id);
+    if (error) return toast('Error: ' + error.message);
+    toast('Guardado'); await cargarPracticas(); fichaPractica(pr.id);
+  };
+  document.querySelectorAll('[data-cl]').forEach(r => r.onclick = () => abrirClase(r.dataset.cl, clases));
+  document.querySelectorAll('[data-visto]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ visto_at: new Date().toISOString() }).eq('id', b.dataset.visto); await cargarPracticas(); fichaPractica(pr.id); });
+  document.querySelectorAll('[data-qav]').forEach(b => b.onclick = async () => { await sb.from('avisos').update({ activo: false }).eq('id', b.dataset.qav); await cargarPracticas(); fichaPractica(pr.id); });
+  if ($('#pAviso')) $('#pAviso').onclick = () => {
+    abrir(`<h3>Nota para el profesor</h3><div class="sub">${esc(a.nombre)} · se verá con un triángulo rojo en todas sus clases hasta que la quites</div>
+      <label>Nota</label><textarea id="avT" rows="3" placeholder="Ej.: recogerle en el trabajo, polígono de Ólvega"></textarea>
+      <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="avOk">Guardar</button></div>`);
+    $('#avOk').onclick = async () => {
+      if (!$('#avT').value.trim()) return toast('Escribe la nota');
+      const { error } = await sb.from('avisos').insert({ centro_id: S.perfil.centro_id, alumno_id: pr.alumno_id, profesor_id: pr.profesor_id, texto: $('#avT').value.trim() });
+      if (error) return toast('Error: ' + error.message);
+      cerrar(); toast('Nota guardada'); await cargarPracticas(); fichaPractica(pr.id);
+    };
+  };
+  if ($('#pEstado')) $('#pEstado').onclick = () => {
+    abrir(`<h3>${esc(a.nombre)}</h3><div class="acts">
+      <button class="act" data-e="aprobado">🎉 Ha aprobado el práctico</button>
+      <button class="act" data-e="${pr.estado === 'pausado' ? 'en_curso' : 'pausado'}">${pr.estado === 'pausado' ? '▶︎ Reanudar las prácticas' : '⏸ Pausar las prácticas'}</button>
+      <button class="act dan" data-e="baja">✕ Deja las prácticas</button></div><div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+    document.querySelectorAll('[data-e]').forEach(b => b.onclick = async () => {
+      const e = b.dataset.e; const fin = ['aprobado', 'baja'].includes(e);
+      const { error } = await sb.from('practicas').update({ estado: e, fecha_fin: fin ? hoyISO() : null }).eq('id', pr.id);
+      if (error) return toast('Error: ' + error.message);
+      if (e === 'aprobado') await sb.from('matriculas').update({ estado: 'aprobado', fecha_fin: hoyISO() }).eq('alumno_id', pr.alumno_id).eq('permiso_id', pr.permiso_id).eq('estado', 'activa');
+      cerrar(); toast(e === 'aprobado' ? '¡Enhorabuena!' : 'Guardado'); await cargarPracticas();
+      if (fin) { S.practica = null; render(); } else fichaPractica(pr.id);
+    });
+  };
+}
+
+/* ---------- Clase: crear, editar, firmar, cancelar ---------- */
+async function abrirClase(id, lista) {
+  let c = (lista || []).find(x => x.id === id);
+  if (!c) { const { data } = await sb.from('clases').select('*').eq('id', id).single(); c = data; }
+  if (!c) return;
+  const pr = S.practicas.find(p => p.id === c.practica_id) || { id: c.practica_id, alumno_id: c.alumno_id, permiso_id: null, alumnos: {} };
+  if (c.firmada_at && esProfesor()) return verClase(c, pr);
+  formClase(pr, c);
+}
+function verClase(c, pr) {
+  abrir(`<h3>Clase del ${fmt(c.fecha)}</h3><div class="sub">${esc(pr.alumnos?.nombre)} · ${hhmm(c.hora_inicio)}–${horaFin(c.hora_inicio, c.duracion_min)} · ${TIPOS_CLASE[c.tipo]}</div>
+    <div class="datos" style="margin-top:12px">${c.ejercicios ? `<div class="dato"><span>Ejercicios</span><b>${esc(c.ejercicios)}</b></div>` : ''}${c.observaciones ? `<div class="dato"><span>Observaciones</span><b>${esc(c.observaciones)}</b></div>` : ''}
+    ${c.km_inicio ? `<div class="dato"><span>Km</span><b>${c.km_inicio} → ${c.km_fin || ''}</b></div>` : ''}</div>
+    <div class="firmas">${c.firma_profesor ? `<div><img src="${c.firma_profesor}"><span>Profesor</span></div>` : ''}${c.firma_alumno ? `<div><img src="${c.firma_alumno}"><span>Alumno</span></div>` : ''}</div>
+    <div class="sub">🔒 Firmada. Solo la oficina puede corregirla.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+}
+
+function formClase(pr, c) {
+  const nueva = !c;
+  const yo = miProfesor();
+  const per = S.permisos.find(p => p.id === pr.permiso_id);
+  c = c || { fecha: hoyISO(), hora_inicio: '', duracion_min: 45, tipo: pr.fase === 'pista' ? 'pista' : 'circulacion', profesor_id: esProfesor() ? yo?.id : (pr.profesor_id || ''), vehiculo_id: '', km_inicio: '', km_fin: '', ejercicios: '', observaciones: '' };
+  if (nueva) {
+    const vh = S.vehiculos.find(v => v.activo && v.profesor_id === c.profesor_id && (!per || (v.permisos || []).includes(per.codigo))) || S.vehiculos.find(v => v.activo && per && (v.permisos || []).includes(per.codigo));
+    c.vehiculo_id = vh?.id || '';
+  }
+  const firmada = !!c.firmada_at;
+  const ejerciciosPrevios = [...new Set(S.clases.filter(x => x.practica_id === pr.id).map(x => x.ejercicios).filter(Boolean))];
+  abrir(`<h3>${nueva ? 'Nueva clase' : 'Clase del ' + fmt(c.fecha)}</h3><div class="sub">${esc(pr.alumnos?.nombre)} ${esc(pr.alumnos?.apellidos)}${per ? ' · ' + esc(per.codigo) : ''}</div>
+    ${firmada ? '<div class="aviso" style="margin-top:10px;background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Clase ya firmada. Si la cambias quedará registrado que la ha corregido la oficina.</div></div>' : ''}
+    ${avisosDe(pr.alumno_id).map(v => `<div class="aviso" style="margin-top:10px"><div class="tri">!</div><div>${esc(v.texto)}</div></div>`).join('')}
+    <div class="row2"><div><label>Fecha</label><input id="cFec" type="date" value="${c.fecha}"></div><div><label>Hora</label><input id="cHor" type="time" value="${hhmm(c.hora_inicio)}"></div></div>
+    <div class="row2"><div><label>Duración</label><select id="cDur">${[45, 90, 60, 30].map(m => `<option value="${m}" ${m === c.duracion_min ? 'selected' : ''}>${m} min</option>`).join('')}</select></div>
+      <div><label>Tipo</label><select id="cTip">${Object.entries(TIPOS_CLASE).map(([k, t]) => `<option value="${k}" ${k === c.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    <div class="row2"><div><label>Profesor</label><select id="cPro" ${esProfesor() ? 'disabled' : ''}>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === c.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></div>
+      <div><label>Vehículo</label><select id="cVeh"><option value="">—</option>${S.vehiculos.filter(v => v.activo).map(v => `<option value="${v.id}" ${v.id === c.vehiculo_id ? 'selected' : ''}>${esc(v.matricula)}</option>`).join('')}</select></div></div>
+    <div class="row2"><div><label>Km al empezar</label><input id="cKi" type="number" value="${c.km_inicio ?? ''}"></div><div><label>Km al acabar</label><input id="cKf" type="number" value="${c.km_fin ?? ''}"></div></div>
+    <label>Ejercicios / recorrido</label><input id="cEje" list="lEje" value="${esc(c.ejercicios)}" placeholder="Ej.: Polígono Tarazona, rotondas"><datalist id="lEje">${ejerciciosPrevios.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
+    <label>Observaciones (por dónde lo hemos dejado)</label><textarea id="cObs" rows="2">${esc(c.observaciones)}</textarea>
+    <div class="btns">${nueva ? '<button class="btn ghost" onclick="cerrar()">Cancelar</button>' : (c.estado !== 'cancelada' ? '<button class="btn ghost" id="cCan" style="color:var(--red)">Cancelar clase</button>' : '<button class="btn ghost" id="cDel" style="color:var(--red)">Borrar</button>')}
+      <button class="btn ghost" id="cGua">Guardar</button></div>
+    ${c.estado !== 'cancelada' && !firmada ? '<button class="btn full" id="cFir">✍️ Guardar y firmar</button>' : ''}`);
+  const kmVeh = () => {
+    if (!nueva || $('#cKi').value) return;
+    const ult = S.clases.filter(x => x.vehiculo_id === $('#cVeh').value && x.km_fin).sort((a, b) => (b.fecha + (b.hora_inicio || '')).localeCompare(a.fecha + (a.hora_inicio || '')))[0];
+    const v = S.vehiculos.find(x => x.id === $('#cVeh').value);
+    $('#cKi').value = ult?.km_fin || v?.km || '';
+  };
+  $('#cVeh').onchange = () => { $('#cKi').value = ''; kmVeh(); }; kmVeh();
+  $('#cDur').onchange = () => { if (+$('#cDur').value === 90 && !$('#cHor').value) toast('Recuerda: 90 min cuentan como 2 clases'); };
+  const datos = () => ({
+    centro_id: S.perfil.centro_id, practica_id: pr.id, alumno_id: pr.alumno_id,
+    profesor_id: esProfesor() ? yo?.id : ($('#cPro').value || null), vehiculo_id: $('#cVeh').value || null,
+    fecha: $('#cFec').value, hora_inicio: $('#cHor').value || null, duracion_min: +$('#cDur').value, tipo: $('#cTip').value,
+    km_inicio: $('#cKi').value ? +$('#cKi').value : null, km_fin: $('#cKf').value ? +$('#cKf').value : null,
+    ejercicios: $('#cEje').value.trim() || null, observaciones: $('#cObs').value.trim() || null
+  });
+  const guardarC = async () => {
+    if (!$('#cFec').value) { toast('Falta la fecha'); return null; }
+    const d = datos();
+    const q = nueva ? sb.from('clases').insert(d).select().single() : sb.from('clases').update(d).eq('id', c.id).select().single();
+    const { data, error } = await q;
+    if (error) { toast('Error: ' + error.message); return null; }
+    if (d.km_fin && d.vehiculo_id) await sb.from('vehiculos').update({ km: d.km_fin }).eq('id', d.vehiculo_id);
+    return data;
+  };
+  $('#cGua').onclick = async () => { if (await guardarC()) { cerrar(); toast('Clase guardada'); await cargarPracticas(); render(); } };
+  if ($('#cFir')) $('#cFir').onclick = async () => { const g = await guardarC(); if (g) firmarClase(g, pr); };
+  if ($('#cCan')) $('#cCan').onclick = () => cancelarClase(c, pr);
+  if ($('#cDel')) $('#cDel').onclick = () => confirmar('¿Borrar esta clase?', 'Solo si no hay que cobrarla ni contarla.', async () => {
+    const { error } = await sb.from('clases').delete().eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Clase borrada'); await cargarPracticas(); render();
+  });
+}
+
+function cancelarClase(c, pr) {
+  abrir(`<h3>Cancelar la clase</h3><div class="sub">${fmt(c.fecha)} · ${esc(pr.alumnos?.nombre)}</div>
+    <div class="acts">${MOTIVOS_CANCEL.map(m => `<label class="chk"><input type="radio" name="mot" value="${m}"> ${m}</label>`).join('')}</div>
+    <input id="mOtro" class="hidden" placeholder="Explica el motivo" style="margin-top:8px">
+    <div class="sub" style="margin-top:10px">Contará como clase para el profesor, pero no se le cobrará al alumno.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Volver</button><button class="btn" id="mOk" style="background:var(--red)">Cancelar clase</button></div>`);
+  document.querySelectorAll('[name=mot]').forEach(r => r.onchange = () => $('#mOtro').classList.toggle('hidden', r.value !== 'Otros'));
+  $('#mOk').onclick = async () => {
+    const m = document.querySelector('[name=mot]:checked')?.value;
+    if (!m) return toast('Elige un motivo');
+    const motivo = m === 'Otros' ? ('Otros: ' + $('#mOtro').value.trim()) : m;
+    const { error } = await sb.from('clases').update({ estado: 'cancelada', motivo_cancelacion: motivo, cobrable: false }).eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Clase cancelada'); await cargarPracticas(); render();
+  };
+}
+
+/* ---------- Firma en pantalla ---------- */
+function padFirma(canvas) {
+  const ctx = canvas.getContext('2d'); let dib = false, vacio = true, last = null;
+  const ajustar = () => { const r = canvas.getBoundingClientRect(); canvas.width = r.width * 2; canvas.height = r.height * 2; ctx.scale(2, 2); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#14181B'; };
+  ajustar();
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  canvas.onpointerdown = e => { dib = true; last = pos(e); canvas.setPointerCapture(e.pointerId); e.preventDefault(); };
+  canvas.onpointermove = e => { if (!dib) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; vacio = false; e.preventDefault(); };
+  canvas.onpointerup = canvas.onpointercancel = () => { dib = false; };
+  return {
+    vacio: () => vacio,
+    borrar: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); vacio = true; },
+    imagen: () => { const o = document.createElement('canvas'); o.width = 360; o.height = Math.round(360 * canvas.height / canvas.width); o.getContext('2d').drawImage(canvas, 0, 0, o.width, o.height); return o.toDataURL('image/png'); }
+  };
+}
+
+function firmarClase(c, pr) {
+  const prof = S.profesores.find(p => p.id === c.profesor_id);
+  const necesitaProf = !prof?.firma;
+  abrir(`<h3>Firmar la clase</h3><div class="sub">${fmt(c.fecha)} · ${hhmm(c.hora_inicio)}${c.hora_inicio ? '–' + horaFin(c.hora_inicio, c.duracion_min) : ''} · ${TIPOS_CLASE[c.tipo]} · ${esc(matVeh(c.vehiculo_id))}</div>
+    ${necesitaProf ? `<label>Firma del profesor · ${esc(prof?.nombre || '')}</label><div class="pad"><canvas id="fPro"></canvas><button id="bPro">Borrar</button></div>
+      <div class="sub">Se guarda una vez y luego se pone sola en todas sus clases.</div>`
+      : `<label>Profesor</label><div class="firmas" style="margin:0"><div><img src="${prof.firma}"><span>${esc(prof.nombre)}</span></div></div>`}
+    <label>Firma del alumno · ${esc(pr.alumnos?.nombre)} ${esc(pr.alumnos?.apellidos)}</label>
+    <div class="pad"><canvas id="fAl"></canvas><button id="bAl">Borrar</button></div>
+    <div class="sub">La firma del alumno se hace en cada clase; no se guarda para reutilizarla.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Más tarde</button><button class="btn" id="fOk">Confirmar firma</button></div>`);
+  const pa = padFirma($('#fAl')); $('#bAl').onclick = pa.borrar;
+  let pp = null; if (necesitaProf) { pp = padFirma($('#fPro')); $('#bPro').onclick = pp.borrar; }
+  $('#fOk').onclick = async () => {
+    if (pp && pp.vacio()) return toast('Falta la firma del profesor');
+    if (pa.vacio()) return toast('Falta la firma del alumno');
+    let firmaProf = prof?.firma;
+    if (pp) { firmaProf = pp.imagen(); await sb.from('profesores').update({ firma: firmaProf }).eq('id', prof.id); }
+    const { error } = await sb.from('clases').update({ firma_alumno: pa.imagen(), firma_profesor: firmaProf, firmada_at: new Date().toISOString(), estado: 'dada' }).eq('id', c.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Clase firmada ✓'); await cargar(); await cargarPracticas(); render();
+  };
+}
+
+/* ---------- Ficha oficial DGT (réplica del modelo MOD 12/2016-01-ES) ---------- */
+const LOGO_MIR = 'data:image/png;base64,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';
+const LOGO_DGT = 'data:image/png;base64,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';
+async function fichaDGT(pr, clasesPre) {
+  const clases = clasesPre || (await sb.from('clases').select('*').eq('practica_id', pr.id).order('fecha')).data || [];
+  const { data: al } = await sb.from('alumnos').select('*').eq('id', pr.alumno_id).single();
+  const per = S.permisos.find(p => p.id === pr.permiso_id);
+  const sec = S.secciones.find(s => s.id === (al?.seccion_id || pr.seccion_id)) || {};
+  const validas = clases.filter(c => c.estado === 'dada' && ['pista', 'circulacion'].includes(c.tipo))
+    .sort((a, b) => (a.fecha + (a.hora_inicio || '')).localeCompare(b.fecha + (b.hora_inicio || '')));
+  const ap = (al?.apellidos || '').trim().split(/\s+/); const ap1 = ap.shift() || ''; const ap2 = ap.join(' ');
+  const tipos = per?.profesional ? ['pista', 'circulacion'] : (validas.some(c => c.tipo === 'pista') ? ['pista', 'circulacion'] : ['circulacion']);
+  const celda = (lab, val, st = '') => `<td ${st}><span class="l">${lab}</span><span class="v">${esc(val || '')}</span></td>`;
+  const hoja = tipo => {
+    const filas = validas.filter(c => c.tipo === tipo);
+    const profs = [...new Set(filas.map(c => c.profesor_id).filter(Boolean))];
+    if (!profs.length && pr.profesor_id) profs.push(pr.profesor_id);
+    const pObjs = profs.map(id => S.profesores.find(p => p.id === id)).filter(Boolean);
+    const vacias = Math.max(0, 11 - filas.length);
+    return `<div class="hoja">
+    <div class="top"><img src="${LOGO_MIR}" class="mir"><div class="tit"><div class="caja">FICHA ALUMNO – FORMACIÓN PRÁCTICA</div><button class="imp" onclick="print()">IMPRIMIR</button></div><img src="${LOGO_DGT}" class="dgt"></div>
+    <div class="mod">MOD 12/2016-01-ES</div>
+    <table class="tipo"><tr><td><span class="chk">${tipo === 'pista' ? '✕' : ''}</span> DESTREZA</td><td><span class="chk">${tipo === 'circulacion' ? '✕' : ''}</span> CIRCULACIÓN</td></tr></table>
+    <table class="blk"><colgroup><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup><tr><th colspan="24">DATOS DE LA ESCUELA/SECCIÓN</th></tr>
+      <tr>${celda('Número:', sec.dgt_numero, 'colspan="3"')}${celda('Sección:', sec.dgt_seccion, 'colspan="3"')}${celda('Dígito de control:', sec.dgt_digito, 'colspan="3"')}${celda('Denominación:', sec.denominacion || S.centro, 'colspan="15"')}</tr>
+      <tr>${celda('Dirección:', sec.direccion, 'colspan="12"')}${celda('Código postal:', sec.cp, 'colspan="4"')}${celda('Población:', sec.poblacion, 'colspan="8"')}</tr>
+      <tr>${celda('Profesor:', pObjs.map(p => p.nombre).join(' / '), 'colspan="18"')}${celda('DNI/NIE:', pObjs.map(p => p.dni || '').filter(Boolean).join(' / '), 'colspan="6"')}</tr></table>
+    <table class="blk"><colgroup><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup><tr><th colspan="24">DATOS DEL ALUMNO</th></tr>
+      <tr>${celda('DNI/NIE:', al?.dni, 'colspan="6"')}${celda('Permiso/licencia que solicita:', per?.codigo, 'colspan="6"')}${celda('Nombre:', al?.nombre, 'colspan="12"')}</tr>
+      <tr>${celda('Primer apellido:', ap1, 'colspan="12"')}${celda('Segundo apellido:', ap2, 'colspan="12"')}</tr>
+      <tr>${celda('Dirección:', al?.direccion, 'colspan="12"')}${celda('Código postal:', al?.cp, 'colspan="4"')}${celda('Población:', al?.localidad, 'colspan="8"')}</tr></table>
+    <table class="cla"><colgroup><col style="width:9%"><col style="width:5%"><col style="width:23.5%"><col style="width:6.5%"><col style="width:6%"><col style="width:28%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th colspan="8" class="h">CLASES</th></tr>
+      <tr><th style="width:9%">Fecha:</th><th style="width:5%">Hora:</th><th style="width:22%">Ejercicio:</th><th style="width:6%">KM inicial:</th><th style="width:6%">KM final:</th><th>Observaciones:</th><th style="width:11%">Firma del alumno:</th><th style="width:11%">Firma del profesor:</th></tr></thead>
+      <tbody>${filas.map(c => `<tr><td>${fmtL(c.fecha)}</td><td>${hhmm(c.hora_inicio)}</td><td>${esc(c.ejercicios || '')}</td><td>${c.km_inicio ?? ''}</td><td>${c.km_fin ?? ''}</td><td>${esc(c.observaciones || '')}</td>
+        <td class="fi">${c.firma_alumno ? `<img src="${c.firma_alumno}">` : ''}</td><td class="fi">${c.firma_profesor ? `<img src="${c.firma_profesor}">` : ''}</td></tr>`).join('')}
+        ${'<tr><td></td><td></td><td></td><td></td><td></td><td></td><td class="fi"></td><td class="fi"></td></tr>'.repeat(vacias)}</tbody></table>
+    <div class="obs"><span class="l">Observaciones (además de otras apreciaciones, caso de detectarse, se incluirán conductas de riesgo observadas en el alumno e instrumento de evaluación utilizado para evaluar dicha conducta):</span><div class="v">${esc(pr.obs_ficha || '')}</div></div>
+    <p class="cert">El Director certifica que el alumno referenciado ha recibido la formación necesaria para ser presentado a examen de las pruebas de control de aptitudes y comportamientos para obtener el permiso de conducción.</p>
+    <p class="fecha">En <u style="width:150px"></u>, a <u style="width:40px"></u>de <u style="width:90px"></u>de <u style="width:40px"></u></p>
+    <div class="firm"><span>Firma del Director</span><span>Firma del profesor</span></div>
+    <p class="lopd">PROTECCIÓN DE DATOS DE CARÁCTER PERSONAL.- A los efectos de la Ley Orgánica 15/1999, de 13 de diciembre, de protección de datos de carácter personal, se informa que sus datos personales se incorporarán a ficheros inscritos en el Registro General de la Agencia Española de Protección de Datos. Dichos ficheros cuentan con las medidas de seguridad adecuadas para garantizar la confidencialidad y seguridad de los mismos frente a personas no autorizadas. Podrá ejercer los derechos de acceso, rectificación, cancelación y oposición en cualquier oficina de atención presencial de la Dirección General de Tráfico o a través de su sede electrónica en www.dgt.es.</p>
+    </div>`;
+  };
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Ficha alumno – Formación práctica · ${esc(al?.nombre)} ${esc(al?.apellidos)}</title>
+  <style>
+  *{box-sizing:border-box}body{margin:0;background:#E9EBEC;font-family:Arial,Helvetica,sans-serif;color:#000}
+  .hoja{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:12mm 11mm 10mm 13mm;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  .top{display:flex;align-items:center;justify-content:space-between;height:21mm}.mir{height:12mm}.dgt{height:12.5mm}
+  .tit{text-align:center}.caja{border:1px solid #000;padding:2.5mm 10mm;font-weight:700;font-size:10.5pt}
+  .imp{margin-top:2mm;background:#9a9a9a;color:#000;border:1px solid #555;font:700 7.5pt Arial;padding:1mm 4mm;cursor:pointer}
+  .mod{position:absolute;left:5mm;top:34mm;transform:rotate(-90deg);transform-origin:left top;font-size:5.5pt;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .tipo{border:1px solid #000;margin:3mm 0 5mm}.tipo td{padding:2.5mm 0;font-size:9pt;width:50%;text-align:center}
+  .chk{display:inline-block;width:4mm;height:4mm;border:1px solid #777;vertical-align:-1mm;margin-right:1.5mm;font-size:8pt;line-height:4mm;text-align:center;font-weight:700}
+  .blk{border:1px solid #000;margin-bottom:5mm}.blk th{background:#D9D9D9;text-align:left;font-weight:400;font-size:8.5pt;padding:.8mm 1mm;border-bottom:1px solid #000}
+  .blk td{border:1px solid #000;height:10mm;vertical-align:top;padding:.6mm 1mm}
+  .l{display:block;font-size:5.5pt}.v{display:block;font-size:8.5pt;padding-top:1mm}
+  .cla{border:1px solid #000}.cla th.h{background:#D9D9D9;text-align:left;font-weight:400;font-size:8.5pt;padding:.8mm 1mm}
+  .cla th{border:1px solid #000;font-size:5.8pt;font-weight:700;padding:.6mm}.cla td{border:1px solid #000;height:7.6mm;font-size:7pt;padding:.4mm .8mm;vertical-align:middle;word-wrap:break-word}
+  .cla tr{page-break-inside:avoid}.fi img{max-width:100%;max-height:7mm;display:block;margin:auto}
+  .obs{border:1px solid #000;margin-top:5mm;min-height:19mm;padding:.6mm 1mm}.obs .l{font-size:5.5pt}.obs .v{font-size:8pt}
+  .cert{font-size:8pt;margin:5mm 0 4mm}.fecha{font-size:8pt;margin-left:30mm}.fecha u{display:inline-block;border-bottom:1px solid #000;text-decoration:none;height:3mm;vertical-align:-0.5mm}
+  .firm{display:flex;justify-content:space-between;font-size:8pt;padding:2mm 28mm 0 10mm}.lopd{font-size:5.4pt;text-align:justify;margin-top:9mm}
+  @media print{body{background:#fff}.hoja{margin:0;box-shadow:none;min-height:0;page-break-after:always;padding:8mm 9mm 6mm 11mm}.hoja:last-child{page-break-after:auto}.hoja{zoom:.95}.imp{display:none}@page{size:A4 portrait;margin:0}}
+  </style></head><body>${tipos.map(hoja).join('')}</body></html>`;
+  const w = window.open('', '_blank');
+  if (!w) return toast('Permite las ventanas emergentes para ver la ficha');
+  w.document.write(html); w.document.close();
+}
+const fmtL = d => d ? new Date(d).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+
+function vHorarios() {
+  cabecera('Horarios', 'Horario de los profesores', subTabs(SECS[3].sub, S.sub));
+  $('#view').innerHTML = proximamente('horarios');
+}
+
+/* ===================== AJUSTES ===================== */
+const TIPOS_VEH = { coche:'Coche', rigido:'Camión rígido', trailer:'Tráiler / semirremolque', tractora:'Cabeza tractora', moto:'Moto', otro:'Otro' };
+const TIPOS_TAR = { matricula:'Matrícula', clase:'Clase práctica', teorica:'Teórica', examen:'Derechos de examen', servicio:'Servicio', oferta:'Oferta / bono' };
+const COLORES = ['#1C6E6A','#7A1E2E','#B9852F','#3F5BA9','#6B4E9B','#2E7D4F','#C0562B','#4A5058'];
+const esAdmin = () => S.perfil?.rol === 'admin';
+const euros = n => Number(n || 0).toLocaleString('es-ES', { style:'currency', currency:'EUR' });
+const diasHasta = d => d ? Math.ceil((new Date(d) - new Date(new Date().toDateString())) / 864e5) : null;
+
+function avisoFecha(d, nombre) {
+  const n = diasHasta(d);
+  if (n === null) return '';
+  if (n < 0) return `<span class="pill no">⚠ ${nombre} caducada</span>`;
+  if (n <= 7) return `<span class="pill no">⚠ ${nombre} en ${n} d</span>`;
+  if (n <= 30) return `<span class="pill ad">${nombre} en ${n} d</span>`;
+  return `<span class="pill">${nombre} ${fmt(d)}</span>`;
+}
+function avisosVehiculos() {
+  return S.vehiculos.filter(v => v.activo).flatMap(v => {
+    const r = [];
+    [['itv', 'ITV'], ['seguro', 'Seguro']].forEach(([k, t]) => {
+      const n = diasHasta(v[k]);
+      if (n !== null && n <= 30) r.push({ v, t, n });
+    });
+    return r;
+  }).sort((a, b) => a.n - b.n);
+}
+function bannerAvisos() {
+  const a = avisosVehiculos();
+  if (!a.length) return '';
+  return `<div class="aviso"><div class="tri">!</div><div>${a.map(x =>
+    `<div><b>${esc(x.v.matricula)}</b> · ${x.t} ${x.n < 0 ? 'caducada hace ' + (-x.n) + ' días' : x.n === 0 ? 'caduca hoy' : 'caduca en ' + x.n + ' días'}</div>`).join('')}</div></div>`;
+}
+
+const TILES = [
+  ['secciones','Centro y secciones','Ólvega, Ágreda…'],['usuarios','Usuarios','Oficina y profesores'],['permisos','Permisos','B, C, C+E…'],
+  ['profesores','Profesores','Permisos y sección'],['vehiculos','Vehículos','ITV y seguro'],['tarifas','Tarifas y promociones','Precios, packs y bonos'],
+  ['x','Recorridos','Fase 4'],['x','Motivos de cancelación','Fase 4'],['x','Avisos y notificaciones','Fase 8'],
+  ['x','Contrato y documentos','Fase 3'],['x','Ordenadores','Sección fija por PC'],['x','Facturación','Verifactu · Fase 7'],
+  ['x','Conexiones','AUES (DGT) · Fase 8'],['x','Copias de seguridad','Fase 8']
+];
+
+function vAjustes() {
+  cabecera('Ajustes', S.centro, subTabs(SECS[4].sub, S.sub));
+  if (S.sub === 1) return ajUsuarios();
+  if (S.sub === 2) return ajVehiculos();
+  const nAv = avisosVehiculos().length;
+  $('#view').innerHTML = bannerAvisos() + `<div class="tiles">${TILES.map(([k, t, s]) => {
+    const on = k !== 'x';
+    const extra = k === 'vehiculos' && nAv ? `<span class="badge">${nAv}</span>` : '';
+    return `<button class="tile ${on ? '' : 'off'}" ${on ? `data-t="${k}"` : ''}>${extra}<span class="ti">${I.ajustes}</span><div><b>${t}</b><small>${s}</small></div></button>`;
+  }).join('')}</div>`;
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ({
+    usuarios: () => ir('ajustes', 1), vehiculos: () => ir('ajustes', 2),
+    secciones: ajSecciones, permisos: ajPermisos, profesores: ajProfesores, tarifas: ajTarifas
+  })[b.dataset.t]());
+}
+
+/* ---- pantalla de lista genérica dentro de Ajustes ---- */
+function pantallaLista(titulo, botonNuevo, filas, onNuevo, vacio) {
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="aBack">‹ Ajustes</button>${botonNuevo ? `<button class="btn sm" id="aNew">+ ${botonNuevo}</button>` : ''}</div>
+    <h2 class="ltitle">${titulo}</h2>
+    ${filas.length ? `<div class="lista2">${filas.join('')}</div>` : `<div class="empty">${vacio}</div>`}`;
+  $('#aBack').onclick = () => { S.sub = 0; ir('ajustes', 0); };
+  if (botonNuevo) $('#aNew').onclick = onNuevo;
+}
+const fila = (circ, col, nombre, pills, id, accion) => `
+  <div class="card click" data-edit="${id}" data-acc="${accion}"><div class="pos" style="background:${col}">${circ}</div>
+  <div class="cinfo"><div class="cname">${nombre}</div><div class="pills">${pills}</div></div><span class="chev">›</span></div>`;
+function enlazarFilas(fn) { document.querySelectorAll('[data-edit]').forEach(e => e.onclick = () => fn(e.dataset.edit)); }
+
+async function guardar(tabla, id, datos, msg) {
+  const q = id ? sb.from(tabla).update(datos).eq('id', id) : sb.from(tabla).insert({ ...datos, centro_id: S.perfil.centro_id });
+  const { error } = await q;
+  if (error) { toast('Error: ' + (error.message.includes('duplicate') ? 'ya existe' : error.message)); return false; }
+  cerrar(); toast(msg); await cargar(); return true;
+}
+const chkPermisos = (sel = []) => `<div class="chips">${S.permisos.map(p =>
+  `<label class="chip"><input type="checkbox" value="${esc(p.codigo)}" ${sel.includes(p.codigo) ? 'checked' : ''}><span>${esc(p.codigo)}</span></label>`).join('')}</div>`;
+const leerPermisos = () => [...document.querySelectorAll('.chips input:checked')].map(i => i.value);
+const optSecciones = (sel, vacio = true) => (vacio ? '<option value="">—</option>' : '') +
+  S.secciones.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(s.nombre)}</option>`).join('');
+
+/* ---- Secciones ---- */
+function ajSecciones() {
+  pantallaLista(esc(S.centro), esAdmin() ? 'Nueva sección' : '',
+    S.secciones.map(s => fila(esc(s.nombre[0]), '#4A5058', esc(s.nombre),
+      `<span class="pill ${s.activa ? 'ok' : 'no'}">${s.activa ? 'Activa' : 'Inactiva'}</span>`, s.id, 'sec')),
+    () => formSeccion(), 'Sin secciones');
+  if (esAdmin()) enlazarFilas(formSeccion);
+}
+function formSeccion(id) {
+  const s = S.secciones.find(x => x.id === id) || { nombre:'', activa:true };
+  abrir(`<h3>${id ? 'Editar sección' : 'Nueva sección'}</h3>
+    <label>Nombre</label><input id="xNom" value="${esc(s.nombre)}" placeholder="Ej.: Tarazona">
+    <div class="paso" style="font-size:14px;margin-top:16px">Datos para la ficha de la DGT</div>
+    <div class="row2"><div><label>Número escuela</label><input id="xNum" value="${esc(s.dgt_numero)}"></div><div><label>Sección</label><input id="xSnu" value="${esc(s.dgt_seccion)}"></div><div><label>Dígito control</label><input id="xDig" value="${esc(s.dgt_digito)}"></div></div>
+    <label>Denominación</label><input id="xDen" value="${esc(s.denominacion)}" placeholder="Autoescuela Lugano">
+    <label>Dirección</label><input id="xDir" value="${esc(s.direccion)}">
+    <div class="row2"><div><label>Código postal</label><input id="xCp" value="${esc(s.cp)}"></div><div><label>Población</label><input id="xPob" value="${esc(s.poblacion)}"></div></div>
+    <label class="chk"><input type="checkbox" id="xAct" ${s.activa ? 'checked' : ''}> Activa</label>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
+  $('#xOk').onclick = async () => {
+    if (!$('#xNom').value.trim()) return toast('Falta el nombre');
+    if (await guardar('secciones', id, { nombre: $('#xNom').value.trim(), activa: $('#xAct').checked, dgt_numero: $('#xNum').value.trim() || null, dgt_seccion: $('#xSnu').value.trim() || null,
+      dgt_digito: $('#xDig').value.trim() || null, denominacion: $('#xDen').value.trim() || null, direccion: $('#xDir').value.trim() || null, cp: $('#xCp').value.trim() || null, poblacion: $('#xPob').value.trim() || null }, 'Sección guardada')) { await cargarBase(); ajSecciones(); }
+  };
+}
+
+/* ---- Permisos ---- */
+function ajPermisos() {
+  pantallaLista('Permisos', esAdmin() ? 'Nuevo permiso' : '',
+    S.permisos.map(p => fila(esc(p.codigo), '#7A1E2E', esc(p.nombre),
+      `<span class="pill">${p.profesional ? 'Profesional · pista y circulación' : 'Una sola fase'}</span>`, p.id, 'per')),
+    () => formPermiso(), 'Sin permisos');
+  if (esAdmin()) enlazarFilas(formPermiso);
+}
+function formPermiso(id) {
+  const p = S.permisos.find(x => x.id === id) || { codigo:'', nombre:'', profesional:false, orden: S.permisos.length + 1 };
+  abrir(`<h3>${id ? 'Editar permiso' : 'Nuevo permiso'}</h3><div class="sub">Cada permiso tiene su propia lista de espera</div>
+    <div class="row2"><div><label>Código</label><input id="xCod" value="${esc(p.codigo)}" placeholder="A2"></div>
+    <div><label>Orden</label><input id="xOrd" type="number" value="${p.orden}"></div></div>
+    <label>Nombre</label><input id="xNom" value="${esc(p.nombre)}" placeholder="Permiso A2">
+    <label class="chk"><input type="checkbox" id="xPro" ${p.profesional ? 'checked' : ''}> Dos fases (pista y circulación)</label>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
+  $('#xOk').onclick = async () => {
+    if (!$('#xCod').value.trim()) return toast('Falta el código');
+    if (await guardar('permisos', id, { codigo: $('#xCod').value.trim(), nombre: $('#xNom').value.trim() || 'Permiso ' + $('#xCod').value.trim(),
+      profesional: $('#xPro').checked, orden: +$('#xOrd').value || 0 }, 'Permiso guardado')) { await cargarBase(); ajPermisos(); }
+  };
+}
+
+/* ---- Profesores ---- */
+function ajProfesores() {
+  const lista = [...S.profesores].sort((a, b) => (b.activo - a.activo) || a.nombre.localeCompare(b.nombre));
+  pantallaLista('Profesores', 'Nuevo profesor',
+    lista.map(p => fila(esc(iniciales(p.nombre)), p.color, esc(p.nombre),
+      (p.permisos || []).map(x => `<span class="pill es">${esc(x)}</span>`).join('') +
+      (p.seccion_id ? `<span class="pill">${nombreSec(p.seccion_id)}</span>` : '') +
+      (p.perfil_id ? '<span class="pill ok">Con usuario</span>' : '<span class="pill">Sin usuario</span>') +
+      (p.activo ? '' : '<span class="pill no">Baja</span>'), p.id, 'prof')),
+    () => formProfesor(), 'Aún no hay profesores. Pulsa «+ Nuevo profesor».');
+  enlazarFilas(formProfesor);
+}
+function formProfesor(id) {
+  const p = S.profesores.find(x => x.id === id) || { nombre:'', telefono:'', seccion_id: S.perfil.seccion_defecto_id, permisos:['B'], color: COLORES[S.profesores.length % COLORES.length], activo:true };
+  abrir(`<h3>${id ? esc(p.nombre) : 'Nuevo profesor'}</h3>
+    <label>Nombre y apellidos</label><input id="xNom" value="${esc(p.nombre)}">
+    <div class="row2"><div><label>DNI / NIE</label><input id="xDni" value="${esc(p.dni)}" style="text-transform:uppercase"></div><div></div></div>
+    <div class="row2"><div><label>Teléfono</label><input id="xTel" type="tel" value="${esc(p.telefono)}"></div>
+    <div><label>Sección habitual</label><select id="xSec">${optSecciones(p.seccion_id)}</select></div></div>
+    <label>Permisos que enseña</label>${chkPermisos(p.permisos)}
+    <label>Color en el horario</label><div class="cols">${COLORES.map(c => `<button type="button" class="col ${c === p.color ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="xAct" ${p.activo ? 'checked' : ''}> En activo</label>
+    ${id && !p.perfil_id && esAdmin() ? `<button class="act" id="xInv" style="margin-top:12px;width:100%">✉️ Darle usuario para la app<small>Le preparamos el acceso con su correo</small></button>` : ''}
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
+  let color = p.color;
+  document.querySelectorAll('.col').forEach(b => b.onclick = () => { document.querySelectorAll('.col').forEach(x => x.classList.remove('on')); b.classList.add('on'); color = b.dataset.c; });
+  if ($('#xInv')) $('#xInv').onclick = () => formInvitar({ nombre: p.nombre, rol:'profesor', seccion_id: p.seccion_id, profesor_id: p.id });
+  $('#xOk').onclick = async () => {
+    if (!$('#xNom').value.trim()) return toast('Falta el nombre');
+    if (await guardar('profesores', id, { nombre: $('#xNom').value.trim(), dni: $('#xDni').value.trim().toUpperCase() || null, telefono: $('#xTel').value.trim(), seccion_id: $('#xSec').value || null,
+      permisos: leerPermisos(), color, activo: $('#xAct').checked }, 'Profesor guardado')) ajProfesores();
+  };
+}
+
+/* ---- Vehículos ---- */
+function ajVehiculos() {
+  const lista = [...S.vehiculos].sort((a, b) => (b.activo - a.activo) || a.tipo.localeCompare(b.tipo) || a.matricula.localeCompare(b.matricula));
+  const icono = t => ({ coche:'🚗', rigido:'🚚', trailer:'🚛', tractora:'🚛', moto:'🏍️' })[t] || '•';
+  pantallaLista('Vehículos', 'Nuevo vehículo',
+    lista.map(v => fila(icono(v.tipo), '#4A5058', `${esc(v.matricula)} <span style="font-weight:500;color:var(--mut)">${esc(v.modelo || '')}</span>`,
+      `<span class="pill">${TIPOS_VEH[v.tipo]}</span>` + (v.permisos || []).map(x => `<span class="pill es">${esc(x)}</span>`).join('') +
+      avisoFecha(v.itv, 'ITV') + avisoFecha(v.seguro, 'Seguro') +
+      (v.profesor_id ? `<span class="pill">${esc(S.profesores.find(p => p.id === v.profesor_id)?.nombre || '')}</span>` : '') +
+      (v.activo ? '' : '<span class="pill no">Baja</span>'), v.id, 'veh')),
+    () => formVehiculo(), 'Aún no hay vehículos. Pulsa «+ Nuevo vehículo».');
+  $('#view').insertAdjacentHTML('afterbegin', '');
+  const t = $('.ltitle'); if (t) t.insertAdjacentHTML('afterend', bannerAvisos());
+  enlazarFilas(formVehiculo);
+}
+function formVehiculo(id) {
+  const v = S.vehiculos.find(x => x.id === id) || { matricula:'', tipo:'coche', modelo:'', permisos:['B'], combustible:'gasoil', profesor_id:null, seccion_id:S.perfil.seccion_defecto_id, itv:'', seguro:'', km:'', activo:true, notas:'' };
+  abrir(`<h3>${id ? esc(v.matricula) : 'Nuevo vehículo'}</h3>
+    <div class="row2"><div><label>Matrícula</label><input id="xMat" value="${esc(v.matricula)}" placeholder="1234 ABC" style="text-transform:uppercase"></div>
+    <div><label>Tipo</label><select id="xTip">${Object.entries(TIPOS_VEH).map(([k, t]) => `<option value="${k}" ${k === v.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    <label>Marca y modelo</label><input id="xMod" value="${esc(v.modelo)}" placeholder="Seat León">
+    <label>Para qué permisos</label>${chkPermisos(v.permisos)}
+    <div class="row2"><div><label>Próxima ITV</label><input id="xItv" type="date" value="${v.itv || ''}"></div>
+    <div><label>Vence el seguro</label><input id="xSeg" type="date" value="${v.seguro || ''}"></div></div>
+    <div class="row2"><div><label>Combustible</label><select id="xCom">${['gasoil','gasolina','electrico','hibrido'].map(c => `<option ${c === v.combustible ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+    <div><label>Kilómetros</label><input id="xKm" type="number" value="${v.km ?? ''}"></div></div>
+    <div class="row2"><div><label>Profesor habitual</label><select id="xPro"><option value="">—</option>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === v.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></div>
+    <div><label>Sección</label><select id="xSec">${optSecciones(v.seccion_id)}</select></div></div>
+    <label>Notas</label><input id="xNot" value="${esc(v.notas)}">
+    <label class="chk"><input type="checkbox" id="xAct" ${v.activo ? 'checked' : ''}> En uso</label>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
+  $('#xOk').onclick = async () => {
+    if (!$('#xMat').value.trim()) return toast('Falta la matrícula');
+    if (await guardar('vehiculos', id, { matricula: $('#xMat').value.trim().toUpperCase(), tipo: $('#xTip').value, modelo: $('#xMod').value.trim(),
+      permisos: leerPermisos(), itv: $('#xItv').value || null, seguro: $('#xSeg').value || null, combustible: $('#xCom').value,
+      km: $('#xKm').value ? +$('#xKm').value : null, profesor_id: $('#xPro').value || null, seccion_id: $('#xSec').value || null,
+      notas: $('#xNot').value.trim(), activo: $('#xAct').checked }, 'Vehículo guardado')) ajVehiculos();
+  };
+}
+
+/* ---- Tarifas y promociones ---- */
+const TIPOS_TAR2 = { ...TIPOS_TAR, oferta:'Promoción / bono' };
+const precioSuelto = t => (t.incluye || []).reduce((s, i) => s + (Number(S.tarifas.find(x => x.id === i.tarifa_id)?.precio) || 0) * (i.cantidad || 0), 0);
+const resumenIncluye = t => (t.incluye || []).map(i => { const x = S.tarifas.find(y => y.id === i.tarifa_id); return x ? `${i.cantidad} × ${esc(x.concepto)}` : ''; }).filter(Boolean).join(' + ');
+const vigente = t => (!t.valido_desde || t.valido_desde <= new Date().toISOString().slice(0, 10)) && (!t.valido_hasta || t.valido_hasta >= new Date().toISOString().slice(0, 10));
+
+function ajTarifas() {
+  const grupos = [...S.permisos.map(p => ({ id: p.id, nom: p.nombre })), { id: null, nom: 'Servicios generales (CAP, tacógrafo, tasas…)' }];
+  const tarjeta = t => {
+    const promo = t.tipo === 'oferta';
+    const suelto = promo ? precioSuelto(t) : 0;
+    const ahorro = suelto - Number(t.precio);
+    return `<div class="card click ${promo ? 'promo' : ''}" data-edit="${t.id}"><div class="cinfo"><div class="cname">${promo ? '🎁 ' : ''}${esc(t.concepto)}</div>
+      ${promo && resumenIncluye(t) ? `<div class="incl">${resumenIncluye(t)}</div>` : ''}
+      <div class="pills"><span class="pill ${promo ? 'ad' : ''}">${TIPOS_TAR2[t.tipo]}</span>
+      ${promo && ahorro > 0 ? `<span class="pill ok">Ahorra ${euros(ahorro)}</span>` : ''}
+      ${t.valido_hasta ? `<span class="pill ${vigente(t) ? '' : 'no'}">${vigente(t) ? 'Hasta' : 'Caducó'} ${fmt(t.valido_hasta)}</span>` : ''}
+      ${t.activo ? '' : '<span class="pill no">No se usa</span>'}</div></div>
+      <div class="precio">${promo && suelto > Number(t.precio) ? `<s>${euros(suelto)}</s>` : ''}${euros(t.precio)}</div></div>`;
+  };
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="aBack">‹ Ajustes</button><span style="display:flex;gap:8px"><button class="btn sm ghost" id="aPromo">🎁 Nueva promoción</button><button class="btn sm" id="aNew">+ Nueva tarifa</button></span></div>
+    <h2 class="ltitle">Tarifas y promociones</h2>
+    ${grupos.map(g => {
+      const ts = S.tarifas.filter(t => (t.permiso_id || null) === g.id).sort((a, b) => (a.tipo === 'oferta') - (b.tipo === 'oferta') || a.orden - b.orden || a.tipo.localeCompare(b.tipo));
+      return `<div class="sect">${esc(g.nom)}</div>${ts.length ? ts.map(tarjeta).join('') : '<div class="empty" style="padding:14px">Sin tarifas</div>'}`;
+    }).join('')}`;
+  $('#aBack').onclick = () => ir('ajustes', 0);
+  $('#aNew').onclick = () => formTarifa(null, 'clase');
+  $('#aPromo').onclick = () => formTarifa(null, 'oferta');
+  enlazarFilas(id => formTarifa(id));
+}
+
+function formTarifa(id, tipoNuevo) {
+  const t = S.tarifas.find(x => x.id === id) || { permiso_id: S.permisos[0]?.id, tipo: tipoNuevo || 'clase', concepto:'', precio:'', iva:21, activo:true, orden:0, incluye:[], valido_desde:'', valido_hasta:'' };
+  let incl = JSON.parse(JSON.stringify(t.incluye || []));
+  abrir(`<h3>${id ? 'Editar' : (t.tipo === 'oferta' ? 'Nueva promoción' : 'Nueva tarifa')}</h3>
+    <div class="row2"><div><label>Permiso</label><select id="xPer">${S.permisos.map(p => `<option value="${p.id}" ${p.id === t.permiso_id ? 'selected' : ''}>${esc(p.codigo)}</option>`).join('')}<option value="" ${!t.permiso_id ? 'selected' : ''}>General</option></select></div>
+    <div><label>Tipo</label><select id="xTip">${Object.entries(TIPOS_TAR2).map(([k, x]) => `<option value="${k}" ${k === t.tipo ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+    <label>Concepto</label><input id="xCon" value="${esc(t.concepto)}" placeholder="${t.tipo === 'oferta' ? 'Pack teórica + 10 prácticas' : 'Clase práctica 45 min'}">
+    <div id="xPromo">
+      <label>Qué incluye</label><div id="xIncl"></div>
+      <div class="row2" style="margin-top:8px"><div><select id="xAddT"></select></div><div style="flex:none"><button class="btn sm ghost" id="xAdd">Añadir</button></div></div>
+      <div class="calc" id="xCalc"></div>
+      <div class="row2"><div><label>Válida desde</label><input id="xDes" type="date" value="${t.valido_desde || ''}"></div>
+      <div><label>Hasta (opcional)</label><input id="xHas" type="date" value="${t.valido_hasta || ''}"></div></div>
+    </div>
+    <div class="row2"><div><label id="xPreL">Precio (IVA incl.)</label><input id="xPre" type="number" step="0.01" value="${t.precio}"></div>
+    <div><label>IVA %</label><input id="xIva" type="number" step="0.01" value="${t.iva}"></div></div>
+    <label class="chk"><input type="checkbox" id="xAct" ${t.activo ? 'checked' : ''}> Se usa actualmente</label>
+    <div class="btns">${id ? '<button class="btn ghost" id="xDel" style="color:var(--red)">Borrar</button>' : '<button class="btn ghost" onclick="cerrar()">Cancelar</button>'}<button class="btn" id="xOk">Guardar</button></div>`);
+
+  const candidatas = () => S.tarifas.filter(x => x.tipo !== 'oferta' && x.id !== id && x.activo && (!x.permiso_id || x.permiso_id === ($('#xPer').value || null)));
+  const pintarIncl = () => {
+    const promo = $('#xTip').value === 'oferta';
+    $('#xPromo').classList.toggle('hidden', !promo);
+    $('#xPreL').textContent = promo ? 'Precio de la promoción' : 'Precio (IVA incl.)';
+    if (!promo) return;
+    $('#xIncl').innerHTML = incl.length ? incl.map((i, n) => {
+      const x = S.tarifas.find(y => y.id === i.tarifa_id);
+      return `<div class="irow"><input type="number" min="1" value="${i.cantidad}" data-n="${n}" class="iCant"><span>× ${esc(x?.concepto || '¿?')} <small>${euros(x?.precio)}</small></span><button data-q="${n}">✕</button></div>`;
+    }).join('') : '<div class="sub" style="margin:4px 0">Añade lo que entra en la promoción (teórica, clases, matrícula…)</div>';
+    $('#xAddT').innerHTML = candidatas().map(x => `<option value="${x.id}">${esc(x.concepto)} · ${euros(x.precio)}</option>`).join('') || '<option value="">Primero crea las tarifas sueltas</option>';
+    document.querySelectorAll('.iCant').forEach(e => e.oninput = () => { incl[+e.dataset.n].cantidad = +e.value || 1; calc(); });
+    document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { incl.splice(+b.dataset.q, 1); pintarIncl(); });
+    calc();
+  };
+  const calc = () => {
+    const suelto = precioSuelto({ incluye: incl }); const p = +$('#xPre').value || 0;
+    $('#xCalc').innerHTML = incl.length ? `Por separado: <b>${euros(suelto)}</b>${p ? ` · Promoción: <b>${euros(p)}</b> · <span style="color:${suelto - p >= 0 ? 'var(--ok)' : 'var(--red)'}">${suelto - p >= 0 ? 'Ahorra' : 'Sale más caro en'} <b>${euros(Math.abs(suelto - p))}</b>${suelto ? ` (${Math.round(Math.abs(suelto - p) / suelto * 100)} %)` : ''}</span>` : ''}` : '';
+  };
+  $('#xTip').onchange = pintarIncl; $('#xPer').onchange = pintarIncl; $('#xPre').oninput = calc;
+  $('#xAdd').onclick = () => {
+    const v = $('#xAddT').value; if (!v) return;
+    const ya = incl.find(i => i.tarifa_id === v); if (ya) ya.cantidad++; else incl.push({ tarifa_id: v, cantidad: 1 });
+    pintarIncl();
+  };
+  pintarIncl();
+
+  $('#xOk').onclick = async () => {
+    if (!$('#xCon').value.trim()) return toast('Falta el concepto');
+    const promo = $('#xTip').value === 'oferta';
+    if (promo && !incl.length) return toast('Añade lo que incluye la promoción');
+    if (await guardar('tarifas', id, { permiso_id: $('#xPer').value || null, tipo: $('#xTip').value, concepto: $('#xCon').value.trim(),
+      precio: +$('#xPre').value || 0, iva: +$('#xIva').value || 0, activo: $('#xAct').checked,
+      incluye: promo ? incl : [], valido_desde: promo ? ($('#xDes').value || null) : null, valido_hasta: promo ? ($('#xHas').value || null) : null },
+      promo ? 'Promoción guardada' : 'Tarifa guardada')) ajTarifas();
+  };
+  if ($('#xDel')) $('#xDel').onclick = () => confirmar('¿Borrar?', esc(t.concepto), async () => {
+    const { error } = await sb.from('tarifas').delete().eq('id', id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Borrada'); await cargar(); ajTarifas();
+  });
+}
+
+/* ---- Usuarios ---- */
+async function ajUsuarios() {
+  $('#view').innerHTML = '<div class="empty">Cargando…</div>';
+  const [{ data: us }, inv] = await Promise.all([
+    sb.from('perfiles').select('*').order('nombre'),
+    esAdmin() ? sb.from('invitaciones').select('*').order('created_at') : Promise.resolve({ data: [] })
+  ]);
+  $('#view').innerHTML = `
+    <div class="lhead"><span></span>${esAdmin() ? '<button class="btn sm" id="aNew">+ Invitar usuario</button>' : ''}</div>
+    <div class="sect">Usuarios del centro</div>
+    <div class="lista2">${(us || []).map(u => `
+      <div class="card ${esAdmin() && u.id !== S.perfil.id ? 'click' : ''}" data-u="${u.id}"><div class="pos" style="background:#4A5058">${esc(iniciales(u.nombre))}</div>
+      <div class="cinfo"><div class="cname">${esc(u.nombre)}</div><div class="pills"><span class="pill">${ROLES[u.rol] || u.rol}</span>
+      ${u.seccion_defecto_id ? `<span class="pill">${nombreSec(u.seccion_defecto_id)}</span>` : ''}<span class="pill ${u.activo ? 'ok' : 'no'}">${u.activo ? 'Activo' : 'Sin acceso'}</span></div></div></div>`).join('')}</div>
+    ${(inv.data || []).length ? `<div class="sect">Pendientes de registrarse</div>${inv.data.map(i => `
+      <div class="card"><div class="pos" style="background:#B5B9BD">✉</div><div class="cinfo"><div class="cname">${esc(i.nombre)}</div>
+      <div class="pills"><span class="pill">${esc(i.email)}</span><span class="pill">${ROLES[i.rol]}</span></div></div>
+      <button class="more" data-del="${esc(i.email)}" title="Anular">✕</button></div>`).join('')}` : ''}
+    <div class="soon" style="margin-top:18px"><span class="tag">Cómo entra un usuario nuevo</span>
+      <p style="margin-top:4px">1. Le invitas aquí con su correo. 2. Entra en la app, pulsa «Es mi primera vez» y se pone su contraseña. 3. Confirma el correo que le llega y ya puede entrar con su rol y su sección.</p></div>`;
+  if ($('#aNew')) $('#aNew').onclick = () => formInvitar({});
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    await sb.from('invitaciones').delete().eq('email', b.dataset.del); toast('Invitación anulada'); ajUsuarios();
+  });
+  if (esAdmin()) document.querySelectorAll('.card.click[data-u]').forEach(c => c.onclick = () => formUsuario((us || []).find(u => u.id === c.dataset.u)));
+}
+function formInvitar(pre) {
+  abrir(`<h3>Invitar usuario</h3><div class="sub">Tendrá acceso cuando se registre con este correo</div>
+    <label>Nombre</label><input id="xNom" value="${esc(pre.nombre || '')}">
+    <label>Correo</label><input id="xEma" type="email">
+    <div class="row2"><div><label>Rol</label><select id="xRol">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${k === (pre.rol || 'secretaria') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    <div><label>Sección</label><select id="xSec">${optSecciones(pre.seccion_id || S.perfil.seccion_defecto_id)}</select></div></div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Invitar</button></div>`);
+  $('#xOk').onclick = async () => {
+    const email = $('#xEma').value.trim().toLowerCase();
+    if (!$('#xNom').value.trim() || !email.includes('@')) return toast('Faltan nombre o correo');
+    const { error } = await sb.from('invitaciones').upsert({ email, centro_id: S.perfil.centro_id, nombre: $('#xNom').value.trim(),
+      rol: $('#xRol').value, seccion_id: $('#xSec').value || null, profesor_id: pre.profesor_id || null });
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Invitación preparada'); ir('ajustes', 1);
+  };
+}
+function formUsuario(u) {
+  abrir(`<h3>${esc(u.nombre)}</h3>
+    <label>Nombre</label><input id="xNom" value="${esc(u.nombre)}">
+    <div class="row2"><div><label>Rol</label><select id="xRol">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${k === u.rol ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    <div><label>Sección</label><select id="xSec">${optSecciones(u.seccion_defecto_id)}</select></div></div>
+    <label class="chk"><input type="checkbox" id="xAct" ${u.activo ? 'checked' : ''}> Puede entrar en la app</label>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="xOk">Guardar</button></div>`);
+  $('#xOk').onclick = async () => {
+    const { error } = await sb.from('perfiles').update({ nombre: $('#xNom').value.trim(), rol: $('#xRol').value,
+      seccion_defecto_id: $('#xSec').value || null, activo: $('#xAct').checked }).eq('id', u.id);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Usuario guardado'); ajUsuarios();
+  };
+}
+const iniciales = n => (n || '?').split(' ').filter(Boolean).map(x => x[0]).slice(0, 2).join('').toUpperCase();
+
+/* ===================== HOJAS ===================== */
+function abrir(html) {
+  $('#ovl').innerHTML = `<div class="ov"><div class="sheet">${html}</div></div>`;
+  $('.ov').onclick = e => { if (e.target.classList.contains('ov')) cerrar(); };
+}
+function cerrar() { $('#ovl').innerHTML = ''; }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+async function log(c, accion, detalle) { await sb.from('cola_historial').insert({ centro_id: c.centro_id, cola_id: c.id, accion, detalle }); }
+async function refrescar() { await cargar(); S.practicasCargadas = false; render(); }
+
+function altaEspera() {
+  const secDef = S.seccionSel !== 'todas' ? S.seccionSel : S.perfil.seccion_defecto_id;
+  abrir(`<h3>Añadir a la lista</h3><div class="sub">Alumno nuevo en espera de prácticas</div>
+    <div class="row2"><div><label>Nombre</label><input id="fNom"></div><div><label>Apellidos</label><input id="fApe"></div></div>
+    <label>Teléfono</label><input id="fTel" type="tel">
+    <div class="row2">
+      <div><label>Permiso</label><select id="fPer">${S.permisos.map(p => `<option value="${p.id}" ${p.id === S.permisoSel ? 'selected' : ''}>${p.codigo}</option>`).join('')}</select></div>
+      <div><label>Sección</label><select id="fSec">${S.secciones.filter(s => s.activa).map(s => `<option value="${s.id}" ${s.id === secDef ? 'selected' : ''}>${s.nombre}</option>`).join('')}</select></div>
+    </div>
+    <div id="fFaseBox"><label>Fase</label><select id="fFase"><option value="pista">Pista</option><option value="circulacion">Circulación</option></select></div>
+    <label>Fecha de aprobado (teórico, o pista si va a circulación)</label><input id="fApr" type="date">
+    <label class="chk"><input type="checkbox" id="fPag"> Todo pagado</label>
+    <label class="chk"><input type="checkbox" id="fTeo"> Teórica con nosotros</label>
+    <label class="chk" id="fCapBox"><input type="checkbox" id="fCap"> CAP con nosotros</label>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="fOk">Añadir</button></div>`);
+  const prof = () => S.permisos.find(p => p.id === $('#fPer').value)?.profesional;
+  const upd = () => { $('#fFaseBox').classList.toggle('hidden', !prof()); $('#fCapBox').classList.toggle('hidden', !prof()); };
+  $('#fPer').onchange = upd; upd();
+  $('#fOk').onclick = async () => {
+    if (!$('#fNom').value.trim()) return toast('Falta el nombre');
+    $('#fOk').disabled = true;
+    const { data: al, error: e1 } = await sb.from('alumnos').insert({
+      centro_id: S.perfil.centro_id, seccion_id: $('#fSec').value,
+      nombre: $('#fNom').value.trim(), apellidos: $('#fApe').value.trim(), telefono: $('#fTel').value.trim()
+    }).select().single();
+    if (e1) { $('#fOk').disabled = false; return toast('Error: ' + e1.message); }
+    const { data: c, error: e2 } = await sb.from('cola').insert({
+      centro_id: S.perfil.centro_id, alumno_id: al.id, permiso_id: $('#fPer').value, seccion_id: $('#fSec').value,
+      fase: prof() ? $('#fFase').value : null, pagado: $('#fPag').checked, fecha_pago: $('#fPag').checked ? new Date().toISOString().slice(0, 10) : null,
+      fecha_aprobado: $('#fApr').value || null, teorica_con_nosotros: $('#fTeo').checked, cap_con_nosotros: !!prof() && $('#fCap').checked,
+      created_by: S.perfil.id
+    }).select().single();
+    if (e2) { $('#fOk').disabled = false; return toast('Error: ' + e2.message); }
+    await log(c, 'alta', 'Entra en la lista');
+    cerrar(); toast('Añadido a la lista'); refrescar();
+  };
+}
+
+function menuAlumno(id) {
+  const c = S.cola.find(x => x.id === id); const a = c.alumnos || {};
+  const tel = (a.telefono || '').replace(/\D/g, '');
+  const pausa = c.estado === 'pausado';
+  abrir(`<h3>${esc(a.nombre)} ${esc(a.apellidos)}</h3><div class="sub">${esc(a.telefono) || 'Sin teléfono'} · en lista desde ${fmt(c.fecha_entrada)}</div>
+    <div class="acts">
+      ${tel ? `<a class="act" href="tel:${tel}">📞 Llamar</a><a class="act" target="_blank" href="https://wa.me/34${tel.slice(-9)}">💬 WhatsApp</a>` : ''}
+      ${!pausa ? `<button class="act" data-a="salir">✅ Pasa a prácticas<small>Sale de la lista de espera</small></button>
+        <button class="act" data-a="pagado">${c.pagado ? '↩︎ Marcar como pendiente de pago' : '💶 Marcar todo pagado'}</button>
+        <button class="act" data-a="adelantar">${c.adelantado ? '↩︎ Quitar adelanto' : '⏫ Adelantar'}<small>Voluntario, se salta el orden</small></button>
+        <button class="act" data-a="mover">↕︎ Colocar en un puesto concreto</button>
+        <button class="act" data-a="pausar">⏸ Pausar<small>Deja de contar hasta que vuelva</small></button>`
+      : `<button class="act" data-a="volver">▶︎ Volver a la lista<small>Elige en qué puesto entra</small></button>`}
+      <button class="act dan" data-a="baja">✕ Dar de baja de la lista</button>
+    </div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cerrar</button></div>`);
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => accion(c, b.dataset.a));
+}
+
+async function upd(c, campos, accion, detalle, msg) {
+  const { error } = await sb.from('cola').update(campos).eq('id', c.id);
+  if (error) return toast('Error: ' + error.message);
+  await log(c, accion, detalle); cerrar(); toast(msg); refrescar();
+}
+
+function pedirPuesto(c, titulo, acc) {
+  const n = S.cola.filter(x => x.permiso_id === c.permiso_id && x.estado === 'esperando').length + (acc === 'volver' ? 1 : 0);
+  abrir(`<h3>${titulo}</h3><div class="sub">${esc(c.alumnos?.nombre)} · hay ${S.cola.filter(x => x.permiso_id === c.permiso_id && x.estado === 'esperando').length} en espera</div>
+    <label>Puesto</label><input id="pPos" type="number" min="1" max="${n}" value="${acc === 'volver' ? n : 1}">
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="pOk">Aceptar</button></div>`);
+  $('#pOk').onclick = () => {
+    const p = Math.max(1, Math.min(n, parseInt($('#pPos').value) || n));
+    const campos = { posicion_manual: (acc === 'volver' && p === n) ? null : p };
+    if (acc === 'volver') Object.assign(campos, { estado: 'esperando', motivo_pausa: null });
+    upd(c, campos, acc === 'volver' ? 'vuelve' : 'mover', 'Puesto ' + p, acc === 'volver' ? 'Vuelve a la lista' : 'Colocado en el puesto ' + p);
+  };
+}
+
+function accion(c, a) {
+  const hoy = new Date().toISOString();
+  if (a === 'salir') return confirmar('¿Pasa a prácticas?', 'Sale de la lista de espera.', () =>
+    upd(c, { estado:'salido', fecha_salida:hoy, posicion_manual:null }, 'salida', 'Pasa a prácticas', 'Pasa a prácticas'));
+  if (a === 'pagado') return upd(c, { pagado:!c.pagado, fecha_pago:!c.pagado ? hoy.slice(0, 10) : null }, 'pago', c.pagado ? 'Pendiente' : 'Pagado', 'Actualizado');
+  if (a === 'adelantar') return upd(c, { adelantado:!c.adelantado }, 'adelanto', c.adelantado ? 'Quitado' : 'Adelantado', c.adelantado ? 'Adelanto quitado' : 'Adelantado');
+  if (a === 'mover') return pedirPuesto(c, 'Colocar en un puesto', 'mover');
+  if (a === 'volver') return pedirPuesto(c, '¿En qué puesto vuelve?', 'volver');
+  if (a === 'pausar') {
+    abrir(`<h3>Pausar</h3><div class="sub">${esc(c.alumnos?.nombre)}</div><label>Motivo</label><input id="mPau" placeholder="Viaje, trabajo, estudios…">
+      <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="mOk">Pausar</button></div>`);
+    $('#mOk').onclick = () => upd(c, { estado:'pausado', motivo_pausa:$('#mPau').value.trim() || null, posicion_manual:null }, 'pausa', $('#mPau').value, 'En pausa');
+    return;
+  }
+  if (a === 'baja') return confirmar('¿Dar de baja?', 'Sale de la lista y no pasa a prácticas.', () =>
+    upd(c, { estado:'baja', fecha_salida:hoy, posicion_manual:null }, 'baja', '', 'Dado de baja'));
+}
+
+function confirmar(t, s, fn) {
+  abrir(`<h3>${t}</h3><div class="sub">${s}</div><div class="btns"><button class="btn ghost" onclick="cerrar()">No</button><button class="btn" id="cOk">Sí</button></div>`);
+  $('#cOk').onclick = fn;
+}
+
+/* ===================== INICIO ===================== */
+sb.auth.getSession().then(({ data }) => { if (data.session) arrancar(); });
+</script>
+</body>
+</html>
