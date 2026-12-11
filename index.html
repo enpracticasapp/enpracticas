@@ -2239,7 +2239,7 @@ function ajFacturacion() {
 }
 
 /* ===================== HORARIOS ===================== */
-const H0 = 7, H1 = 21, PXH = 52;               // de 7:00 a 21:00, 52 px por hora
+const H0 = 6, H1 = 23, PXH = 52;               // de 6:00 a 23:00, 52 px por hora
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const COL_TIPO = { circulacion: '#1C6E6A', pista: '#B9852F', teorica: '#4A5058', examen: '#7A1E2E' };
 const addDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
