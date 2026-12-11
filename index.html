@@ -315,6 +315,21 @@ label.btn{text-transform:none;letter-spacing:0;margin:0;font-size:13px;color:var
 .fav.avf{width:58px;height:58px;border-radius:50%}
 .pos.sm{width:32px;height:32px;font-size:12px}
 .mrow .pos.sm{margin-right:8px}
+
+.plz{display:flex;flex-wrap:wrap;gap:8px}.plc{background:#fff;border-radius:14px;padding:10px 12px;min-width:130px;display:flex;flex-direction:column;gap:2px;border-left:4px solid #C9CDD1}
+.plc span{font-size:12.5px;color:var(--mut)}.plc small{font-size:11.5px;font-weight:700}.plc .btn{margin-top:6px}
+.plc.ok{border-color:var(--ok)}.plc.ok small{color:var(--ok)}.plc.venc{border-color:var(--red);background:#FFF6F5}.plc.venc small{color:var(--red)}.plc.hoy{border-color:#B9852F}.plc.hoy small{color:var(--ocre)}
+.aviso a{color:inherit;text-decoration:underline}
+.most{position:fixed;inset:0;z-index:15;background:#fff;overflow:auto;padding:20px 24px 40px}
+.mhead{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 20px}.mhead .logoimg{width:200px}.mhead button{color:var(--mut);font-size:13px;text-decoration:underline}
+.most h1{font-size:30px;font-weight:800;letter-spacing:-.8px;text-align:center;margin:10px 0 24px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.mgrid button{background:var(--soft);border-radius:26px;padding:34px 18px;font-size:44px;display:flex;flex-direction:column;align-items:center;gap:12px}.mgrid b{font-size:19px}
+.most .search{max-width:620px;margin:0 auto 14px}.most .search input{font-size:20px;padding:16px 16px 16px 44px}
+.mres{display:grid;gap:10px;max-width:620px;margin:0 auto}.mres button{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:18px;padding:14px 16px;font-size:18px;text-align:left}
+.mres button span{display:block;font-size:14px;color:var(--mut)}.mres button b{flex:1}
+.mbig{display:block;max-width:420px;margin:20px auto;text-align:center;background:var(--c);color:#fff;border-radius:999px;padding:22px;font-size:20px;font-weight:800;cursor:pointer;text-transform:none;letter-spacing:0}
+.mvol{display:block;margin:24px auto 0;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
@@ -604,7 +619,7 @@ function vAlumnos() {
     return '<span class="pill">Matriculado</span>';
   };
   $('#view').innerHTML = `
-    <div class="search">${I.lupa}<input id="qAl" placeholder="Buscar por nombre, teléfono o DNI" value="${esc(S.buscar)}"></div>
+    <div class="lhead" style="margin-bottom:8px"><div class="search" style="flex:1;margin:0">${I.lupa}<input id="qAl" placeholder="Buscar por nombre, teléfono o DNI" value="${esc(S.buscar)}"></div><button class="btn sm ghost" id="aMost">🖥 Modo mostrador</button></div>
     <div class="stats"><div class="stat"><b>${lista.length}</b><span>Alumnos</span></div>
       ${S.secciones.filter(s => s.activa).map(s => `<div class="stat"><b>${S.alumnos.filter(a => a.seccion_id === s.id).length}</b><span>${esc(s.nombre)}</span></div>`).join('')}</div>
     <div class="lista2">${lista.length ? lista.map(a => `
@@ -615,6 +630,7 @@ function vAlumnos() {
   const inp = $('#qAl');
   inp.oninput = e => { S.buscar = e.target.value; const pos = e.target.selectionStart; vAlumnos(); const n = $('#qAl'); n.focus(); n.setSelectionRange(pos, pos); };
   document.querySelectorAll('[data-al]').forEach(c => c.onclick = () => abrirFicha(c.dataset.al));
+  $('#aMost').onclick = modoMostrador;
   $('#fab').classList.remove('hidden');
   $('#fab').onclick = () => ir('alumnos', 1);
 }
@@ -752,7 +768,7 @@ function formMatricula() {
     <h2 class="ltitle">Nueva matrícula</h2>
     <div class="paso"><span>1</span>Datos del alumno</div>
     <label class="btn ghost full" style="margin:6px 0 4px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">📷 Leer DNI o NIE (foto de la parte de atrás)<input type="file" id="mDniFoto" accept="image/*" capture="environment" hidden></label>
-    <div class="sub" style="text-align:center">Rellena nombre, apellidos, DNI, nacimiento y nacionalidad. La dirección se escribe a mano.</div>
+    <div class="sub" style="text-align:center">Rellena nombre, apellidos, DNI, nacimiento, nacionalidad y, si se lee bien, el domicilio. Revísalo siempre.</div>
     ${camposPersonales()}
     <div class="paso"><span>2</span>Matrícula</div>${camposMatricula(S.permisoSel)}
     <div class="paso"><span>3</span>Documentos</div>${camposDocs()}
@@ -763,6 +779,7 @@ function formMatricula() {
     leerDNI(f, r => {
       if (r.nombre) $('#pNom').value = r.nombre; if (r.apellidos) $('#pApe').value = r.apellidos; if (r.dni) $('#pDni').value = r.dni;
       if (r.nacimiento) { $('#pNac').value = r.nacimiento; $('#pNac').onchange(); } if (r.nacionalidad) $('#pNat').value = r.nacionalidad;
+      if (r.direccion && !$('#pDir').value) $('#pDir').value = r.direccion; if (r.localidad && !$('#pLoc').value) $('#pLoc').value = r.localidad;
       docs.dni_reverso = f; const box = document.querySelector('.doc[data-doc="dni_reverso"]');
       if (box) { box.classList.add('ok'); box.querySelector('small').textContent = 'Foto del DNI leída'; box.querySelector('.dimg').innerHTML = `<img src="${URL.createObjectURL(f)}">`; }
       toast('Datos del DNI puestos ✓');
@@ -1324,7 +1341,7 @@ function formClase(pr, c) {
 
 function cancelarClase(c, pr) {
   abrir(`<h3>Cancelar la clase</h3><div class="sub">${fmt(c.fecha)} · ${esc(pr.alumnos?.nombre)}</div>
-    <div class="acts">${MOTIVOS_CANCEL.map(m => `<label class="chk"><input type="radio" name="mot" value="${m}"> ${m}</label>`).join('')}</div>
+    <div class="acts">${motivosCancel().map(m => `<label class="chk"><input type="radio" name="mot" value="${m}"> ${m}</label>`).join('')}</div>
     <input id="mOtro" class="hidden" placeholder="Explica el motivo" style="margin-top:8px">
     <div class="sub" style="margin-top:10px">Contará como clase para el profesor, pero no se le cobrará al alumno.</div>
     <div class="btns"><button class="btn ghost" onclick="cerrar()">Volver</button><button class="btn" id="mOk" style="background:var(--red)">Cancelar clase</button></div>`);
@@ -1375,7 +1392,7 @@ function firmarClase(c, pr) {
     if (pp) { firmaProf = pp.imagen(); await sb.from('profesores').update({ firma: firmaProf }).eq('id', prof.id); }
     const { error } = await sb.from('clases').update({ firma_alumno: pa.imagen(), firma_profesor: firmaProf, firmada_at: new Date().toISOString(), estado: 'dada' }).eq('id', c.id);
     if (error) return toast('Error: ' + error.message);
-    cerrar(); toast('Clase firmada ✓'); await cargar(); await cargarPracticas(); render();
+    cerrar(); toast('Clase firmada ✓'); await cargar(); await cargarPracticas(); render(); if ($('#most')) inicioMostrador();
   };
 }
 
@@ -1529,6 +1546,21 @@ async function fichaDGT(pr, clasesPre) {
 .fav.avf{width:58px;height:58px;border-radius:50%}
 .pos.sm{width:32px;height:32px;font-size:12px}
 .mrow .pos.sm{margin-right:8px}
+
+.plz{display:flex;flex-wrap:wrap;gap:8px}.plc{background:#fff;border-radius:14px;padding:10px 12px;min-width:130px;display:flex;flex-direction:column;gap:2px;border-left:4px solid #C9CDD1}
+.plc span{font-size:12.5px;color:var(--mut)}.plc small{font-size:11.5px;font-weight:700}.plc .btn{margin-top:6px}
+.plc.ok{border-color:var(--ok)}.plc.ok small{color:var(--ok)}.plc.venc{border-color:var(--red);background:#FFF6F5}.plc.venc small{color:var(--red)}.plc.hoy{border-color:#B9852F}.plc.hoy small{color:var(--ocre)}
+.aviso a{color:inherit;text-decoration:underline}
+.most{position:fixed;inset:0;z-index:15;background:#fff;overflow:auto;padding:20px 24px 40px}
+.mhead{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 20px}.mhead .logoimg{width:200px}.mhead button{color:var(--mut);font-size:13px;text-decoration:underline}
+.most h1{font-size:30px;font-weight:800;letter-spacing:-.8px;text-align:center;margin:10px 0 24px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.mgrid button{background:var(--soft);border-radius:26px;padding:34px 18px;font-size:44px;display:flex;flex-direction:column;align-items:center;gap:12px}.mgrid b{font-size:19px}
+.most .search{max-width:620px;margin:0 auto 14px}.most .search input{font-size:20px;padding:16px 16px 16px 44px}
+.mres{display:grid;gap:10px;max-width:620px;margin:0 auto}.mres button{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:18px;padding:14px 16px;font-size:18px;text-align:left}
+.mres button span{display:block;font-size:14px;color:var(--mut)}.mres button b{flex:1}
+.mbig{display:block;max-width:420px;margin:20px auto;text-align:center;background:var(--c);color:#fff;border-radius:999px;padding:22px;font-size:20px;font-weight:800;cursor:pointer;text-transform:none;letter-spacing:0}
+.mvol{display:block;margin:24px auto 0;color:var(--mut);font-weight:600}
 </style></head><body>${tipos.map(hoja).join('')}</body></html>`;
   const w = window.open('', '_blank');
   if (!w) return toast('Permite las ventanas emergentes para ver la ficha');
@@ -1871,6 +1903,8 @@ async function cajaHoy() {
       <div class="pills"><span class="pill">${new Date(x.fecha).toTimeString().slice(0, 5)}</span><span class="pill">${METODOS[x.metodo]}</span><span class="pill">${esc(x.recibo)}</span>${S.seccionSel === 'todas' ? `<span class="pill">${nombreSec(x.seccion_id)}</span>` : ''}${x.concepto ? `<span class="pill">${esc(x.concepto)}</span>` : ''}${x.anulado ? '<span class="pill no">Anulado</span>' : ''}</div></div>
       <div class="precio">${euros(x.importe)}</div></div>`).join('') : '<div class="empty">Aún no hay cobros este día.</div>'}`;
   $('#cDia').onchange = e => { S.cajaDia = e.target.value; cajaHoy(); };
+  avisosCaja().then(h => { if (!h || S.sec !== 'caja' || S.sub !== 0 || S.cuenta) return; $('#view').insertAdjacentHTML('afterbegin', h);
+    document.querySelectorAll('#view [data-cu]').forEach(a => a.onclick = e => { e.preventDefault(); abrirCuenta(a.dataset.cu); }); });
   $('#cCobro').onclick = () => cobrar(null);
   $('#cCierre').onclick = () => cierreCaja(dia, vivos);
   document.querySelectorAll('[data-pago]').forEach(c => c.onclick = () => menuPago(pagos.find(x => x.id === c.dataset.pago)));
@@ -1900,7 +1934,7 @@ function cierreCaja(dia, vivos) {
 }
 
 /* ---------- Cobrar ---------- */
-async function cobrar(alumnoId, sugerido) {
+async function cobrar(alumnoId, sugerido, conceptoPre) {
   let al = alumnoId ? (S.alumnos.find(a => a.id === alumnoId) || (await sb.from('alumnos').select('*').eq('id', alumnoId).single()).data) : null;
   const pinta = async () => {
     let saldo = null;
@@ -1910,7 +1944,7 @@ async function cobrar(alumnoId, sugerido) {
         : `<div class="search" style="margin-top:12px">${I.lupa}<input id="qCo" placeholder="Buscar alumno (o deja vacío para cobro suelto)"></div><div id="rCo"></div>`}
       <label>Importe €</label><input id="pImp" type="number" step="0.01" inputmode="decimal" value="${sugerido ?? (saldo > 0 ? saldo : '')}" style="font-size:22px;font-weight:800">
       <label>Forma de pago</label><div class="chips">${Object.entries(METODOS).map(([k, t], i) => `<label class="chip"><input type="radio" name="met" value="${k}" ${i === 0 ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
-      <label>Concepto</label><input id="pCon" placeholder="Ej.: pago a cuenta, 5 clases, matrícula…">
+      <label>Concepto</label><input id="pCon" value="${esc(conceptoPre || '')}" placeholder="Ej.: pago a cuenta, 5 clases, matrícula…">
       <div class="row2"><div><label>Sección (caja y datáfono)</label><select id="pSec">${S.secciones.filter(s => s.activa).map(s => `<option value="${s.id}" ${s.id === (al?.seccion_id && S.seccionSel === 'todas' ? al.seccion_id : secActual()) ? 'selected' : ''}>${esc(s.nombre)}</option>`).join('')}</select></div></div>
       <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="pOk">Cobrar y hacer recibí</button></div>`);
     if (!al) {
@@ -1925,6 +1959,9 @@ async function cobrar(alumnoId, sugerido) {
       const { data, error } = await sb.rpc('registrar_pago', { p: { seccion_id: $('#pSec').value, alumno_id: al?.id || '', importe: imp, metodo: document.querySelector('[name=met]:checked').value, concepto: $('#pCon').value.trim() || null } });
       if (error) { $('#pOk').disabled = false; return toast('Error: ' + error.message); }
       cerrar(); toast('Cobrado · ' + data.recibo);
+      if (S.trasCobro) { try { await S.trasCobro(data); } catch (e) {} S.trasCobro = null; }
+      const telW = telLimpio(al?.telefono);
+      if (S.centroDatos?.whatsapp_al_cobrar && telW) window.open(`https://wa.me/34${telW.slice(-9)}?text=${encodeURIComponent(`Hola ${al.nombre}, te confirmamos el pago de ${euros(data.importe)} (recibí ${data.recibo}) en ${S.centro}. ¡Gracias!`)}`, '_blank');
       opcionesDocumento('recibo', data, al);
       if (S.sec === 'caja') S.cuenta ? cuentaAlumno(S.cuenta) : vCaja();
     };
@@ -1965,10 +2002,11 @@ async function cuentaAlumno(id) {
   const sinFact = cargos.filter(x => !x.anulado && !x.factura_id && +x.importe !== 0);
   const enBono = cargos.filter(x => x.en_bono && !x.anulado).reduce((s, x) => s + +x.cantidad, 0);
   const codF = fid => facts.find(x => x.id === fid)?.codigo;
+  const plazosHtml = await cajaPlazos(al, saldo);
   $('#view').innerHTML = `
     <div class="lhead"><button class="back" id="uBack">‹ Volver</button>
       <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="uCar">+ Cargo</button><button class="btn sm ghost" id="uFac" ${sinFact.length ? '' : 'disabled'}>🧾 Facturar</button><button class="btn sm" id="uCob">💶 Cobrar</button></span></div>
-    <div class="fhead"><div class="fav">${esc(iniciales(al.nombre + ' ' + (al.apellidos || '')))}</div><div><h2>${esc(al.nombre)} ${esc(al.apellidos)}</h2><div class="pills">${textoSaldo(saldo)}${enBono ? `<span class="pill ad">${enBono} clases del bono usadas</span>` : ''}</div></div></div>
+    <div class="fhead">${avatar(al, 'fav')}<div><h2>${esc(al.nombre)} ${esc(al.apellidos)}</h2><div class="pills">${textoSaldo(saldo)}${enBono ? `<span class="pill ad">${enBono} clases del bono usadas</span>` : ''}</div></div></div>
     <div class="stats"><div class="stat"><b>${euros(deb)}</b><span>Total cargos</span></div><div class="stat"><b>${euros(pag)}</b><span>Pagado</span></div>
       <div class="stat"><b style="color:${saldo > 0 ? 'var(--red)' : 'var(--ok)'}">${euros(Math.abs(saldo))}</b><span>${saldo > 0 ? 'Pendiente' : saldo < 0 ? 'A favor' : 'Saldo'}</span></div>
       <div class="stat"><b>${euros(sinFact.reduce((s, x) => s + +x.importe, 0))}</b><span>Sin facturar</span></div></div>
@@ -1980,11 +2018,13 @@ async function cuentaAlumno(id) {
       <section class="fbox"><div class="fbt"><h3>Pagos</h3></div>
         ${pagos.length ? pagos.map(x => `<div class="mrow click ${x.anulado ? 'cancel' : ''}" data-pago="${x.id}"><div><b>${euros(x.importe)}</b> · ${METODOS[x.metodo]}<div class="sub">${fmt(x.fecha)} · ${esc(x.recibo)}</div></div><span class="chev">›</span></div>`).join('') : '<div class="sub">Sin pagos.</div>'}
         ${facts.length ? `<div class="fsub">Facturas</div>${facts.map(x => `<div class="mrow click" data-fac="${x.id}"><div><b>${esc(x.codigo)}</b>${x.tipo === 'R1' ? ' <span class="pill no">Rectificativa</span>' : ''}<div class="sub">${fmt(x.fecha)} · ${euros(x.total)}</div></div><span class="chev">›</span></div>`).join('')}` : ''}</section>
+      ${plazosHtml}
     </div>`;
   $('#uBack').onclick = () => { S.cuenta = null; if (S.volverFicha) { const f = S.volverFicha; S.volverFicha = null; ir('alumnos', 0); abrirFicha(f); } else render(); };
   $('#uCob').onclick = () => cobrar(id, saldo > 0 ? saldo : undefined);
   $('#uFac').onclick = () => facturar(al, sinFact);
   $('#uCar').onclick = () => cargoManual(al);
+  enlazarPlazos(al, saldo);
   document.querySelectorAll('[data-pago]').forEach(r => r.onclick = () => menuPago(pagos.find(x => x.id === r.dataset.pago)));
   document.querySelectorAll('[data-fac]').forEach(r => r.onclick = () => opcionesDocumento('factura', facts.find(x => x.id === r.dataset.fac), al));
   document.querySelectorAll('[data-anc]').forEach(b => b.onclick = () => confirmar('¿Anular este cargo?', 'No se cobrará. Queda registrado como anulado.', async () => {
@@ -2136,6 +2176,21 @@ function abrirDoc(titulo, cuerpo) {
 .fav.avf{width:58px;height:58px;border-radius:50%}
 .pos.sm{width:32px;height:32px;font-size:12px}
 .mrow .pos.sm{margin-right:8px}
+
+.plz{display:flex;flex-wrap:wrap;gap:8px}.plc{background:#fff;border-radius:14px;padding:10px 12px;min-width:130px;display:flex;flex-direction:column;gap:2px;border-left:4px solid #C9CDD1}
+.plc span{font-size:12.5px;color:var(--mut)}.plc small{font-size:11.5px;font-weight:700}.plc .btn{margin-top:6px}
+.plc.ok{border-color:var(--ok)}.plc.ok small{color:var(--ok)}.plc.venc{border-color:var(--red);background:#FFF6F5}.plc.venc small{color:var(--red)}.plc.hoy{border-color:#B9852F}.plc.hoy small{color:var(--ocre)}
+.aviso a{color:inherit;text-decoration:underline}
+.most{position:fixed;inset:0;z-index:15;background:#fff;overflow:auto;padding:20px 24px 40px}
+.mhead{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 20px}.mhead .logoimg{width:200px}.mhead button{color:var(--mut);font-size:13px;text-decoration:underline}
+.most h1{font-size:30px;font-weight:800;letter-spacing:-.8px;text-align:center;margin:10px 0 24px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.mgrid button{background:var(--soft);border-radius:26px;padding:34px 18px;font-size:44px;display:flex;flex-direction:column;align-items:center;gap:12px}.mgrid b{font-size:19px}
+.most .search{max-width:620px;margin:0 auto 14px}.most .search input{font-size:20px;padding:16px 16px 16px 44px}
+.mres{display:grid;gap:10px;max-width:620px;margin:0 auto}.mres button{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:18px;padding:14px 16px;font-size:18px;text-align:left}
+.mres button span{display:block;font-size:14px;color:var(--mut)}.mres button b{flex:1}
+.mbig{display:block;max-width:420px;margin:20px auto;text-align:center;background:var(--c);color:#fff;border-radius:999px;padding:22px;font-size:20px;font-weight:800;cursor:pointer;text-transform:none;letter-spacing:0}
+.mvol{display:block;margin:24px auto 0;color:var(--mut);font-weight:600}
 </style></head><body><div class="bar"><button onclick="print()">🖨 Imprimir / guardar PDF</button><button class="g" onclick="close()">Cerrar</button></div>${cuerpo}</body></html>`);
   w.document.close();
 }
@@ -2257,6 +2312,7 @@ function ajFacturacion() {
     <label>Correo</label><input id="zEma" value="${esc(c.email)}">
     <label>Texto al pie de las facturas</label><input id="zPie" value="${esc(c.pie_factura)}" placeholder="Ej.: Inscrita en el Registro Mercantil de Soria…">
     <label>Avisar de deuda a partir de (€)</label><input id="zAvi" type="number" value="${c.aviso_deuda ?? 100}">
+    <label class="chk"><input type="checkbox" id="zWa" ${c.whatsapp_al_cobrar ? 'checked' : ''}> Al cobrar, abrir WhatsApp con el recibí para el alumno</label>
     <div class="paso" style="font-size:14px;margin-top:16px">Series por sección</div>
     <div class="sub">Cada sección numera sus facturas y recibís por separado: F-O-2027-0001, R-A-2027-0001…</div>
     ${S.secciones.map(s => `<div class="row2"><div style="flex:2;padding-top:12px"><b>${esc(s.nombre)}</b></div><div><input class="zSer" data-s="${s.id}" value="${esc(s.serie || '')}" maxlength="3" style="text-transform:uppercase"></div></div>`).join('')}
@@ -2264,7 +2320,7 @@ function ajFacturacion() {
   $('#zOk').onclick = async () => {
     const d = { razon_social: $('#zRaz').value.trim() || null, nif: $('#zNif').value.trim().toUpperCase() || null, telefono: $('#zTel').value.trim() || null, direccion: $('#zDir').value.trim() || null,
       cp: $('#zCp').value.trim() || null, poblacion: $('#zPob').value.trim() || null, provincia: $('#zPro').value.trim() || null, email: $('#zEma').value.trim() || null,
-      pie_factura: $('#zPie').value.trim() || null, aviso_deuda: +$('#zAvi').value || 0 };
+      pie_factura: $('#zPie').value.trim() || null, aviso_deuda: +$('#zAvi').value || 0, whatsapp_al_cobrar: $('#zWa').checked };
     const { error } = await sb.from('centros').update(d).eq('id', S.perfil.centro_id);
     if (error) return toast('Error: ' + error.message);
     for (const i of document.querySelectorAll('.zSer')) await sb.from('secciones').update({ serie: i.value.trim().toUpperCase() || null }).eq('id', i.dataset.s);
@@ -2376,7 +2432,7 @@ async function vListasExamen() {
   await cargarExamenes();
   const ls = S.examenes.filter(e => ['preparando', 'enviada'].includes(e.estado));
   $('#view').innerHTML = `<div class="lhead"><div class="sub">Prepara aquí la lista, revisa el checklist de cada alumno y márcala como enviada a la DGT. Cuando os citen, pon fecha y hora.</div><button class="btn sm" id="eNew">+ Crear lista de examen</button></div>
-    ${ls.length ? ls.map(e => { const al = e.examen_alumnos || []; const tot = al.length * CHECK[e.tipo].length; const ok = al.reduce((s, a) => s + CHECK[e.tipo].filter(([k]) => a.checklist?.[k]).length, 0);
+    ${ls.length ? ls.map(e => { const al = e.examen_alumnos || []; const tot = al.length * chkList(e.tipo).length; const ok = al.reduce((s, a) => s + chkList(e.tipo).filter(([k]) => a.checklist?.[k]).length, 0);
       return `<div class="card click" data-ex="${e.id}"><div class="pos" style="background:${e.estado === 'enviada' ? 'var(--c)' : '#B9852F'};font-size:12px">${al.length}</div>
       <div class="cinfo"><div class="cname">${PRUEBAS[e.prueba]} · ${esc(codPer(e.permiso_id))}</div><div class="pills"><span class="pill ${e.estado === 'enviada' ? 'ok' : 'ad'}">${ESTADOS_EX[e.estado]}</span>
       <span class="pill ${ok === tot ? 'ok' : 'no'}">Checklist ${ok}/${tot}</span><span class="pill">Creada ${fmt(e.created_at)}</span></div></div><span class="chev">›</span></div>`; }).join('') : '<div class="empty">No hay listas en preparación.</div>'}`;
@@ -2458,7 +2514,7 @@ async function fichaExamen(id) {
           <div class="exn"><b>${esc(a.alumnos ? a.alumnos.nombre + ' ' + (a.alumnos.apellidos || '') : 'Alumno de otro profesor')}</b>
             <div class="pills"><span class="pill">${a.intento}º intento</span>${a.hora ? `<span class="pill">${hhmm(a.hora)}</span>` : ''}${ofi && saldos[a.alumno_id] > 0 ? `<span class="pill no">Debe ${euros(saldos[a.alumno_id])}</span>` : ''}
             ${a.resultado ? `<span class="pill ${a.resultado === 'apto' ? 'ok' : 'no'}">${a.resultado === 'apto' ? 'APTO' : a.resultado === 'no_apto' ? 'NO APTO' : 'No presentado'}</span>` : ''}${a.examinador && a.examinador !== e.examinador ? `<span class="pill">Ex.: ${esc(a.examinador)}</span>` : ''}</div></div>
-          ${prep ? `<div class="chks">${CHECK[e.tipo].map(([k, t]) => `<label class="ck ${a.checklist?.[k] ? 'on' : ''}"><input type="checkbox" data-ea="${a.id}" data-k="${k}" ${a.checklist?.[k] ? 'checked' : ''} ${ofi ? '' : 'disabled'}>${t}</label>`).join('')}
+          ${prep ? `<div class="chks">${chkList(e.tipo).map(([k, t]) => `<label class="ck ${a.checklist?.[k] ? 'on' : ''}"><input type="checkbox" data-ea="${a.id}" data-k="${k}" ${a.checklist?.[k] ? 'checked' : ''} ${ofi ? '' : 'disabled'}>${t}</label>`).join('')}
             ${ofi ? `<button class="more" data-qa="${a.id}" title="Quitar de la lista">✕</button>` : ''}</div>`
             : (ofi || mio) && a.alumnos ? `<div class="res"><button data-r="apto" data-ea="${a.id}" class="${a.resultado === 'apto' ? 'on ok' : ''}">Apto</button><button data-r="no_apto" data-ea="${a.id}" class="${a.resultado === 'no_apto' ? 'on no' : ''}">No apto</button><button data-r="no_presentado" data-ea="${a.id}" class="${a.resultado === 'no_presentado' ? 'on' : ''}">No presentado</button></div>` : ''}
         </div>`).join('') || '<div class="sub">Sin alumnos.</div>'}
@@ -2598,11 +2654,26 @@ function imprimirLista(e, al) {
 .fav.avf{width:58px;height:58px;border-radius:50%}
 .pos.sm{width:32px;height:32px;font-size:12px}
 .mrow .pos.sm{margin-right:8px}
+
+.plz{display:flex;flex-wrap:wrap;gap:8px}.plc{background:#fff;border-radius:14px;padding:10px 12px;min-width:130px;display:flex;flex-direction:column;gap:2px;border-left:4px solid #C9CDD1}
+.plc span{font-size:12.5px;color:var(--mut)}.plc small{font-size:11.5px;font-weight:700}.plc .btn{margin-top:6px}
+.plc.ok{border-color:var(--ok)}.plc.ok small{color:var(--ok)}.plc.venc{border-color:var(--red);background:#FFF6F5}.plc.venc small{color:var(--red)}.plc.hoy{border-color:#B9852F}.plc.hoy small{color:var(--ocre)}
+.aviso a{color:inherit;text-decoration:underline}
+.most{position:fixed;inset:0;z-index:15;background:#fff;overflow:auto;padding:20px 24px 40px}
+.mhead{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 20px}.mhead .logoimg{width:200px}.mhead button{color:var(--mut);font-size:13px;text-decoration:underline}
+.most h1{font-size:30px;font-weight:800;letter-spacing:-.8px;text-align:center;margin:10px 0 24px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.mgrid button{background:var(--soft);border-radius:26px;padding:34px 18px;font-size:44px;display:flex;flex-direction:column;align-items:center;gap:12px}.mgrid b{font-size:19px}
+.most .search{max-width:620px;margin:0 auto 14px}.most .search input{font-size:20px;padding:16px 16px 16px 44px}
+.mres{display:grid;gap:10px;max-width:620px;margin:0 auto}.mres button{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:18px;padding:14px 16px;font-size:18px;text-align:left}
+.mres button span{display:block;font-size:14px;color:var(--mut)}.mres button b{flex:1}
+.mbig{display:block;max-width:420px;margin:20px auto;text-align:center;background:var(--c);color:#fff;border-radius:999px;padding:22px;font-size:20px;font-weight:800;cursor:pointer;text-transform:none;letter-spacing:0}
+.mvol{display:block;margin:24px auto 0;color:var(--mut);font-weight:600}
 </style></head><body>
     <button onclick="print()">🖨 Imprimir</button><h1>${esc(S.centro)} · Examen ${PRUEBAS[e.prueba].toLowerCase()} · ${esc(codPer(e.permiso_id))}</h1>
     <p>${e.fecha ? 'Fecha: ' + fmtL(e.fecha) + (e.hora ? ' · ' + hhmm(e.hora) : '') + ' · ' : ''}${e.lugar ? esc(e.lugar) + ' · ' : ''}${ESTADOS_EX[e.estado]}${e.profesor_id ? ' · Profesor: ' + esc(nomProf(e.profesor_id)) : ''}</p>
-    <table><thead><tr><th>#</th><th>Alumno</th><th>DNI</th><th>Intento</th>${CHECK[e.tipo].map(([, t]) => `<th>${t}</th>`).join('')}<th>Resultado</th></tr></thead><tbody>
-    ${al.map((a, i) => `<tr><td>${i + 1}</td><td>${esc(a.alumnos?.nombre)} ${esc(a.alumnos?.apellidos || '')}</td><td>${esc(a.alumnos?.dni || '')}</td><td>${a.intento}º</td>${CHECK[e.tipo].map(([k]) => `<td class="${a.checklist?.[k] ? 'ok' : 'no'}">${a.checklist?.[k] ? '✓' : '✗'}</td>`).join('')}<td>${a.resultado || ''}</td></tr>`).join('')}</tbody></table></body></html>`);
+    <table><thead><tr><th>#</th><th>Alumno</th><th>DNI</th><th>Intento</th>${chkList(e.tipo).map(([, t]) => `<th>${t}</th>`).join('')}<th>Resultado</th></tr></thead><tbody>
+    ${al.map((a, i) => `<tr><td>${i + 1}</td><td>${esc(a.alumnos?.nombre)} ${esc(a.alumnos?.apellidos || '')}</td><td>${esc(a.alumnos?.dni || '')}</td><td>${a.intento}º</td>${chkList(e.tipo).map(([k]) => `<td class="${a.checklist?.[k] ? 'ok' : 'no'}">${a.checklist?.[k] ? '✓' : '✗'}</td>`).join('')}<td>${a.resultado || ''}</td></tr>`).join('')}</tbody></table></body></html>`);
   w.document.close();
 }
 
@@ -2734,7 +2805,10 @@ async function calcularPropuesta(lunes, profIds, conParejas) {
               const t0 = ini + ex1;
               const grupo = crypto.randomUUID ? crypto.randomUUID() : String(Math.random());
               if (pareja) {
-                [[al, 0], [pareja, 45], [al, 90], [pareja, 135]].forEach(([x, o]) => propuesta.push({ prof: pid, al: x, fecha: f, hora: hhmmDe(t0 + o), grupo, pareja: true }));
+                const casa = nombreSec(h.sec).toLowerCase();
+                let [p1, p2] = [al, pareja];   // el que se recoge fuera conduce primero; termina el de casa
+                if (recogida(al, f, ini).toLowerCase() === casa && recogida(pareja, f, ini).toLowerCase() !== casa) [p1, p2] = [pareja, al];
+                [[p1, 0], [p2, 45], [p1, 90], [p2, 135]].forEach(([x, o]) => propuesta.push({ prof: pid, al: x, fecha: f, hora: hhmmDe(t0 + o), grupo, pareja: true }));
                 pareja.hechas++; pareja.dias.add(f);
                 h.a = t0 + 180;
               } else {
@@ -2997,6 +3071,23 @@ function prepararMRZ(file) {
     img.src = u;
   });
 }
+// Parte de arriba del reverso (donde va el domicilio)
+function prepararArriba(file) {
+  return new Promise(res => {
+    const img = new Image(); const u = URL.createObjectURL(file);
+    img.onload = () => { const h = Math.round(img.height * 0.6), k = Math.max(1, 1800 / img.width);
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(h * k);
+      const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.5)'; x.drawImage(img, 0, 0, img.width, h, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c); };
+    img.src = u;
+  });
+}
+function leerDomicilio(texto) {
+  const ls = texto.split('\n').map(l => l.replace(/[|_~^*]/g, ' ').replace(/\s+/g, ' ').trim()).filter(l => l.length > 2);
+  const i = ls.findIndex(l => /DOMICILI/i.test(l)); if (i < 0) return {};
+  const sig = ls.slice(i + 1).filter(l => !/(LUGAR|NACIMIENT|HIJ[OA]|EQUIPO|PADRE|MADRE|IDESP)/i.test(l)).slice(0, 2);
+  const tit = s => s.toLowerCase().replace(/(^|\s|\/)\S/g, m => m.toUpperCase());
+  return { direccion: sig[0] ? tit(sig[0]) : '', localidad: sig[1] ? tit(sig[1].replace(/\(.*\)/, '').trim()) : '' };
+}
 const limpiaMRZ = t => t.toUpperCase().replace(/[«‹]/g, '<').replace(/\s/g, '').replace(/[^A-Z0-9<]/g, '');
 function fechaMRZ(s, nacimiento) {
   if (!/^\d{6}$/.test(s)) return null;
@@ -3025,11 +3116,14 @@ async function leerDNI(file, alTerminar) {
     const canvas = await prepararMRZ(file);
     const w = await Tesseract.createWorker('eng', 1, { logger: m => { if (m.status && $('#ocrP')) $('#ocrP').textContent = (m.status === 'recognizing text' ? 'Leyendo' : 'Preparando') + (m.progress ? ' ' + Math.round(m.progress * 100) + '%' : '…'); } });
     await w.setParameters({ tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<' });
-    const { data } = await w.recognize(canvas); await w.terminate();
+    const { data } = await w.recognize(canvas);
     const r = leerMRZ(data.text);
+    if (r && r.dni) { try { if ($('#ocrP')) $('#ocrP').textContent = 'Leyendo el domicilio…'; await w.setParameters({ tessedit_char_whitelist: '' });
+      const arr = await w.recognize(await prepararArriba(file)); Object.assign(r, leerDomicilio(arr.data.text)); } catch (e) {} }
+    await w.terminate();
     if (!r || !r.dni) { abrir(`<h3>No se ha podido leer</h3><div class="sub">Haz la foto de la <b>parte de atrás</b>, recta, con buena luz y que se vean bien las 3 líneas de abajo. También puedes escribir los datos a mano.</div><div class="btns"><button class="btn" onclick="cerrar()">Vale</button></div>`); return; }
     abrir(`<h3>Datos leídos del DNI</h3><div class="sub">Comprueba que están bien antes de usarlos</div>
-      <div class="datos" style="margin-top:10px">${[['Nombre', r.nombre], ['Apellidos', r.apellidos], ['DNI / NIE', r.dni], ['Nacimiento', r.nacimiento ? fmtL(r.nacimiento) : ''], ['Nacionalidad', r.nacionalidad], ['Caduca', r.caducidad ? fmtL(r.caducidad) : '']].map(([t, v]) => `<div class="dato"><span>${t}</span><b>${esc(v || '—')}</b></div>`).join('')}</div>
+      <div class="datos" style="margin-top:10px">${[['Nombre', r.nombre], ['Apellidos', r.apellidos], ['DNI / NIE', r.dni], ['Nacimiento', r.nacimiento ? fmtL(r.nacimiento) : ''], ['Nacionalidad', r.nacionalidad], ['Domicilio', r.direccion], ['Localidad', r.localidad], ['Caduca', r.caducidad ? fmtL(r.caducidad) : '']].map(([t, v]) => `<div class="dato"><span>${t}</span><b>${esc(v || '—')}</b></div>`).join('')}</div>
       ${r.caducidad && r.caducidad < hoyISO() ? '<div class="aviso" style="margin-top:10px"><div class="tri">!</div><div>¡El documento está caducado!</div></div>' : ''}
       <div class="btns"><button class="btn ghost" onclick="cerrar()">Descartar</button><button class="btn" id="ocrOk">Usar estos datos</button></div>`);
     $('#ocrOk').onclick = () => { cerrar(); alTerminar(r); };
@@ -3130,7 +3224,7 @@ async function firmarContrato(al) {
       const bytes = await pdf.save();
       const file = new File([bytes], `Contrato firmado - ${al.nombre} ${al.apellidos || ''}.pdf`, { type: 'application/pdf' });
       await subirDocumento(al.id, 'contrato', file);
-      cerrar(); toast('Contrato firmado y guardado ✓'); if (S.ficha) fichaAlumno(al.id);
+      cerrar(); toast('Contrato firmado y guardado ✓'); if ($('#most')) inicioMostrador(); else if (S.ficha) fichaAlumno(al.id);
     } catch (e) { $('#fcOk').disabled = false; $('#fcOk').textContent = 'Firmar y guardar'; toast('Error: ' + e.message); }
   };
 }
@@ -3152,6 +3246,135 @@ function borrarAlumno(al, docs) {
     cerrar(); toast('Alumno borrado'); S.ficha = null; await cargar(); S.practicasCargadas = false; render();
   };
 }
+/* ===================== AJUSTES EDITABLES: motivos de cancelación y checklist ===================== */
+const CLAVES_CHECK = { 'Tasas pagadas': 'tasas', 'Documentación': 'documentos', 'Reconocimiento en vigor': 'reconocimiento', 'Expediente / cambio de expediente': 'expediente', 'Cambio de expediente': 'expediente', 'Clases suficientes': 'clases', 'Todo pagado': 'pagado' };
+const claveDe = t => CLAVES_CHECK[t] || t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+function chkList(tipo) {
+  const l = S.centroDatos?.checklist_examen?.[tipo];
+  return Array.isArray(l) && l.length ? l.map(t => [claveDe(t), t]) : CHECK[tipo];
+}
+const motivosCancel = () => { const m = S.centroDatos?.motivos_cancelacion; return Array.isArray(m) && m.length ? m : MOTIVOS_CANCEL; };
+function ajMotivos() {
+  abrir(`<h3>Motivos de cancelación</h3><div class="sub">Uno por línea. «Otros» pide explicar el motivo.</div>
+    <textarea id="mmT" rows="8" style="margin-top:10px">${esc(motivosCancel().join('\n'))}</textarea>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="mmOk">Guardar</button></div>`);
+  $('#mmOk').onclick = async () => {
+    const l = $('#mmT').value.split('\n').map(x => x.trim()).filter(Boolean); if (!l.length) return toast('Pon al menos un motivo');
+    const { error } = await sb.from('centros').update({ motivos_cancelacion: l }).eq('id', S.perfil.centro_id);
+    if (error) return toast('Error: ' + error.message); await cargarBase(); setTimeout(() => { cerrar(); toast('Motivos guardados'); }, 300);
+  };
+}
+function ajChecklist() {
+  abrir(`<h3>Checklist de examen</h3><div class="sub">Lo que se revisa de cada alumno antes de mandar la lista a la DGT. Uno por línea.</div>
+    <label>Teórico</label><textarea id="ckT" rows="5">${esc(chkList('teorico').map(x => x[1]).join('\n'))}</textarea>
+    <label>Práctico</label><textarea id="ckP" rows="7">${esc(chkList('practico').map(x => x[1]).join('\n'))}</textarea>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="ckOk">Guardar</button></div>`);
+  $('#ckOk').onclick = async () => {
+    const lee = id => $(id).value.split('\n').map(x => x.trim()).filter(Boolean);
+    const { error } = await sb.from('centros').update({ checklist_examen: { teorico: lee('#ckT'), practico: lee('#ckP') } }).eq('id', S.perfil.centro_id);
+    if (error) return toast('Error: ' + error.message); await cargarBase(); setTimeout(() => { cerrar(); toast('Checklist guardado'); }, 300);
+  };
+}
+
+/* ===================== PAGOS A PLAZOS ===================== */
+async function cajaPlazos(al, saldo) {
+  const { data } = await sb.from('plazos').select('*').eq('alumno_id', al.id).order('fecha');
+  const ps = data || []; const hoy = hoyISO();
+  return `<section class="fbox" style="grid-column:span 3"><div class="fbt"><h3>Plazos</h3><button class="btn sm ghost" id="plNew">${ps.some(p => !p.pagado) ? 'Rehacer plan' : '+ Plan de plazos'}</button></div>
+    ${ps.length ? `<div class="plz">${ps.map(p => `<div class="plc ${p.pagado ? 'ok' : p.fecha < hoy ? 'venc' : p.fecha === hoy ? 'hoy' : ''}"><b>${p.numero}º · ${euros(p.importe)}</b><span>${fmt(p.fecha)}</span>
+      <small>${p.pagado ? '✓ Pagado' : p.fecha < hoy ? 'Vencido' : p.fecha === hoy ? 'Vence hoy' : 'Pendiente'}</small>${p.pagado ? '' : `<button class="btn sm" data-plc="${p.id}">Cobrar</button>`}</div>`).join('')}</div>`
+      : `<div class="sub">Sin plazos. Puedes repartir lo pendiente (${euros(Math.max(0, saldo))}) en pagos con fecha.</div>`}</section>`;
+}
+function enlazarPlazos(al, saldo) {
+  if ($('#plNew')) $('#plNew').onclick = () => {
+    const d = new Date(); d.setMonth(d.getMonth() + 1); d.setDate(5);
+    abrir(`<h3>Plan de plazos</h3><div class="sub">${esc(al.nombre)} ${esc(al.apellidos)}. Los plazos sin pagar que hubiera se sustituyen.</div>
+      <div class="row2"><div><label>Total a repartir €</label><input id="plTot" type="number" step="0.01" value="${Math.max(0, saldo)}"></div><div><label>Nº de plazos</label><input id="plN" type="number" min="1" value="3"></div></div>
+      <div class="row2"><div><label>Primer plazo</label><input id="plF" type="date" value="${d.toISOString().slice(0, 10)}"></div><div><label>Cada</label><select id="plC"><option value="m">Mes</option><option value="15">15 días</option><option value="7">Semana</option></select></div></div>
+      <div class="calc" id="plRes"></div>
+      <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="plOk">Guardar plan</button></div>`);
+    const calc = () => { const tot = +$('#plTot').value || 0, n = Math.max(1, +$('#plN').value || 1); const base = Math.floor(tot / n * 100) / 100;
+      const ls = []; for (let i = 0; i < n; i++) { const f = new Date($('#plF').value + 'T12:00:00'); if ($('#plC').value === 'm') f.setMonth(f.getMonth() + i); else f.setDate(f.getDate() + i * +$('#plC').value);
+        ls.push({ numero: i + 1, fecha: f.toISOString().slice(0, 10), importe: i === n - 1 ? r2(tot - base * (n - 1)) : base }); }
+      $('#plRes').innerHTML = ls.map(x => `${x.numero}º · ${fmt(x.fecha)} · <b>${euros(x.importe)}</b>`).join('<br>'); return ls; };
+    ['#plTot', '#plN', '#plF', '#plC'].forEach(s => $(s).oninput = $(s).onchange = calc); calc();
+    $('#plOk').onclick = async () => {
+      const ls = calc(); if (!ls.length || !(+$('#plTot').value)) return toast('Pon el total');
+      await sb.from('plazos').delete().eq('alumno_id', al.id).eq('pagado', false);
+      const { error } = await sb.from('plazos').insert(ls.map(x => ({ ...x, centro_id: S.perfil.centro_id, alumno_id: al.id })));
+      if (error) return toast('Error: ' + error.message); cerrar(); toast('Plan de plazos guardado'); cuentaAlumno(al.id);
+    };
+  };
+  document.querySelectorAll('[data-plc]').forEach(b => b.onclick = async () => {
+    const { data: p } = await sb.from('plazos').select('*').eq('id', b.dataset.plc).single();
+    S.trasCobro = async pago => { await sb.from('plazos').update({ pagado: true, pago_id: pago.id }).eq('id', p.id); };
+    cobrar(al.id, +p.importe, `Plazo ${p.numero}`);
+  });
+}
+
+/* ===================== AVISOS EN LA CAJA: plazos vencidos y exámenes con deuda ===================== */
+async function avisosCaja() {
+  const hoy = hoyISO(), en7 = addDias(hoy, 7);
+  const [pl, ex, c, p] = await Promise.all([
+    sb.from('plazos').select('alumno_id, importe, fecha').eq('pagado', false).lte('fecha', hoy),
+    sb.from('examen_alumnos').select('alumno_id, examenes!inner(fecha, estado, prueba)').eq('examenes.estado', 'citada').gte('examenes.fecha', hoy).lte('examenes.fecha', en7),
+    sb.from('cargos').select('alumno_id, importe, anulado'), sb.from('pagos').select('alumno_id, importe, anulado')
+  ]);
+  const sal = {}; (c.data || []).filter(x => !x.anulado).forEach(x => sal[x.alumno_id] = (sal[x.alumno_id] || 0) + +x.importe);
+  (p.data || []).filter(x => !x.anulado && x.alumno_id).forEach(x => sal[x.alumno_id] = (sal[x.alumno_id] || 0) - +x.importe);
+  const nom = id => { const a = S.alumnos.find(x => x.id === id); return a ? `${a.nombre} ${(a.apellidos || '').split(' ')[0]}` : 'Alumno'; };
+  const venc = (pl.data || []).filter(x => S.alumnos.some(a => a.id === x.alumno_id && filtroSec(a)));
+  const exd = [...new Map((ex.data || []).filter(x => (sal[x.alumno_id] || 0) > 0.009).map(x => [x.alumno_id, x])).values()];
+  let h = '';
+  if (venc.length) h += `<div class="aviso"><div class="tri">!</div><div style="flex:1"><b>Plazos vencidos:</b> ${venc.map(x => `<a href="#" data-cu="${x.alumno_id}">${esc(nom(x.alumno_id))} ${euros(x.importe)} (${fmt(x.fecha)})</a>`).join(' · ')}</div></div>`;
+  if (exd.length) h += `<div class="aviso" style="background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div style="flex:1"><b>Tienen examen esta semana y deben:</b> ${exd.map(x => `<a href="#" data-cu="${x.alumno_id}">${esc(nom(x.alumno_id))} ${euros(sal[x.alumno_id])} (examen ${fmt(x.examenes.fecha)})</a>`).join(' · ')}</div></div>`;
+  return h;
+}
+
+/* ===================== MODO MOSTRADOR (tablet en la oficina) ===================== */
+function modoMostrador() {
+  document.body.insertAdjacentHTML('beforeend', `<div class="most" id="most"><div class="mhead">${document.querySelector('.logoimg')?.outerHTML || '<b>enprácticas</b>'}<button id="mSal">Salir</button></div>
+    <div id="mCuerpo"></div></div>`);
+  $('#mSal').onclick = () => { if (confirm('¿Salir del modo mostrador?')) $('#most').remove(); };
+  inicioMostrador();
+}
+function inicioMostrador() {
+  $('#mCuerpo').innerHTML = `<h1>¿Qué quieres hacer?</h1><div class="mgrid">
+    <button data-m="contrato">✍️<b>Firmar el contrato</b></button><button data-m="clase">🚗<b>Firmar una clase</b></button>
+    <button data-m="doc">📄<b>Foto de un documento</b></button><button data-m="cara">🙂<b>Foto del alumno</b></button></div>`;
+  document.querySelectorAll('#most [data-m]').forEach(b => b.onclick = () => buscarMostrador(b.dataset.m));
+}
+function buscarMostrador(acc) {
+  const tit = { contrato: 'Firmar el contrato', clase: 'Firmar una clase', doc: 'Foto de un documento', cara: 'Foto del alumno' }[acc];
+  $('#mCuerpo').innerHTML = `<h1>${tit}</h1><div class="search">${I.lupa}<input id="mQ" placeholder="Escribe tu nombre o apellido"></div><div id="mR" class="mres"></div><button class="mvol" id="mVol">‹ Volver</button>`;
+  $('#mVol').onclick = inicioMostrador; $('#mQ').focus();
+  $('#mQ').oninput = () => { const q = $('#mQ').value.toLowerCase(); if (q.length < 2) return $('#mR').innerHTML = '';
+    $('#mR').innerHTML = S.alumnos.filter(a => `${a.nombre} ${a.apellidos}`.toLowerCase().includes(q)).slice(0, 6).map(a => `<button data-a="${a.id}">${avatar(a, 'pos')}<b>${esc(a.nombre)} ${esc(a.apellidos)}</b></button>`).join('') || '<div class="sub">No aparece. Pregunta en la oficina.</div>';
+    document.querySelectorAll('#mR [data-a]').forEach(b => b.onclick = () => accionMostrador(acc, S.alumnos.find(a => a.id === b.dataset.a))); };
+}
+async function accionMostrador(acc, al) {
+  if (acc === 'contrato') { await firmarContrato(al); return; }
+  if (acc === 'cara' || acc === 'doc') {
+    $('#mCuerpo').innerHTML = `<h1>${acc === 'cara' ? 'Foto de ' + esc(al.nombre) : 'Documento de ' + esc(al.nombre)}</h1>
+      ${acc === 'doc' ? `<select id="mTipo" style="max-width:420px;margin:0 auto 16px;display:block">${Object.entries(TIPOS_DOC).filter(([k]) => k !== 'foto').map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select>` : ''}
+      <label class="mbig">📷 Hacer la foto<input type="file" id="mF" accept="image/*,application/pdf" capture="${acc === 'cara' ? 'user' : 'environment'}" hidden></label><button class="mvol" id="mVol">‹ Volver</button>`;
+    $('#mVol').onclick = inicioMostrador;
+    $('#mF').onchange = async () => { const f = $('#mF').files[0]; if (!f) return;
+      try { if (acc === 'cara') await cambiarFoto(al.id, f); else { await subirDocumento(al.id, $('#mTipo').value, f); toast('Documento guardado ✓'); } inicioMostrador(); } catch (e) { toast('Error: ' + e.message); } };
+    return;
+  }
+  // Firmar una clase: las suyas de hoy o anteriores sin firmar
+  const { data } = await sb.from('clases').select('*').eq('alumno_id', al.id).eq('estado', 'programada').lte('fecha', hoyISO()).is('firmada_at', null).order('fecha');
+  const cls = data || [];
+  $('#mCuerpo').innerHTML = `<h1>Clases de ${esc(al.nombre)} sin firmar</h1><div class="mres">${cls.map(c => `<button data-c="${c.id}"><b>${fmt(c.fecha)} · ${hhmm(c.hora_inicio)}</b><span>${TIPOS_CLASE[c.tipo]} · ${esc(nomProf(c.profesor_id))}</span></button>`).join('') || '<div class="sub">No tiene clases pendientes de firmar.</div>'}</div><button class="mvol" id="mVol">‹ Volver</button>`;
+  $('#mVol').onclick = inicioMostrador;
+  document.querySelectorAll('#mCuerpo [data-c]').forEach(b => b.onclick = async () => {
+    if (!S.practicasCargadas) { await cargarPracticas(); S.practicasCargadas = true; }
+    const c = cls.find(x => x.id === b.dataset.c); const pr = S.practicas.find(p => p.id === c.practica_id) || { id: c.practica_id, alumno_id: al.id, alumnos: al };
+    firmarClase(c, pr);
+  });
+}
+
 async function vHorarios() {
   S.hor = S.hor || { fecha: hoyISO(), prof: null };
   const yo = miProfesor();
@@ -3380,7 +3603,7 @@ function bannerAvisos() {
 const TILES = [
   ['secciones','Centro y secciones','Ólvega, Ágreda…'],['usuarios','Usuarios','Oficina y profesores'],['permisos','Permisos','B, C, C+E…'],
   ['profesores','Profesores','Permisos y sección'],['vehiculos','Vehículos','ITV y seguro'],['tarifas','Tarifas y promociones','Precios, packs y bonos'],
-  ['recorridos','Recorridos','Programación de cada profesor'],['x','Motivos de cancelación','Fijos de momento'],['notif','Notificaciones','Qué me avisa la app'],
+  ['recorridos','Recorridos','Programación de cada profesor'],['motivos','Motivos de cancelación','Editar la lista'],['checklist','Checklist de examen','Lo que se revisa'],['notif','Notificaciones','Qué me avisa la app'],
   ['contrato','Contrato','Subir o cambiar el PDF'],['ordenador','Este ordenador','Sección fija y usuarios'],['facturacion','Facturación','Datos fiscales y series'],
   ['conexiones','Conexiones','AUES, Verifactu, Drive'],['incidencias','Incidencias','Administración, Tráfico…'],['copias','Copia de seguridad','Descargar todos los datos']
 ];
@@ -3399,7 +3622,7 @@ function vAjustes() {
     usuarios: () => ir('ajustes', 1), vehiculos: () => ir('ajustes', 2),
     secciones: ajSecciones, permisos: ajPermisos, profesores: ajProfesores, tarifas: ajTarifas,
     recorridos: () => { if (!S.profesores.length) return toast('Primero da de alta a los profesores'); editorRecorridos(S.profesores.find(p => p.activo)?.id, 'ajustes'); },
-    copias: copiaSeguridad, facturacion: ajFacturacion, contrato: ajContrato, notif: panelNotificaciones, ordenador: ajOrdenador, conexiones: ajConexiones, incidencias: vIncidencias
+    copias: copiaSeguridad, facturacion: ajFacturacion, contrato: ajContrato, motivos: ajMotivos, checklist: ajChecklist, notif: panelNotificaciones, ordenador: ajOrdenador, conexiones: ajConexiones, incidencias: vIncidencias
   })[b.dataset.t]());
 }
 
