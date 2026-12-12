@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E3F4C">
+<title>Confirmar clases</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,Arial,sans-serif;background:#EEF3F4;color:#1B2A30;min-height:100vh}
+.top{background:linear-gradient(130deg,#0B3540,#0E4A58 60%,#14707F);color:#fff;padding:28px 22px 70px;border-radius:0 0 28px 28px}
+.top small{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75;font-weight:700}.top h1{font-size:27px;margin-top:10px;letter-spacing:-.5px}.top p{opacity:.85;margin-top:6px;font-size:15px}
+.wrap{max-width:480px;margin:-48px auto 0;padding:0 16px 40px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(14,63,76,.12);padding:6px 16px;margin-bottom:16px}
+.cl{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #EDF2F3}.cl:last-child{border:0}
+.dia{width:54px;height:58px;border-radius:14px;background:#E3F0F2;color:#0E4A58;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.dia b{font-size:21px;line-height:1}.dia span{font-size:10.5px;text-transform:uppercase;font-weight:800;letter-spacing:.5px;margin-top:2px}
+.inf{flex:1}.inf b{font-size:16px;display:block}.inf small{color:#6B7D84;font-size:13px}
+.est{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}.est.si{background:#E3F3E9;color:#2E7D4F}.est.no{background:#FDE7E4;color:#B03A2E}
+.tg{display:flex;gap:6px}.tg button{border:2px solid #DCE5E7;background:#fff;border-radius:12px;padding:9px 11px;font:700 13px Inter,Arial;color:#6B7D84}
+.tg button.on.s{border-color:#2E8B57;background:#E3F3E9;color:#2E7D4F}.tg button.on.n{border-color:#C0392B;background:#FDE7E4;color:#B03A2E}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:18px;font:800 17px Inter,Arial;cursor:pointer;margin-bottom:10px}
+.ok{background:#1FAF55;color:#fff;box-shadow:0 6px 18px rgba(31,175,85,.35)}.ko{background:#fff;color:#B03A2E;border:2px solid #F1C6C0}.gh{background:transparent;color:#6B7D84;font-size:14px;font-weight:600}
+textarea{width:100%;border:2px solid #DCE5E7;border-radius:14px;padding:12px;font:15px Inter,Arial;margin:6px 0 12px;resize:vertical}
+label{font-size:13px;font-weight:700;color:#6B7D84}
+.fin{text-align:center;padding:30px 10px}.fin .ic{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:40px;background:#E3F3E9}
+.fin h2{font-size:22px;margin-bottom:6px}.fin p{color:#6B7D84;font-size:15px;line-height:1.45}
+.pie{text-align:center;font-size:11.5px;color:#8A9AA0;margin-top:22px}
+.cargando{padding:40px;text-align:center;color:#6B7D84}
+</style></head><body>
+<div class="top"><small id="cen">Autoescuela</small><h1 id="tit">Tus clases</h1><p id="sub">Cargando…</p></div>
+<div class="wrap" id="app"><div class="card cargando">Un momento…</div></div>
+<script>
+const sb = supabase.createClient('https://vtfazxtvzcocgcdugyrb.supabase.co', 'sb_publishable_e4r8R707siqoHSXPBNIpOA_1XYknj4c', { auth: { persistSession: false } });
+const token = new URLSearchParams(location.search).get('t');
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], DL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const app = document.getElementById('app');
+let D, sel = {};
+const fin = (ic, t, p, col) => { app.innerHTML = `<div class="card fin"><div class="ic" style="${col ? 'background:' + col : ''}">${ic}</div><h2>${t}</h2><p>${p}</p></div><div class="pie">Puedes cerrar esta página.</div>`; };
+const d = f => new Date(f + 'T12:00:00');
+function filas(modo) {
+  return D.clases.map(c => { const x = d(c.fecha);
+    const der = modo === 'elegir' && c.estado === 'programada' ? `<div class="tg"><button class="s ${sel[c.id] === 'si' ? 'on' : ''}" data-s="${c.id}">Voy</button><button class="n ${sel[c.id] === 'no' ? 'on' : ''}" data-n="${c.id}">No puedo</button></div>`
+      : c.confirmacion === 'si' ? '<span class="est si">✓ Confirmada</span>' : c.confirmacion === 'no' ? '<span class="est no">✗ No puedo</span>' : '';
+    return `<div class="cl"><div class="dia"><b>${x.getDate()}</b><span>${DIAS[x.getDay()]} · ${MES[x.getMonth()]}</span></div>
+      <div class="inf"><b>${esc(c.hora || '')} h</b><small>${DL[x.getDay()]}${c.profesor ? ' · con ' + esc(c.profesor.split(' ')[0]) : ''}</small></div>${der}</div>`; }).join('');
+}
+function pintar() {
+  if (!D.clases.length) return fin('📭', 'No hay clases pendientes', 'Estas clases se han cambiado o cancelado. Si tienes dudas, llama a la autoescuela.', '#EEF3F4');
+  app.innerHTML = `<div class="card">${filas()}</div>
+    <button class="big ok" id="si">✅ Confirmo ${D.clases.length > 1 ? 'todas' : 'la clase'}</button>
+    <button class="big ko" id="no">No puedo ir${D.clases.length > 1 ? ' a alguna' : ''}</button>
+    ${D.respondido ? '<div class="pie">Ya respondiste antes; si vuelves a responder, se cambia.</div>' : ''}`;
+  document.getElementById('si').onclick = () => enviar('si');
+  document.getElementById('no').onclick = () => { D.clases.forEach(c => sel[c.id] = D.clases.length === 1 ? 'no' : (c.confirmacion || 'si')); elegir(); };
+}
+function elegir() {
+  app.innerHTML = `${D.clases.length > 1 ? '<p style="margin:4px 4px 10px;font-weight:600;color:#fff">Marca a cuáles no puedes ir:</p>' : ''}<div class="card">${filas(D.clases.length > 1 ? 'elegir' : '')}</div>
+    <label>¿Quieres decirnos algo? (opcional)</label><textarea id="mot" rows="3" placeholder="Por ejemplo: tengo un examen, ¿podría ser por la tarde?"></textarea>
+    <button class="big ko" style="background:#C0392B;color:#fff;border:0" id="env">Enviar</button><button class="big gh" id="vol">Volver</button>`;
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sel[b.dataset.s] = 'si'; const m = document.getElementById('mot').value; elegir(); document.getElementById('mot').value = m; });
+  document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { sel[b.dataset.n] = 'no'; const m = document.getElementById('mot').value; elegir(); document.getElementById('mot').value = m; });
+  document.getElementById('vol').onclick = pintar;
+  document.getElementById('env').onclick = () => enviar(null, document.getElementById('mot').value.trim());
+}
+async function enviar(resp, motivo) {
+  app.querySelectorAll('button').forEach(b => b.disabled = true);
+  const det = resp ? null : sel;
+  const { data, error } = await sb.rpc('responder_confirmacion', { p_token: token, p_resp: resp || 'si', p_detalle: det, p_motivo: motivo || null });
+  if (error || data?.error) return fin('⚠️', 'No se ha podido enviar', 'El enlace ha caducado o hay un problema de conexión. Llama a la autoescuela, por favor.', '#FBEFDC');
+  if (!data.no) fin('👍', '¡Clases confirmadas!', `Gracias, ${esc(D.alumno)}. Te esperamos.`);
+  else fin('📨', 'Aviso enviado', `Hemos avisado a la autoescuela de que no puedes ir a ${data.no === 1 ? 'una clase' : data.no + ' clases'}. Te contactarán para cambiar${data.no === 1 ? 'la' : 'las'}.`, '#E3F0F2');
+}
+(async () => {
+  if (!token) return fin('🔗', 'Enlace incompleto', 'Abre el enlace completo que te llegó por WhatsApp.', '#FBEFDC');
+  const { data, error } = await sb.rpc('ver_confirmacion', { p_token: token });
+  if (error || !data || data.error) { document.getElementById('sub').textContent = ''; return fin('⌛', 'Enlace caducado', 'Este enlace ya no es válido. Si tienes dudas sobre tus clases, llama a la autoescuela.', '#FBEFDC'); }
+  D = data;
+  document.getElementById('cen').textContent = D.centro || 'Autoescuela';
+  document.getElementById('tit').textContent = `Hola, ${D.alumno || ''} 👋`;
+  document.getElementById('sub').textContent = D.clases.length === 1 ? 'Esta es tu próxima clase de prácticas:' : `Estas son tus ${D.clases.length} próximas clases de prácticas:`;
+  pintar();
+})();
+</script></body></html>
