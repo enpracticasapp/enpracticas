@@ -686,6 +686,82 @@ input,select,textarea{border-radius:10px}
 .more.wa .wa path:first-child{fill:#1FAF55}
 .aviso.ok{background:var(--ok-s)!important;color:#14532D!important;border-color:#BFE3CB}.aviso.ok .tri{color:var(--ok);box-shadow:inset 0 0 0 1px #BFE3CB}
 .dgf{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:12px}.dgf input,.dgf select{width:auto!important}
+
+/* Próximos exámenes */
+.pill.pv{background:#FBF1DF;color:#8A5A12;border-color:#EBD3A8}
+.pxd{display:block;padding:16px 18px;margin-bottom:14px}
+.pxdh{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.pxact{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pxe{border:1px solid var(--line,#E5E7EB);border-radius:12px;padding:10px 12px;margin-top:8px}
+.pxe[data-pxe]{cursor:pointer}.pxe[data-pxe]:hover{background:var(--soft,#F6F8F9)}
+.pxe.mio,.pxr.mio{border-color:var(--c,#0F7484);box-shadow:inset 3px 0 0 var(--c,#0F7484)}
+.pxh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pxh .pill{margin-left:auto}
+.pxr{display:flex;gap:12px;padding:6px 0;border-top:1px dashed var(--line,#E5E7EB);font-size:14px}
+.pxr:first-of-type{border-top:0}
+.pxr.rec{border:1px solid var(--line,#E5E7EB);border-radius:10px;padding:8px 10px;margin-top:6px}
+.pxr.rec[data-prc]{cursor:pointer}
+.pxt{min-width:52px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--c,#0F7484)}
+.pxsec{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:700}
+.pxfr{background:#EEF7F8;border:1px solid #CFE6E9;color:#0B3742;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.5}
+
+.sglab2{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);margin:2px 0 2px 14px;letter-spacing:.02em}
+.sgrp.ind{padding-left:10px}
+
+/* Post-it */
+.suser .pibtn+.campana{margin-left:6px}
+#muro{position:fixed;inset:0;z-index:900;background:rgba(11,55,66,.35);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;opacity:0;transition:opacity .18s}
+#muro.vis{opacity:1}
+.mu-in{width:min(1180px,100%);max-height:calc(100vh - 56px);display:flex;flex-direction:column;background:#F4EFE6;background-image:radial-gradient(rgba(120,90,40,.07) 1px,transparent 1px);background-size:14px 14px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+.mu-top{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(255,255,255,.75);border-bottom:1px solid rgba(0,0,0,.06);flex-wrap:wrap}
+.mu-top h3{margin:0;display:flex;align-items:center;gap:8px;font-size:18px}.mu-top h3 svg{width:22px;height:22px;color:#B58B00}
+.mu-new{flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:260px}
+.mu-new textarea{flex:1;min-width:200px;resize:none;border-radius:10px;padding:9px 12px;font-size:15px;line-height:1.35}
+.mu-cols{display:flex;gap:6px}.mu-cols button{width:22px;height:22px;border-radius:6px;border:2px solid;cursor:pointer;padding:0}
+.mu-cols button.on{outline:2px solid #0B3742;outline-offset:2px}
+.mu-priv{display:flex;align-items:center;gap:6px;font-size:13px;text-transform:none;margin:0;white-space:nowrap}.mu-priv input{width:auto}
+.mu-x{border:0;background:transparent;font-size:20px;cursor:pointer;color:#555;padding:4px 8px}
+.mu-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;padding:24px}
+.pi{position:relative;min-height:170px;padding:16px 14px 10px;border-radius:3px 3px 14px 3px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 8px 16px -6px rgba(0,0,0,.25);transform:rotate(var(--r));display:flex;flex-direction:column;transition:transform .15s,opacity .2s}
+.pi::before{content:'';position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);transform:rotate(-2deg)}
+.pi:hover{transform:rotate(0) scale(1.02);z-index:2}
+.pi.fuera{opacity:0;transform:rotate(8deg) translateY(30px) scale(.9)}
+.pi-t{flex:1;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:15.5px;line-height:1.4;color:#2B2618;white-space:pre-wrap;word-break:break-word;outline:none;border-radius:4px}
+.pi-t:focus{background:rgba(255,255,255,.45)}
+.pi-pie{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:rgba(0,0,0,.5);margin-top:8px;gap:6px}
+.pi-pie button{border:0;background:rgba(255,255,255,.55);border-radius:999px;width:26px;height:26px;cursor:pointer;font-size:13px;margin-left:4px;color:#3B3320}
+.pi-pie button:hover{background:#fff}
+.mu-pie{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid rgba(0,0,0,.06);background:rgba(255,255,255,.6);gap:10px;flex-wrap:wrap}
+@media (max-width:700px){#muro{padding:0}.mu-in{max-height:100vh;height:100vh;border-radius:0}.mu-grid{grid-template-columns:repeat(2,1fr);gap:14px;padding:16px}.pi{min-height:130px}.mu-pie .sub{display:none}}
+
+/* Barra de post-it abajo */
+#piBar{flex:none;display:flex;gap:0;height:122px;background:#F4EFE6;background-image:radial-gradient(rgba(120,90,40,.08) 1px,transparent 1px);background-size:12px 12px;border-top:1px solid #E4DACB}
+#piBar.min{height:auto;background:transparent;border:0;justify-content:flex-end;padding:0 16px}
+.pb-tab{display:flex;align-items:center;gap:6px;border:1px solid #E4DACB;border-bottom:0;background:#FFF3A3;border-radius:10px 10px 0 0;padding:5px 12px;font-size:12.5px;cursor:pointer;color:#3B3320;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.pb-tab svg{width:15px;height:15px}.pb-tab i{font-style:normal;background:#3B3320;color:#FFF3A3;border-radius:999px;padding:0 6px;font-size:11px;font-weight:700}
+.pb-lado{flex:none;width:118px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 12px;border-right:1px dashed #DCCFB9;color:#5B4A22}
+.pb-lado b{display:flex;align-items:center;gap:6px;font-size:13px}.pb-lado svg{width:16px;height:16px}
+.pb-lado div{display:flex;gap:5px}.pb-lado button{width:28px;height:28px;border-radius:8px;border:1px solid #DCCFB9;background:#fff;cursor:pointer;font-size:15px;line-height:1;color:#5B4A22;padding:0}
+.pb-lado button:hover{background:#FFF3A3}
+.pb-fila{flex:1;display:flex;gap:16px;align-items:center;overflow-x:auto;overflow-y:hidden;padding:10px 16px 8px}
+.pbn{flex:none;position:relative;width:158px;height:92px;padding:9px 10px 6px;border-radius:2px 2px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 6px 12px -5px rgba(0,0,0,.28);transform:rotate(var(--r,0deg));display:flex;flex-direction:column;cursor:text;transition:transform .15s,opacity .2s}
+.pbn::before{content:'';position:absolute;top:-7px;left:50%;width:46px;height:13px;margin-left:-23px;background:rgba(255,255,255,.6);transform:rotate(-2deg)}
+.pbn:hover,.pbn.edit,.pbn.nuevo{transform:rotate(0) translateY(-2px);z-index:2}
+.pbn.fuera{opacity:0;transform:translateY(25px) rotate(6deg)}
+.pbn-t{flex:1;overflow:hidden;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:12.5px;line-height:1.3;color:#2B2618;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
+.pbn textarea{flex:1;width:100%;height:100%;resize:none;border:0;background:rgba(255,255,255,.45);border-radius:4px;padding:3px 5px;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:12.5px;line-height:1.3;color:#2B2618;outline:none}
+.pbn-p{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:rgba(0,0,0,.5);margin-top:3px}
+.pbn-p button{border:0;background:rgba(255,255,255,.6);border-radius:999px;width:21px;height:21px;cursor:pointer;font-size:11px;padding:0;margin-left:3px;color:#3B3320}
+.pbn-p label{display:flex;align-items:center;gap:2px;margin:0;font-size:11px;text-transform:none}.pbn-p label input{width:auto;margin:0}
+.pb-vacio{color:#8A7A57;font-size:13px}
+@media (max-width:900px){#piBar{position:fixed;left:0;right:0;bottom:var(--bnh,64px);z-index:7;height:112px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+  #piBar.min{height:auto;box-shadow:none}
+  body.conpi #main{padding-bottom:120px}.pb-lado{width:auto;padding:0 8px}.pb-lado b{display:none}.pb-lado div{flex-direction:column}}
+
+@media (min-width:901px){body.conpi .fab{bottom:172px!important}}
+@media (max-width:900px){body.conpi .fab{bottom:calc(var(--bnh,64px) + 124px)!important}#piBar.min{justify-content:flex-start}}
+
+@media (min-width:901px){body.conpi .toast{bottom:170px!important}}
+@media (max-width:900px){body.conpi .toast{bottom:calc(var(--bnh,64px) + 124px)!important}}
 </style>
 </head>
 <body>
@@ -733,6 +809,7 @@ input,select,textarea{border-radius:10px}
       <div class="tabs" id="tabs"></div>
     </header>
     <main id="main"><div class="wrap" id="view"></div></main>
+    <div id="piBar" style="display:none"></div>
     <footer id="status"><span><i class="live"></i>Conectado</span><span id="stCentro"></span><span id="stSec"></span><span id="stUser"></span><span style="margin-left:auto" id="stFecha"></span></footer>
   </div>
 
@@ -757,6 +834,8 @@ const I = { // iconos
   ajustes:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
   teorica:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg>',
   cursos:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+  cap:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h13v10H1z"/><path d="M14 10h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
+  mmpp:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 10-10 10L2 12z"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>',
   canjes:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
   agenda:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 8H3M5 12H3M5 16H3"/><circle cx="12" cy="11" r="2.5"/><path d="M8.5 17c.6-2 6.4-2 7 0"/></svg>',
   mas:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
@@ -767,15 +846,17 @@ const TEMA = { acc: '#0F7484', side: '#0B3742' };
 // Color de cada apartado: claro sobre el menú oscuro (cl) y fuerte sobre fondo blanco (os)
 const COLSEC = {
   alumnos: { cl: '#7DD3FC', os: '#0369A1' }, teorica: { cl: '#C4B5FD', os: '#6D28D9' }, espera: { cl: '#FDA4AF', os: '#BE123C' },
-  practicas: { cl: '#5EEAD4', os: '#0F766E' }, cursos: { cl: '#86EFAC', os: '#15803D' }, canjes: { cl: '#FDBA74', os: '#C2410C' },
+  practicas: { cl: '#5EEAD4', os: '#0F766E' }, cursos: { cl: '#86EFAC', os: '#15803D' }, cap: { cl: '#86EFAC', os: '#15803D' }, mmpp: { cl: '#FDE68A', os: '#B45309' }, canjes: { cl: '#FDBA74', os: '#C2410C' },
   horarios: { cl: '#FCD34D', os: '#A16207' }, caja: { cl: '#A5B4FC', os: '#4338CA' }, agenda: { cl: '#F9A8D4', os: '#BE185D' }, ajustes: { cl: '#CBD5E1', os: '#475569' }
 };
 const SECS = [
   { id:'alumnos',   nom:'Alumnos',   col:'#1F2326', sub:['Todos','Matrícula','Archivo','Estadísticas','DGT'] },
+  { id:'espera',    nom:'Listas de espera', col:'#7A1E2E', sub:['Por permiso','Estadísticas'] },
   { id:'teorica',   nom:'Teórica',   col:'#6A4C93', sub:['En teórica','Exámenes','Listas de examen','Estadísticas'] },
-  { id:'espera',    nom:'Espera',    col:'#7A1E2E', sub:['Listas por permiso','Estadísticas'] },
   { id:'practicas', nom:'Prácticas', col:'#1C6E6A', sub:['En prácticas','Exámenes','Listas de examen'] },
-  { id:'cursos',    nom:'Cursos',    col:'#2F7D4F', sub:['Cursos','Alumnos','Estadísticas'] },
+  { id:'cap',       nom:'CAP',       col:'#2F7D4F', sub:['Cursos','Alumnos','Estadísticas','Renovaciones'] },
+  { id:'mmpp',      nom:'Mercancías peligrosas', col:'#2F7D4F', sub:['Cursos','Alumnos','Estadísticas','Renovaciones'] },
+  { id:'cursos',    nom:'Otros cursos', col:'#2F7D4F', sub:['Cursos','Alumnos','Estadísticas'] },
   { id:'canjes',    nom:'Canjes',    col:'#B5532E', sub:['En curso','Terminados','Estadísticas'] },
   { id:'horarios',  nom:'Horarios',  col:'#B9852F', sub:['Día','Semana','Mes','Cuentas'] },
   { id:'caja',      nom:'Caja',      col:'#3F5BA9', sub:['Hoy','Documentos','Pendiente','Tasas','Gastos','Proveedores','Informes'] },
@@ -876,6 +957,7 @@ async function arrancar() {
   ir(S.sec, S.sub);
   cargarCruce().then(() => { if (['alumnos', 'practicas'].includes(S.sec) && !document.querySelector('.ov')) render(); });
   cargarNotificaciones();
+  cargarPostits();
   registrarSW().then(() => setTimeout(ofrecerPush, 2500));
   setTimeout(() => avisoDiasPendientes().catch(() => {}), 4000);
   sb.channel('cambios')
@@ -909,6 +991,10 @@ function marcarAvisos() {
     b.querySelector('.ndot')?.remove();
     if (n && !b.dataset.i) b.insertAdjacentHTML('beforeend', `<span class="ndot">${n}</span>`);
   });
+  ['cap', 'mmpp'].forEach(f => document.querySelectorAll(`[data-s="${f}"]`).forEach(b => {
+    b.querySelector('.ndot')?.remove(); const k = S.renovPend?.[f];
+    if (k && (!b.dataset.i || b.dataset.i === '3')) b.insertAdjacentHTML('beforeend', `<span class="ndot" title="Alumnos que pueden renovar y no se les ha avisado">${k}</span>`);
+  }));
 }
 
 function cambiarSeccion(v) {
@@ -941,9 +1027,9 @@ function ir(sec, sub = 0, mantenerCuenta) {
 
   // barra lateral (PC)
   const VIS = secVisibles();
-  const GNAV = VIS.length > 4 ? { alumnos: 'Alumnado', cursos: 'Formación', horarios: 'Gestión', ajustes: '—' } : {};
-  $('#snav').innerHTML = VIS.map(s => `${GNAV[s.id] ? (GNAV[s.id] === '—' ? '<div class="sdiv"></div>' : `<div class="sglab">${GNAV[s.id]}</div>`) : ''}
-    <div class="sgrp">
+  const GNAV = VIS.length > 4 ? { alumnos: 'Alumnado', teorica: 'Formación', horarios: 'Gestión', ajustes: '—' } : {};
+  $('#snav').innerHTML = VIS.map(s => `${GNAV[s.id] ? (GNAV[s.id] === '—' ? '<div class="sdiv"></div>' : `<div class="sglab">${GNAV[s.id]}</div>`) : ''}${GNAV[s.id] && s.id === 'teorica' ? '<div class="sglab2">Permisos</div>' : ''}
+    <div class="sgrp ${GNAV.teorica && ['teorica', 'practicas'].includes(s.id) ? 'ind' : ''}">
       <button class="sh ${s.id === sec ? 'on' : ''}" data-s="${s.id}"><span class="dot" style="--dc:${COLSEC[s.id]?.cl || '#CBD5E1'};--do:${COLSEC[s.id]?.os || '#475569'}">${I[s.id]}</span>${s.nom}</button>
       ${s.id === sec ? `<div class="ssub">${s.sub.map((x, i) => `<button class="${i === sub ? 'on' : ''}" data-s="${s.id}" data-i="${i}">${x}</button>`).join('')}</div>` : ''}
     </div>`).join('');
@@ -962,8 +1048,8 @@ function ir(sec, sub = 0, mantenerCuenta) {
 }
 
 function secVisibles() {
-  if (S.perfil?.rol !== 'profesor') return SECS.map(s => s.id === 'horarios' ? { ...s, sub: ['Día', 'Semana', 'Mes', 'Calendarios', ...(miProfesor() ? ['Mis cuentas'] : [])] } : s);
-  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos', 'Mis recorridos', 'Exámenes'] } : { ...s, sub: ['Día', 'Semana', 'Mes', 'Mi calendario', 'Mis cuentas'] });
+  if (S.perfil?.rol !== 'profesor') return SECS.filter(s => s.id !== 'cursos' || S.hayOtrosCursos || S.sec === 'cursos').map(s => s.id === 'horarios' ? { ...s, sub: ['Día', 'Semana', 'Mes', 'Calendarios', ...(miProfesor() ? ['Mis cuentas'] : [])] } : s);
+  return SECS.filter(s => ['practicas', 'horarios'].includes(s.id)).map(s => s.id === 'practicas' ? { ...s, nom: 'Mis alumnos', sub: ['Hoy', 'Mis alumnos', 'Mis recorridos', 'Próximos exámenes'] } : { ...s, sub: ['Día', 'Semana', 'Mes', 'Mi calendario', 'Mis cuentas'] });
 }
 function cabecera(titulo, sub, tabs) {
   $('#hTitle').innerHTML = (I[S.sec] ? `<span class="hic">${I[S.sec]}</span>` : '') + `<span>${esc(titulo)}</span>`;
@@ -974,7 +1060,7 @@ function cabecera(titulo, sub, tabs) {
 
 function render() {
   $('#fab').classList.add('hidden');
-  ({ alumnos: vAlumnos, teorica: vTeorica, espera: vEspera, practicas: vPracticas, cursos: vCursos, canjes: vCanjes, horarios: vHorarios, caja: vCaja, agenda: vAgendaSec, ajustes: vAjustes })[S.sec]();
+  ({ alumnos: vAlumnos, teorica: vTeorica, espera: vEspera, practicas: vPracticas, cursos: vCursos, cap: vCursos, mmpp: vCursos, canjes: vCanjes, horarios: vHorarios, caja: vCaja, agenda: vAgendaSec, ajustes: vAjustes })[S.sec]();
 }
 
 
@@ -1044,8 +1130,12 @@ function vAlumnos() {
   if (S.sub === 3) return vEstadisticas();
   if (S.sub === 4) return vDGT();
 
-  const q = S.buscar.toLowerCase();
-  const lista = S.alumnos.filter(filtroSec).filter(a => !q || `${a.nombre} ${a.apellidos} ${a.telefono} ${a.dni}`.toLowerCase().includes(q));
+  const q = S.buscar.toLowerCase(), cr = S.cruce || { teo: [], pra: [], cur: [], can: [] };
+  const TIPOS_AL = { permisos: a => (a.cola || []).length || cr.teo.some(x => x.alumno_id === a.id) || cr.pra.some(x => x.alumno_id === a.id),
+    cap: a => cr.cur.some(x => x.alumno_id === a.id && famCurso(x.cursos.tipo) === 'cap'), mmpp: a => cr.cur.some(x => x.alumno_id === a.id && famCurso(x.cursos.tipo) === 'mmpp'),
+    canje: a => cr.can.some(x => x.alumno_id === a.id) };
+  const base = S.alumnos.filter(filtroSec);
+  const lista = base.filter(a => (!S.alTipo || TIPOS_AL[S.alTipo](a)) && (!q || `${a.nombre} ${a.apellidos} ${a.telefono} ${a.dni}`.toLowerCase().includes(q)));
   const estado = a => {
     const c = (a.cola || []).find(x => ['esperando', 'pausado'].includes(x.estado));
     if (c) return `<span class="pill es">${c.estado === 'pausado' ? 'En pausa' : 'En espera'} · ${codPer(c.permiso_id)}</span>`;
@@ -1054,6 +1144,7 @@ function vAlumnos() {
   };
   $('#view').innerHTML = `
     <div class="lhead" style="margin-bottom:8px"><div class="search" style="flex:1;margin:0">${I.lupa}<input id="qAl" placeholder="Buscar por nombre, teléfono o DNI" value="${esc(S.buscar)}"></div><button class="btn sm ghost" id="aMost">🖥 Modo mostrador</button></div>
+    <div class="vtog" style="margin:0 0 10px;flex-wrap:wrap">${[['', 'Todos'], ['permisos', 'Permisos'], ['cap', 'CAP'], ['mmpp', 'Mercancías peligrosas'], ['canje', 'Canje']].map(([k, t]) => `<button data-atp="${k}" class="${(S.alTipo || '') === k ? 'on' : ''}">${t} <small style="opacity:.6">${k ? base.filter(TIPOS_AL[k]).length : base.length}</small></button>`).join('')}</div>
     <div class="stats"><div class="stat"><b>${lista.length}</b><span>Alumnos</span></div>
       ${S.secciones.filter(s => s.activa).map(s => `<div class="stat"><b>${S.alumnos.filter(a => a.seccion_id === s.id).length}</b><span>${esc(s.nombre)}</span></div>`).join('')}</div>
     <div class="lista2">${lista.length ? lista.map(a => `
@@ -1065,6 +1156,7 @@ function vAlumnos() {
   inp.oninput = e => { S.buscar = e.target.value; const pos = e.target.selectionStart; vAlumnos(); const n = $('#qAl'); n.focus(); n.setSelectionRange(pos, pos); };
   document.querySelectorAll('[data-al]').forEach(c => c.onclick = () => abrirFicha(c.dataset.al));
   $('#aMost').onclick = modoMostrador;
+  document.querySelectorAll('[data-atp]').forEach(b => b.onclick = () => { S.alTipo = b.dataset.atp; vAlumnos(); });
   $('#fab').classList.remove('hidden');
   $('#fab').onclick = () => ir('alumnos', 1);
 }
@@ -1435,13 +1527,13 @@ function ordenar(lista) {
 }
 
 function vEspera() {
-  if (S.sub === 1) { cabecera('Espera', 'Estadísticas', subTabs(SECS.find(s => s.id === 'espera').sub, 1)); return vEsperaEstadisticas(); }
+  if (S.sub === 1) { cabecera('Listas de espera', 'Estadísticas', subTabs(SECS.find(s => s.id === 'espera').sub, 1)); return vEsperaEstadisticas(); }
 
   const tabs = S.permisos.map(p => {
     const n = S.cola.filter(c => c.permiso_id === p.id && c.estado === 'esperando' && filtroSec(c)).length;
     return `<button class="tab ${p.id === S.permisoSel ? 'on' : ''}" data-p="${p.id}">${p.codigo}<span class="n">${n}</span></button>`;
   }).join('');
-  cabecera('Espera', 'Listas de espera por permiso', tabs);
+  cabecera('Listas de espera', 'Por permiso', tabs);
   document.querySelectorAll('[data-p]').forEach(t => t.onclick = () => { S.permisoSel = t.dataset.p; render(); });
 
   const permiso = S.permisos.find(p => p.id === S.permisoSel);
@@ -1516,14 +1608,14 @@ function barraClases(pr) {
 }
 
 async function vPracticas() {
-  const subs = esProfesor() ? ['Hoy', 'Mis alumnos', 'Mis recorridos', 'Exámenes'] : SECS.find(s => s.id === 'practicas').sub;
+  const subs = esProfesor() ? ['Hoy', 'Mis alumnos', 'Mis recorridos', 'Próximos exámenes'] : SECS.find(s => s.id === 'practicas').sub;
   cabecera(esProfesor() ? 'Mis prácticas' : 'Prácticas', esProfesor() ? (miProfesor()?.nombre || S.perfil.nombre) : 'Alumnos en prácticas', subTabs(subs, S.sub));
   if (!S.practicasCargadas) { $('#view').innerHTML = '<div class="empty">Cargando…</div>'; await cargarPracticas(); S.practicasCargadas = true; }
   if (S.practica) return fichaPractica(S.practica);
   if (S.examen) return fichaExamen(S.examen);
   if (esProfesor()) {
     if (!miProfesor()) return $('#view').innerHTML = '<div class="empty">Tu usuario aún no está unido a ningún profesor. Pide a la oficina que te dé usuario desde Ajustes → Profesores.</div>';
-    return S.sub === 0 ? vHoyProfesor() : S.sub === 2 ? editorRecorridos(miProfesor().id, 'prof') : S.sub === 3 ? vExamenes() : listaPracticas(true);
+    return S.sub === 0 ? vHoyProfesor() : S.sub === 2 ? editorRecorridos(miProfesor().id, 'prof') : S.sub === 3 ? vProxExamenes() : listaPracticas(true);
   }
   if (S.sub === 0) return listaPracticas(false);
   return S.sub === 1 ? vExamenes() : vListasExamen();
@@ -2945,11 +3037,12 @@ async function vExamenes() {
     <div class="lhead"><div class="vtog" style="margin:0">
       ${esProfesor() ? `<button class="${(S.exMios ?? true) ? 'on' : ''}" data-m="1">Mis exámenes</button><button class="${(S.exMios ?? true) ? '' : 'on'}" data-m="0">Todos los profesores</button>`
         : `<button class="${ver === 'proximos' ? 'on' : ''}" data-v="proximos">Próximos</button><button class="${ver === 'hechos' ? 'on' : ''}" data-v="hechos">Hechos</button><button class="${ver === 'stats' ? 'on' : ''}" data-v="stats">Estadísticas</button>`}</div>
-      ${esProfesor() ? '' : '<button class="btn sm" id="eNew">+ Lista de examen</button>'}</div>
+      ${esProfesor() ? '' : '<span style="display:flex;gap:8px"><button class="btn sm ghost" id="ePx">📅 Próximos exámenes</button><button class="btn sm" id="eNew">+ Lista de examen</button></span>'}</div>
     <div id="eCuerpo"></div>`;
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { S.exVer = b.dataset.v; vExamenes(); });
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.exMios = b.dataset.m === '1'; vExamenes(); });
   if ($('#eNew')) $('#eNew').onclick = () => nuevaLista();
+  if ($('#ePx')) $('#ePx').onclick = () => vProxExamenes();
   if (ver === 'stats' && !esProfesor()) return estadisticasExamen();
   const muestra = esProfesor() ? prox : (ver === 'proximos' ? prox : hechos);
   $('#eCuerpo').innerHTML = muestra.length ? muestra.map(tarjetaExamen).join('') : `<div class="empty">${ver === 'hechos' ? 'Aún no hay exámenes hechos.' : 'No hay exámenes citados. Se preparan en «Listas de examen».'}</div>`;
@@ -3034,6 +3127,8 @@ async function fichaExamen(id) {
     <div class="lhead"><button class="back" id="xBack">‹ ${prep ? 'Listas de examen' : 'Exámenes'}</button>
       <span style="display:flex;gap:8px;flex-wrap:wrap">${ofi ? '<button class="btn sm ghost" id="xImp">🖨 Imprimir lista</button>' : ''}
       ${ofi && e.estado === 'preparando' ? '<button class="btn sm ghost" id="xEnv">📤 Marcar enviada a la DGT</button>' : ''}
+      ${ofi && al.length ? '<button class="btn sm ghost" id="xHrs">🕘 Horas</button>' : ''}
+      ${ofi && prep ? `<button class="btn sm ghost" id="xPub">${e.publicado ? '🙈 Ocultar a profesores' : '📢 Publicar provisional'}</button>` : ''}
       ${ofi && prep ? '<button class="btn sm" id="xCit">📅 Poner citación</button>' : ''}</span></div>
     <div class="fhead"><div class="fav" style="font-size:14px">${PRUEBAS[e.prueba].slice(0, 3)}</div><div><h2>${PRUEBAS[e.prueba]} · ${esc(codPer(e.permiso_id))}</h2>
       <div class="pills"><span class="pill es">${ESTADOS_EX[e.estado]}</span>${e.fecha ? `<span class="pill">${fmtL(e.fecha)}${e.hora ? ' · ' + hhmm(e.hora) : ''}</span>` : ''}${e.lugar ? `<span class="pill">${esc(e.lugar)}</span>` : ''}</div></div></div>
@@ -3071,6 +3166,14 @@ async function fichaExamen(id) {
   };
   if ($('#xEnv')) $('#xEnv').onclick = async () => { await sb.from('examenes').update({ estado: 'enviada' }).eq('id', e.id); toast('Lista enviada'); fichaExamen(e.id); };
   if ($('#xCit')) $('#xCit').onclick = () => citar(e, al);
+  if ($('#xHrs')) $('#xHrs').onclick = () => horasAlumnosExamen(e, al);
+  if ($('#xPub')) $('#xPub').onclick = async () => {
+    if (!e.publicado && !$('#xFec').value) return toast('Pon primero la fecha prevista y guarda');
+    const { error } = await sb.from('examenes').update({ publicado: !e.publicado }).eq('id', e.id);
+    if (error) return toast('Error: ' + error.message + (error.message.includes('publicado') ? ' · ¿Has instalado el SQL 27?' : ''));
+    if (!e.publicado && e.fecha) await sb.rpc('avisar_examen', { p_fecha: e.fecha, p_texto: `Lista provisional del examen del ${fmtL(e.fecha)}: ${PRUEBAS[e.prueba]} ${codPer(e.permiso_id)} (${al.length} alumnos).` });
+    toast(e.publicado ? 'Oculto a los profesores' : 'Publicado: los profesores ya lo ven'); fichaExamen(e.id);
+  };
   if ($('#xImp')) $('#xImp').onclick = () => imprimirLista(e, al);
   if ($('#xAdd')) $('#xAdd').onclick = () => anadirAlumnoExamen(e);
   if ($('#xDel')) $('#xDel').onclick = () => confirmar('¿Borrar este examen?', 'Se borra la lista y sus resultados. Las clases de examen ya creadas no se borran.', async () => {
@@ -3096,7 +3199,8 @@ function citar(e, al) {
     const { error } = await sb.from('examenes').update(d).eq('id', e.id);
     if (error) return toast('Error: ' + error.message);
     await clasesDeExamen({ ...e, ...d }, al);
-    cerrar(); toast('Citados'); S.sub = 1; fichaExamen(e.id);
+    sb.rpc('avisar_examen', { p_fecha: d.fecha, p_texto: `Lista definitiva del examen del ${fmtL(d.fecha)}: ${PRUEBAS[e.prueba]} ${codPer(e.permiso_id)}, citación ${hhmm(d.hora)}${d.lugar ? ' en ' + d.lugar : ''}. Revisa horarios y recogidas en «Próximos exámenes».` }).then(() => {});
+    cerrar(); toast('Citados · profesores avisados'); S.sub = 1; fichaExamen(e.id);
   };
 }
 // Clase de examen (tipo «examen») para el cobro y el recuento del profesor
@@ -3992,6 +4096,8 @@ async function cargarCruce() {
     sb.from('curso_alumnos').select('alumno_id, estado, curso_id, cursos(tipo, estado)').eq('estado', 'inscrito'),
     sb.from('canjes').select('alumno_id, estado, pais').not('estado', 'in', '(terminado,anulado)')
   ]);
+  sb.from('cursos').select('tipo').then(({ data }) => { const h = (data || []).some(x => famCurso(x.tipo) === 'cursos'); if (h !== !!S.hayOtrosCursos) { S.hayOtrosCursos = h; if (!document.querySelector('.ov') && !S.ficha && !S.curso && !S.practica && !S.examen && !S.canje) ir(S.sec, S.sub, true); } });
+  contarRenovaciones();
   S.cruce = { teo: m.data || [], pra: p.data || [], cur: (c.data || []).filter(x => x.cursos && ['abierto', 'en_curso'].includes(x.cursos.estado)), can: k.data || [] };
 }
 function pillsCruce(alId, omitir = '') {
@@ -4049,7 +4155,7 @@ async function cruceFicha(al) {
     ${cur.map(x => `<div class="mrow click" data-gc="${x.curso_id}"><div><b>🎓 ${esc(x.cursos.nombre)}</b><div class="pills"><span class="pill ${x.estado === 'apto' ? 'ok' : x.estado === 'no_apto' || x.estado === 'baja' ? 'no' : 'ad'}">${EST_INSC[x.estado]}</span>${x.cursos.fecha_inicio ? `<span class="pill">${fmt(x.cursos.fecha_inicio)}</span>` : ''}</div></div><span class="chev">›</span></div>`).join('')}
     ${can.map(x => `<div class="mrow click" data-gk="${x.id}"><div><b>🌍 Canje · ${esc(x.pais)}</b><div class="pills"><span class="pill ${x.estado === 'terminado' ? 'ok' : x.estado === 'anulado' ? 'no' : 'ad'}">${EST_CANJE[x.estado]}</span><span class="pill">${fmt(x.fecha_alta)}</span></div></div><span class="chev">›</span></div>`).join('')}`
     : '<div class="sub">No está en ningún curso ni canje.</div>';
-  document.querySelectorAll('[data-gc]').forEach(r => r.onclick = () => { ir('cursos', 0); S.curso = r.dataset.gc; render(); });
+  document.querySelectorAll('[data-gc]').forEach(r => r.onclick = () => { ir(famCurso(cur.find(x => x.curso_id === r.dataset.gc)?.cursos?.tipo), 0); S.curso = r.dataset.gc; render(); });
   document.querySelectorAll('[data-gk]').forEach(r => r.onclick = () => { ir('canjes', 0); S.canje = r.dataset.gk; render(); });
   $('#fCur').onclick = () => elegirCurso(al);
   $('#fCan').onclick = () => nuevoCanje(al);
@@ -4199,10 +4305,9 @@ async function vCalendario() {
   };
   document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => colocarDia(prof, b.dataset.col, calM));
   if (mio) document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => editarDiaCal(prof, b.dataset.cd, calM, pend, trabSet));
-  $('#caPdf').onclick = () => abrirDoc(`Calendario laboral ${anio} · ${prof.nombre}`, `<style>.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cm b{display:block;margin-bottom:4px;font-size:13px}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cg span,.cg button{font-size:10px;text-align:center;padding:3px 0;border:0;border-radius:4px;background:none;color:#0F1C24;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cg .ch{color:#56656F;font-weight:700}.cg .fin{background:#E3E8EC}.cg i{display:none}.leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;margin:10px 0}.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.leyenda .pt{display:none}@page{size:A4 landscape;margin:12mm}</style>
+  $('#caPdf').onclick = () => abrirDoc(`Calendario laboral ${anio} · ${prof.nombre}`, `<style>.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}.cm b{display:block;margin-bottom:5px;font-size:15px}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cg span,.cg button{font-size:12px;text-align:center;padding:3.5px 0;border:0;border-radius:4px;background:none;color:#0F1C24;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cg .ch{color:#56656F;font-weight:700}.cg .fin{background:#E3E8EC}.cg i{display:none}.leyenda{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;margin:12px 0 14px}.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.leyenda .pt,.leyenda span:has(.pt){display:none}h1{margin:0 0 4px;font-size:24px}@page{size:A4 landscape;margin:12mm}</style>
     <h1>Calendario laboral ${anio}</h1><div class="sub">${esc(prof.nombre)} · ${esc(S.centro)} · ${lab} días laborables · ${festivos} festivos · ${vacUsadas} días de vacaciones</div>
-    ${document.querySelector('.leyenda').outerHTML}${document.querySelector('.cgrid').outerHTML}
-    <div class="tabla" style="margin-top:12px"><table><tr><th>Fecha</th><th>Tipo</th><th>Nota</th></tr>${d.cal.sort((a, b) => a.fecha.localeCompare(b.fecha)).map(c => `<tr><td>${fmtL(c.fecha)}</td><td>${TIPOS_CAL[c.tipo].n}</td><td>${esc(c.nombre || '')}${c.compensa ? ' (por el ' + fmt(c.compensa) + ')' : ''}</td></tr>`).join('')}</table></div>`);
+    ${document.querySelector('.leyenda').outerHTML}${document.querySelector('.cgrid').outerHTML}`);
 }
 function editarDiaCal(prof, fecha, calM, pend, trabSet) {
   const c = calM[fecha]; const libres = pend.filter(p => !p.colocado);
@@ -4708,21 +4813,29 @@ async function teoricaEstadisticas() {
 
 /* ===================== CURSOS ===================== */
 const DEF_CURSOS = ['CAP inicial', 'CAP continua', 'Mercancías peligrosas (ADR)', 'Otros'];
+// Familias de cursos: cada una tiene su apartado en el menú
+const famCurso = t => /cap/i.test(t || '') ? 'cap' : /peligros|adr|mmpp/i.test(t || '') ? 'mmpp' : 'cursos';
+const famActual = () => ['cap', 'mmpp', 'cursos'].includes(S.sec) ? S.sec : null;
+const tiposFam = () => { const f = famActual(); return f ? tiposCurso().filter(t => famCurso(t) === f) : tiposCurso(); };
+const enFam = tipo => { const f = famActual(); return !f || famCurso(tipo) === f; };
 const tiposCurso = () => Array.isArray(S.centroDatos?.tipos_curso) && S.centroDatos.tipos_curso.length ? S.centroDatos.tipos_curso : DEF_CURSOS;
 const EST_CURSO = { abierto: 'Abierto', en_curso: 'En curso', terminado: 'Terminado', anulado: 'Anulado' };
 const EST_INSC = { inscrito: 'Inscrito', apto: 'Apto', no_apto: 'No apto', baja: 'Baja' };
 async function vCursos() {
-  cabecera('Cursos', 'CAP, mercancías peligrosas y otros', subTabs(SECS.find(s => s.id === 'cursos').sub, S.sub));
+  const TIT = { cap: ['CAP', 'Cualificación inicial y formación continua'], mmpp: ['Mercancías peligrosas', 'Cursos ADR'], cursos: ['Otros cursos', ''] }[S.sec];
+  if (S.curTipo && !tiposFam().includes(S.curTipo)) S.curTipo = '';
+  cabecera(TIT[0], TIT[1], subTabs(SECS.find(s => s.id === S.sec).sub, S.sub));
   if (S.curso) return fichaCurso(S.curso);
   if (S.sub === 1) return cursosAlumnos();
   if (S.sub === 2) return cursosEstadisticas();
+  if (S.sub === 3 && ['cap', 'mmpp'].includes(S.sec)) return vRenovaciones();
   return listaCursos();
 }
 async function listaCursos() {
   $('#view').innerHTML = '<div class="empty">Cargando cursos…</div>';
   const { data } = await sb.from('cursos').select('*, curso_alumnos(id, estado)').order('fecha_inicio', { ascending: false });
   const t = S.curTipo || '';
-  const cs = (data || []).filter(c => (!t || c.tipo === t) && (S.seccionSel === 'todas' || !c.seccion_id || c.seccion_id === S.seccionSel));
+  const cs = (data || []).filter(c => enFam(c.tipo) && (!t || c.tipo === t) && (S.seccionSel === 'todas' || !c.seccion_id || c.seccion_id === S.seccionSel));
   const vivos = cs.filter(c => ['abierto', 'en_curso'].includes(c.estado)).sort((a, b) => (a.fecha_inicio || '9').localeCompare(b.fecha_inicio || '9'));
   const viejos = cs.filter(c => !['abierto', 'en_curso'].includes(c.estado));
   const tarj = c => { const ins = (c.curso_alumnos || []).filter(x => x.estado !== 'baja').length; return `
@@ -4730,17 +4843,19 @@ async function listaCursos() {
       <div class="cinfo"><div class="cname">${esc(c.nombre)}</div><div class="pills"><span class="pill ${c.estado === 'en_curso' ? 'ok' : c.estado === 'abierto' ? 'ad' : c.estado === 'anulado' ? 'no' : ''}">${EST_CURSO[c.estado]}</span>
       <span class="pill">${esc(c.tipo)}</span><span class="pill ${c.plazas && ins >= c.plazas ? 'no' : ''}">${ins}${c.plazas ? '/' + c.plazas : ''} alumnos</span>
       ${c.horario ? `<span class="pill">${esc(c.horario)}</span>` : ''}${c.seccion_id ? `<span class="pill">${esc(nombreSec(c.seccion_id))}</span>` : ''}${c.profesor_id ? `<span class="pill">${esc(nomProf(c.profesor_id))}</span>` : ''}</div></div><span class="chev">›</span></div>`; };
-  $('#view').innerHTML = `<div class="lhead"><div class="vtog" style="margin:0"><button data-ct="" class="${!t ? 'on' : ''}">Todos</button>${tiposCurso().map(x => `<button data-ct="${esc(x)}" class="${t === x ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
+  $('#view').innerHTML = `<div class="lhead">${tiposFam().length > 1 ? '' : '<span></span>'}<div class="vtog" style="margin:0;${tiposFam().length > 1 ? '' : 'display:none'}"><button data-ct="" class="${!t ? 'on' : ''}">Todos</button>${tiposFam().map(x => `<button data-ct="${esc(x)}" class="${t === x ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
       <span style="display:flex;gap:6px"><button class="btn sm ghost" id="cuIns">+ Matricular</button><button class="btn sm" id="cuNew">+ Crear curso</button></span></div>
+    ${S.renovPend?.[famActual()] ? `<div class="aviso" style="margin-bottom:12px;cursor:pointer" id="cuRen"><div class="tri">!</div><div style="flex:1"><b>${S.renovPend[famActual()]} alumno${S.renovPend[famActual()] > 1 ? 's pueden' : ' puede'} renovar</b> y aún no se les ha avisado. Pulsa para verlos.</div></div>` : ''}
     <div class="fsub">Abiertos y en curso</div><div class="lista2">${vivos.map(tarj).join('') || '<div class="empty">No hay cursos abiertos. Crea uno con «+ Crear curso».</div>'}</div>
     ${viejos.length ? `<div class="fsub" style="margin-top:14px">Terminados</div><div class="lista2">${viejos.slice(0, 40).map(tarj).join('')}</div>` : ''}`;
   document.querySelectorAll('[data-ct]').forEach(b => b.onclick = () => { S.curTipo = b.dataset.ct; listaCursos(); });
   document.querySelectorAll('[data-cu]').forEach(c => c.onclick = () => { S.curso = c.dataset.cu; render(); });
   $('#cuNew').onclick = () => formCurso();
+  if ($('#cuRen')) $('#cuRen').onclick = () => { S.renF = 'ya'; ir(S.sec, 3); };
   $('#cuIns').onclick = () => elegirAlumno('Matricular en un curso', al => elegirCurso(al));
 }
 function formCurso(c) {
-  const x = c || { tipo: S.curTipo || tiposCurso()[0], nombre: '', seccion_id: S.seccionSel !== 'todas' ? S.seccionSel : S.perfil.seccion_defecto_id, profesor_id: null, fecha_inicio: '', fecha_fin: '', horario: '', plazas: '', precio: '', notas: '' };
+  const x = c || { tipo: S.curTipo || tiposFam()[0] || tiposCurso()[0], nombre: '', seccion_id: S.seccionSel !== 'todas' ? S.seccionSel : S.perfil.seccion_defecto_id, profesor_id: null, fecha_inicio: '', fecha_fin: '', horario: '', plazas: '', precio: '', notas: '' };
   const tipos = tiposCurso().includes(x.tipo) ? tiposCurso() : [...tiposCurso(), x.tipo];
   abrir(`<h3>${c ? 'Editar curso' : 'Crear curso'}</h3>
     <div class="row2"><div><label>Tipo</label><select id="fcT">${tipos.map(t => `<option ${t === x.tipo ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
@@ -4787,7 +4902,7 @@ function inscribir(c, al) {
     if ($('#inCar').checked && +$('#inPr').value) await sb.from('cargos').insert({ centro_id: S.perfil.centro_id, alumno_id: al.id, origen: 'manual', concepto: c.nombre, cantidad: 1,
       precio: r2(+$('#inPr').value), iva: +$('#inIva').value || 0, importe: r2(+$('#inPr').value), fecha: hoyISO() });
     cerrar(); toast('Matriculado en el curso'); await cargarCruce();
-    if (S.sec === 'cursos') { S.curso = c.id; render(); } else if (S.ficha) fichaAlumno(al.id);
+    if (famActual()) { S.curso = c.id; render(); } else if (S.ficha) fichaAlumno(al.id);
   };
 }
 async function fichaCurso(id) {
@@ -4862,9 +4977,9 @@ async function cursosAlumnos() {
   const { data } = await sb.from('curso_alumnos').select('*, cursos(nombre, tipo, estado, fecha_inicio), alumnos(id, nombre, apellidos, dni, foto, seccion_id)').order('created_at', { ascending: false });
   await cargarCruce();
   const t = S.curTipo || '', q = (S.curQ || '').toLowerCase();
-  const ls = (data || []).filter(x => x.cursos && x.alumnos && filtroSec(x.alumnos) && (!t || x.cursos.tipo === t) && (!q || `${x.alumnos.nombre} ${x.alumnos.apellidos} ${x.alumnos.dni}`.toLowerCase().includes(q)));
+  const ls = (data || []).filter(x => x.cursos && x.alumnos && enFam(x.cursos.tipo) && filtroSec(x.alumnos) && (!t || x.cursos.tipo === t) && (!q || `${x.alumnos.nombre} ${x.alumnos.apellidos} ${x.alumnos.dni}`.toLowerCase().includes(q)));
   $('#view').innerHTML = `<div class="search">${I.lupa}<input id="caQ" placeholder="Buscar alumno" value="${esc(S.curQ || '')}"></div>
-    <div class="vtog"><button data-ct="" class="${!t ? 'on' : ''}">Todos</button>${tiposCurso().map(x => `<button data-ct="${esc(x)}" class="${t === x ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
+    <div class="vtog" style="${tiposFam().length > 1 ? '' : 'display:none'}"><button data-ct="" class="${!t ? 'on' : ''}">Todos</button>${tiposFam().map(x => `<button data-ct="${esc(x)}" class="${t === x ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
     <div class="lista2">${ls.map(x => `<div class="card click" data-gc="${x.curso_id}">${avatar(x.alumnos, 'pos', 'background:#2F7D4F')}<div class="cinfo"><div class="cname">${esc(x.alumnos.nombre)} ${esc(x.alumnos.apellidos || '')}</div>
       <div class="pills"><span class="pill">${esc(x.cursos.nombre)}</span><span class="pill ${x.estado === 'apto' ? 'ok' : x.estado === 'inscrito' ? 'ad' : 'no'}">${EST_INSC[x.estado]}</span>${pillsCruce(x.alumno_id, 'cursos')}</div></div><span class="chev">›</span></div>`).join('') || '<div class="empty">No hay alumnos en cursos.</div>'}</div>`;
   const inp = $('#caQ'); inp.oninput = e => { S.curQ = e.target.value; const p = e.target.selectionStart; cursosAlumnos().then(() => { const n = $('#caQ'); n.focus(); n.setSelectionRange(p, p); }); };
@@ -4874,11 +4989,11 @@ async function cursosAlumnos() {
 async function cursosEstadisticas() {
   $('#view').innerHTML = '<div class="empty">Calculando…</div>';
   const [c, i] = await Promise.all([sb.from('cursos').select('id, tipo, estado, fecha_inicio'), sb.from('curso_alumnos').select('curso_id, estado, created_at')]);
-  const cs = (c.data || []).filter(x => x.estado !== 'anulado'), is = i.data || [];
+  const cs = (c.data || []).filter(x => x.estado !== 'anulado' && enFam(x.tipo)), is = (i.data || []).filter(x => cs.some(y => y.id === x.curso_id));
   const tipo = id => cs.find(x => x.id === id)?.tipo;
-  const porTipo = tiposCurso().map(t => [t, is.filter(x => tipo(x.curso_id) === t && x.estado !== 'baja').length]).filter(x => x[1]);
-  const curTipo = tiposCurso().map(t => [t, cs.filter(x => x.tipo === t).length]).filter(x => x[1]);
-  const aptos = tiposCurso().map(t => { const f = is.filter(x => tipo(x.curso_id) === t && ['apto', 'no_apto'].includes(x.estado)); const ok = f.filter(x => x.estado === 'apto').length; return [t, f.length ? ok / f.length * 100 : 0, f.length ? Math.round(ok / f.length * 100) + ' %' : '—']; }).filter(x => x[2] !== '—');
+  const porTipo = tiposFam().map(t => [t, is.filter(x => tipo(x.curso_id) === t && x.estado !== 'baja').length]).filter(x => x[1]);
+  const curTipo = tiposFam().map(t => [t, cs.filter(x => x.tipo === t).length]).filter(x => x[1]);
+  const aptos = tiposFam().map(t => { const f = is.filter(x => tipo(x.curso_id) === t && ['apto', 'no_apto'].includes(x.estado)); const ok = f.filter(x => x.estado === 'apto').length; return [t, f.length ? ok / f.length * 100 : 0, f.length ? Math.round(ok / f.length * 100) + ' %' : '—']; }).filter(x => x[2] !== '—');
   const desde = new Date(); desde.setMonth(desde.getMonth() - 11); desde.setDate(1);
   const meses = []; for (let k = 0; k < 12; k++) { const d = new Date(desde); d.setMonth(desde.getMonth() + k); meses.push(d.toISOString().slice(0, 7)); }
   const porMes = meses.map(m => [new Date(m + '-15').toLocaleDateString('es-ES', { month: 'short', year: '2-digit' }), is.filter(x => x.created_at.slice(0, 7) === m).length]);
@@ -5186,7 +5301,8 @@ async function ajCanjes() {
 function vAgendaSec() { cabecera('Agenda', 'Teléfonos de la autoescuela', ''); return vAgenda(); }
 
 /* ===================== GASTOS, PROVEEDORES Y GASTOS FIJOS (oficina) ===================== */
-const DEF_CAT_GASTO = ['Combustible', 'Taller y mantenimiento', 'Seguros', 'ITV', 'Alquiler', 'Luz, agua y gas', 'Teléfono e internet', 'Gestoría y asesoría', 'Tasas DGT', 'Material y libros', 'Publicidad', 'Nóminas y seguridad social', 'Impuestos', 'Banco y comisiones', 'Otros'];
+// Gastos del día a día de la autoescuela. Nóminas, impuestos y banco los lleva la gestoría.
+const DEF_CAT_GASTO = ["Combustible", "Taller y mantenimiento", "Neumáticos", "Seguros", "ITV", "Lavado, parking y peajes", "Alquiler", "Luz, agua y gas", "Limpieza", "Teléfono e internet", "Programas y suscripciones", "Oficina y papelería", "Material y libros", "Tasas DGT", "Publicidad", "Gestoría y asesoría", "Otros"];
 const catsGasto = () => Array.isArray(S.centroDatos?.gastos_categorias) && S.centroDatos.gastos_categorias.length ? S.centroDatos.gastos_categorias : DEF_CAT_GASTO;
 const FORMAS_PAGO = ['Transferencia', 'Domiciliación', 'Tarjeta', 'Efectivo', 'Bizum'];
 const mesTxt = m => { const t = new Date(m + '-15').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }); return t[0].toUpperCase() + t.slice(1); };
@@ -6018,6 +6134,445 @@ function ajDGT() {
   };
 }
 
+// ===================== PRÓXIMOS EXÁMENES (profesores y oficina) =====================
+const fLarga = f => new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+const LUGARES_REC = ['Ólvega (autoescuela)', 'Ágreda (autoescuela)', 'Tarazona', 'Directo al examen'];
+async function datosProxExamenes(desde, hasta) {
+  let q = sb.from('examenes').select('*, examen_alumnos(id, alumno_id, hora, resultado, alumnos(nombre, apellidos, telefono))').gte('fecha', desde).order('fecha').order('hora');
+  if (hasta) q = q.lte('fecha', hasta);
+  let r = sb.from('examen_recogidas').select('*').gte('fecha', desde).order('fecha').order('hora');
+  if (hasta) r = r.lte('fecha', hasta);
+  const [{ data: ex }, { data: rec, error: er }, { data: nom }] = await Promise.all([q, r, sb.rpc('alumnos_proximos_examenes')]);
+  const N = {};
+  (ex || []).forEach(e => (e.examen_alumnos || []).forEach(a => { if (a.alumnos) N[a.alumno_id] = { alumno_id: a.alumno_id, ...a.alumnos }; }));
+  (nom || []).forEach(a => N[a.alumno_id] = { ...N[a.alumno_id], ...a, telefono: a.telefono || N[a.alumno_id]?.telefono });
+  const exs = (ex || []).filter(e => e.fecha && e.fecha >= desde && (!hasta || e.fecha <= hasta) && (e.publicado || ['citada', 'hecha'].includes(e.estado)));
+  const dias = {};
+  exs.forEach(e => (dias[e.fecha] = dias[e.fecha] || { ex: [], rec: [] }).ex.push(e));
+  (rec || []).filter(x => x.fecha >= desde && (!hasta || x.fecha <= hasta)).forEach(x => (dias[x.fecha] = dias[x.fecha] || { ex: [], rec: [] }).rec.push(x));
+  return { dias, N, faltaSQL: !!er };
+}
+const nomAl = (N, id, corto) => { const a = N[id]; if (!a) return 'Alumno'; return corto ? `${a.nombre} ${(a.apellidos || '').split(' ')[0]}`.trim() : `${a.nombre} ${a.apellidos || ''}`.trim(); };
+const esDefinitiva = e => ['citada', 'hecha'].includes(e.estado);
+function porHoras(e) {
+  const g = {};
+  (e.examen_alumnos || []).forEach(a => { const h = hhmm(a.hora || e.hora) || 'Sin hora'; (g[h] = g[h] || []).push(a.alumno_id); });
+  return Object.entries(g).sort(([a], [b]) => a.localeCompare(b));
+}
+function bloqueExamenDia(e, N, yo, ofi) {
+  const def = esDefinitiva(e), al = e.examen_alumnos || [], mio = e.profesor_id && e.profesor_id === yo;
+  const sal = e.salida ? hhmm(e.salida) : (e.tipo === 'practico' ? salidaPropuesta(e) : null);
+  return `<div class="pxe ${mio ? 'mio' : ''}" ${ofi ? `data-pxe="${e.id}"` : ''}>
+    <div class="pxh"><b>${PRUEBAS[e.prueba]} · ${esc(codPer(e.permiso_id))}</b>${e.lugar ? `<span class="sub"> · ${esc(e.lugar)}</span>` : ''}
+      <span class="pill ${def ? 'ok' : 'pv'}">${def ? 'Lista definitiva' : 'Lista provisional'}</span></div>
+    <div class="pills" style="margin:6px 0">${e.profesor_id ? `<span class="pill" style="border-left:3px solid ${colProf(e.profesor_id)}">Lleva: ${esc(nomProf(e.profesor_id))}${mio ? ' (tú)' : ''}</span>` : ''}
+      ${def && e.hora ? `<span class="pill">Citación ${hhmm(e.hora)}</span>` : ''}${def && sal ? `<span class="pill ad">Salida ${sal}</span>` : ''}${e.examinador ? `<span class="pill">Examinador: ${esc(e.examinador)}</span>` : ''}</div>
+    ${!al.length ? '<div class="sub">Lista de alumnos pendiente.</div>'
+      : def ? porHoras(e).map(([h, ids]) => `<div class="pxr"><span class="pxt">${h}</span><span>${ids.map(id => esc(nomAl(N, id))).join(', ')}</span></div>`).join('')
+      : `<div class="pxr"><span class="pxt">${al.length}</span><span>${al.map(a => esc(nomAl(N, a.alumno_id))).join(', ')}</span></div>`}
+  </div>`;
+}
+function bloqueRecogidas(rec, N, yo, ofi) {
+  if (!rec.length) return ofi ? '<div class="sub">Sin recogidas todavía.</div>' : '';
+  return rec.map(r => `<div class="pxr rec ${r.profesor_id && r.profesor_id === yo ? 'mio' : ''}" ${ofi ? `data-prc="${r.id}"` : ''}>
+    <span class="pxt">${hhmm(r.hora) || '—'}</span>
+    <span><b>${esc(r.lugar)}</b>${r.profesor_id ? ` · recoge ${esc(nomProf(r.profesor_id))}${r.profesor_id === yo ? ' (tú)' : ''}` : ' · <i>sin asignar</i>'}
+      <br><span class="sub">${(r.alumnos || []).map(id => { const a = N[id]; return esc(nomAl(N, id)) + (a?.telefono && (ofi || r.profesor_id === yo) ? ` <a href="tel:${esc(a.telefono)}" onclick="event.stopPropagation()">📞</a>` : ''); }).join(', ') || 'Sin alumnos'}${r.notas ? ' · ' + esc(r.notas) : ''}</span></span></div>`).join('');
+}
+async function vProxExamenes() {
+  const ofi = !esProfesor(), yo = miProfesor()?.id;
+  $('#view').innerHTML = '<div class="empty">Cargando próximos exámenes…</div>';
+  const { dias, N, faltaSQL } = await datosProxExamenes(hoyISO());
+  const S_SOLO = S.pxSolo ?? false;
+  const fechas = Object.keys(dias).sort().filter(f => !S_SOLO || dias[f].ex.some(e => e.profesor_id === yo) || dias[f].rec.some(r => r.profesor_id === yo));
+  $('#view').innerHTML = `
+    ${faltaSQL ? '<div class="aviso" style="margin-bottom:12px;background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Falta instalar el SQL 27 (próximos exámenes).</div></div>' : ''}
+    <div class="lhead">${!ofi ? `<div class="vtog" style="margin:0"><button class="${S_SOLO ? '' : 'on'}" data-px="0">Todos</button><button class="${S_SOLO ? 'on' : ''}" data-px="1">Solo lo mío</button></div>` : '<div class="sub">Lo que ven los profesores. Pulsa un examen para editarlo.</div>'}
+      ${ofi ? '<button class="btn sm ghost" id="pxVolver">‹ Exámenes</button>' : ''}</div>
+    ${fechas.length ? fechas.map(f => { const d = dias[f]; return `<section class="card pxd">
+      <div class="pxdh"><div class="exf"><b>${new Date(f + 'T12:00:00').getDate()}</b><small>${new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { month: 'short' })}</small></div>
+        <div><h3 style="margin:0">${(s => s[0].toUpperCase() + s.slice(1))(fLarga(f))}</h3>
+        <div class="sub">${diasHasta(f) === 0 ? 'Hoy' : diasHasta(f) === 1 ? 'Mañana' : 'Dentro de ' + diasHasta(f) + ' días'}</div></div>
+        ${ofi ? `<span class="pxact"><button class="btn sm ghost" data-wa="${f}">${WA} Avisar alumnos</button><button class="btn sm ghost" data-av="${f}">🔔 Avisar profesores</button></span>` : ''}</div>
+      ${d.ex.map(e => bloqueExamenDia(e, N, yo, ofi)).join('')}
+      ${d.rec.length || ofi ? `<div class="pxsec"><span>🚗 Recogidas</span>${ofi ? `<button class="btn sm ghost" data-nrc="${f}">+ Recogida</button>` : ''}</div>${bloqueRecogidas(d.rec, N, yo, ofi)}` : ''}
+    </section>`; }).join('') : `<div class="empty">${S_SOLO ? 'No tienes exámenes ni recogidas próximas.' : 'No hay próximos exámenes publicados.'}${ofi ? '<br><small>Publica la lista provisional desde cada lista de examen.</small>' : ''}</div>`}`;
+  document.querySelectorAll('[data-px]').forEach(b => b.onclick = () => { S.pxSolo = b.dataset.px === '1'; vProxExamenes(); });
+  if ($('#pxVolver')) $('#pxVolver').onclick = () => { S.pxVer = false; render(); };
+  if (!ofi) return;
+  const todos = f => dias[f].ex.flatMap(e => (e.examen_alumnos || []).map(a => a.alumno_id));
+  document.querySelectorAll('[data-pxe]').forEach(c => c.onclick = () => { S.pxVer = false; S.examen = c.dataset.pxe; render(); });
+  document.querySelectorAll('[data-nrc]').forEach(b => b.onclick = () => formRecogida(null, b.dataset.nrc, todos(b.dataset.nrc), N, dias[b.dataset.nrc].rec));
+  document.querySelectorAll('[data-prc]').forEach(c => c.onclick = () => { const r = Object.values(dias).flatMap(d => d.rec).find(x => x.id === c.dataset.prc); formRecogida(r, r.fecha, todos(r.fecha), N, dias[r.fecha].rec); });
+  document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => avisarProfesoresExamen(b.dataset.av, dias[b.dataset.av]));
+  document.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => avisarAlumnosExamen(b.dataset.wa, dias[b.dataset.wa], N));
+}
+function formRecogida(r, fecha, ids, N, otras) {
+  const yaAsig = new Set(otras.filter(x => !r || x.id !== r.id).flatMap(x => x.alumnos || []));
+  const sel = new Set(r?.alumnos || []);
+  const unicos = [...new Set(ids)];
+  abrir(`<h3>${r ? 'Editar recogida' : 'Nueva recogida'}</h3><div class="sub">${fLarga(fecha)}</div>
+    <div class="row2"><div><label>Hora</label><input id="rcH" type="time" value="${hhmm(r?.hora)}"></div>
+      <div><label>Lugar</label><input id="rcL" list="lRec" value="${esc(r?.lugar || '')}" placeholder="Ej.: Ólvega (autoescuela)"><datalist id="lRec">${LUGARES_REC.map(l => `<option value="${l}">`).join('')}</datalist></div></div>
+    <label>Quién recoge</label><select id="rcP"><option value="">— Sin asignar —</option>${S.profesores.filter(p => p.activo).map(p => `<option value="${p.id}" ${p.id === r?.profesor_id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>
+    <label>Alumnos a recoger</label><div style="max-height:240px;overflow:auto;border:1px solid var(--line,#E5E7EB);border-radius:10px;padding:4px 10px">${unicos.map(id => `<label style="display:flex;gap:10px;align-items:center;text-transform:none;font-size:14px;font-weight:500;margin:0;padding:7px 0;border-bottom:1px solid var(--line,#EEF0F2)"><input type="checkbox" data-rca="${id}" ${sel.has(id) ? 'checked' : ''} style="width:auto">${esc(nomAl(N, id))}${yaAsig.has(id) && !sel.has(id) ? ' <small style="opacity:.6">(ya en otra)</small>' : ''}</label>`).join('') || '<div class="sub">No hay alumnos en los exámenes de ese día.</div>'}</div>
+    <label>Notas</label><input id="rcN" value="${esc(r?.notas || '')}" placeholder="Opcional: punto exacto, coche…">
+    <div class="btns">${r ? '<button class="btn ghost" id="rcDel" style="margin-right:auto;color:#B23B3B">Borrar</button>' : ''}<button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="rcOk">Guardar</button></div>`);
+    $('#rcOk').onclick = async () => {
+    const lugar = $('#rcL').value.trim(); if (!lugar) return toast('Pon el lugar de recogida');
+    const d = { fecha, hora: $('#rcH').value || null, lugar, profesor_id: $('#rcP').value || null, notas: $('#rcN').value.trim() || null,
+      alumnos: [...document.querySelectorAll('[data-rca]:checked')].map(i => i.dataset.rca) };
+    const { error } = r ? await sb.from('examen_recogidas').update(d).eq('id', r.id) : await sb.from('examen_recogidas').insert({ ...d, centro_id: S.perfil.centro_id });
+    if (error) return toast('Error: ' + error.message + (error.message.includes('examen_recogidas') ? ' · ¿Has instalado el SQL 27?' : ''));
+    cerrar(); toast('Recogida guardada'); vProxExamenes();
+  };
+  if ($('#rcDel')) $('#rcDel').onclick = () => confirmar('¿Borrar esta recogida?', '', async () => { await sb.from('examen_recogidas').delete().eq('id', r.id); cerrar(); toast('Borrada'); vProxExamenes(); });
+}
+function textoAvisoProf(f, d) {
+  const def = d.ex.every(esDefinitiva);
+  return `${def ? 'Lista definitiva' : 'Lista provisional'} del examen del ${fLarga(f)}: ${d.ex.map(e => PRUEBAS[e.prueba] + ' ' + codPer(e.permiso_id)).join(', ')}.${d.rec.length ? ' Revisa las recogidas.' : ''}`;
+}
+async function avisarProfesoresExamen(f, d, texto) {
+  const { data, error } = await sb.rpc('avisar_examen', { p_fecha: f, p_texto: texto || textoAvisoProf(f, d) });
+  if (error) return toast('No se pudo avisar: ' + error.message + (/avisar_examen/.test(error.message) ? ' · ¿SQL 27?' : ''));
+  toast(data ? `Avisados ${data} profesor${data === 1 ? '' : 'es'}` : 'No hay profesores asignados ese día');
+}
+function textoAlumnoExamen(f, d, id, N) {
+  const a = N[id]; const ex = d.ex.find(e => (e.examen_alumnos || []).some(x => x.alumno_id === id)); if (!ex) return '';
+  const ea = ex.examen_alumnos.find(x => x.alumno_id === id); const r = d.rec.find(x => (x.alumnos || []).includes(id));
+  const hora = hhmm(ea.hora || ex.hora);
+  return `Hola ${a?.nombre || ''}, te recordamos tu examen de ${PRUEBAS[ex.prueba].toLowerCase()} (${codPer(ex.permiso_id)}) el ${fLarga(f)}${hora ? ' a las ' + hora : ''}${ex.lugar ? ' en ' + ex.lugar : ''}.`
+    + (r ? (/directo/i.test(r.lugar) ? ' Vas directamente al examen.' : ` Te recogemos a las ${hhmm(r.hora) || '(hora por confirmar)'} en ${r.lugar}${r.profesor_id ? ' (' + nomProf(r.profesor_id) + ')' : ''}.`) : '')
+    + ' Trae el DNI. ¡Mucha suerte! — ' + (S.centroDatos?.nombre || 'La autoescuela');
+}
+function avisarAlumnosExamen(f, d, N) {
+  const ids = [...new Set(d.ex.filter(esDefinitiva).flatMap(e => (e.examen_alumnos || []).map(a => a.alumno_id)))];
+  abrir(`<h3>${WA} Avisar a los alumnos</h3><div class="sub">${fLarga(f)} · se abre WhatsApp con el mensaje preparado para cada alumno</div>
+    ${!ids.length ? '<div class="empty">Todavía no hay lista definitiva ese día.</div>' : ids.map(id => { const t = N[id]?.telefono; const txt = textoAlumnoExamen(f, d, id, N);
+      return `<div class="mrow" style="align-items:flex-start;gap:10px"><div style="flex:1"><b>${esc(nomAl(N, id))}</b><div class="sub" style="font-size:12.5px">${esc(txt)}</div></div>
+        ${t ? `<a class="btn sm" target="_blank" data-wad="${id}" href="https://wa.me/34${String(t).replace(/\D/g, '').slice(-9)}?text=${encodeURIComponent(txt)}">Enviar</a>` : '<span class="sub">Sin teléfono</span>'}</div>`; }).join('')}
+    <div class="btns"><button class="btn" onclick="cerrar()">Hecho</button></div>`);
+  document.querySelectorAll('[data-wad]').forEach(a => a.addEventListener('click', () => { a.textContent = '✓ Enviado'; a.classList.add('ghost'); }));
+}
+function horasAlumnosExamen(e, al) {
+  const nombre = a => a.alumnos ? a.alumnos.nombre + ' ' + (a.alumnos.apellidos || '') : 'Alumno';
+  abrir(`<h3>🕘 Horas del examen</h3><div class="sub">Pon la hora de cada alumno. Varios alumnos pueden tener la misma hora.</div>
+    <div class="row2" style="align-items:flex-end;margin-top:8px"><div><label>Poner esta hora a los marcados</label><input id="hxT" type="time" value="${hhmm(e.hora)}"></div><div><button class="btn ghost" id="hxAp">Aplicar</button></div></div>
+    <div style="margin-top:10px">${al.map(a => `<div class="mrow" style="gap:10px"><label style="display:flex;gap:8px;align-items:center;flex:1;text-transform:none;margin:0"><input type="checkbox" data-hxm="${a.id}" style="width:auto">${esc(nombre(a))}</label><input type="time" data-hx="${a.id}" value="${hhmm(a.hora || e.hora)}" style="width:120px"></div>`).join('')}</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="hxOk">Guardar horas</button></div>`);
+  $('#hxAp').onclick = () => { const v = $('#hxT').value; document.querySelectorAll('[data-hxm]:checked').forEach(c => { $(`[data-hx="${c.dataset.hxm}"]`).value = v; c.checked = false; }); };
+  $('#hxOk').onclick = async () => {
+    for (const a of al) { const v = $(`[data-hx="${a.id}"]`).value || null; if ((hhmm(a.hora) || null) !== v) { const { error } = await sb.from('examen_alumnos').update({ hora: v }).eq('id', a.id); if (error) return toast('Error: ' + error.message); a.hora = v; } }
+    if (e.estado === 'citada') await clasesDeExamen(e, al);
+    cerrar(); toast('Horas guardadas'); fichaExamen(e.id);
+  };
+}
+// Franja en el horario: exámenes y recogidas de ese día
+async function franjaExamenesDia(f) {
+  const { dias, N } = await datosProxExamenes(f, f).catch(() => ({ dias: {} }));
+  const d = dias[f]; const cu = $('#hCuerpo'); if (!d || !cu || S.hor?.fecha !== f) return;
+  const yo = miProfesor()?.id, ofi = !esProfesor();
+  const mios = d.ex.filter(e => ofi || e.profesor_id === yo), recs = d.rec.filter(r => ofi || r.profesor_id === yo);
+  if (!mios.length && !recs.length && !ofi) return;
+  const div = document.createElement('div'); div.className = 'pxfr';
+  div.innerHTML = `<b>🎓 Examen${d.ex.length > 1 ? 'es' : ''}:</b> ${d.ex.map(e => `${PRUEBAS[e.prueba]} ${esc(codPer(e.permiso_id))}${e.hora ? ' ' + hhmm(e.hora) : ''}${e.lugar ? ' · ' + esc(e.lugar) : ''}${e.profesor_id ? ' (' + esc(nomProf(e.profesor_id)) + ')' : ''}`).join(' · ')}
+    ${recs.length ? `<br><b>🚗 ${ofi ? 'Recogidas' : 'Recoges'}:</b> ${recs.map(r => `${hhmm(r.hora) || ''} ${esc(r.lugar)}${ofi && r.profesor_id ? ' (' + esc(nomProf(r.profesor_id)) + ')' : ''} → ${(r.alumnos || []).map(id => esc(nomAl(N, id, true))).join(', ')}`).join(' · ')}` : ''}`;
+  cu.parentNode.insertBefore(div, cu);
+}
+
+// ===================== RENOVACIONES CAP / MERCANCÍAS PELIGROSAS =====================
+const RENOV_NOM = { cap: 'CAP', mmpp: 'mercancías peligrosas' };
+const RENOV_DEF = 'Hola {nombre}, te escribimos de {autoescuela}. Tu {curso} caduca el {caduca} y ya puedes renovarlo. Estas son las fechas de nuestros próximos cursos:\n{fechas}\nSi quieres reservar plaza, contesta a este mensaje. ¡Un saludo!';
+const diasA = f => Math.round((new Date(f + 'T12:00:00') - new Date(hoyISO() + 'T12:00:00')) / 864e5);
+const renovPendiente = r => !r.descartado && diasA(r.caduca) <= 365 && diasA(r.caduca) >= -180 && (!r.recordado_at || (Date.now() - new Date(r.recordado_at)) / 864e5 > 60);
+async function contarRenovaciones() {
+  if (esProfesor()) return;
+  const { data, error } = await sb.from('renovaciones').select('familia, caduca, recordado_at, descartado').lte('caduca', addDias(hoyISO(), 365));
+  if (error) return;
+  S.renovPend = { cap: 0, mmpp: 0 }; (data || []).filter(renovPendiente).forEach(r => S.renovPend[r.familia]++);
+  marcarAvisos();
+}
+async function fechasProxCursos(fam) {
+  const { data } = await sb.from('cursos').select('tipo, nombre, fecha_inicio, fecha_fin, horario, seccion_id').eq('estado', 'abierto').gte('fecha_inicio', hoyISO()).order('fecha_inicio');
+  let cs = (data || []).filter(c => famCurso(c.tipo) === fam);
+  if (fam === 'cap' && cs.some(c => /continua/i.test(c.tipo))) cs = cs.filter(c => /continua/i.test(c.tipo));
+  return cs.slice(0, 4).map(c => `• ${c.tipo}: ${new Date(c.fecha_inicio + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}${c.horario ? ' (' + c.horario + ')' : ''}${S.secciones.length > 1 && c.seccion_id ? ' en ' + nombreSec(c.seccion_id) : ''}`).join('\n') || '• Fechas por confirmar: te avisamos en cuanto las tengamos.';
+}
+function textoRenov(r, fam, fechas) {
+  const t = S.centroDatos?.wa_texto_renov || RENOV_DEF;
+  return t.replace(/\{nombre\}/g, r.alumnos?.nombre || '').replace(/\{autoescuela\}/g, S.centroDatos?.nombre || S.centro || 'la autoescuela')
+    .replace(/\{curso\}/g, fam === 'cap' ? 'CAP' : 'certificado de mercancías peligrosas').replace(/\{caduca\}/g, fmtL(r.caduca)).replace(/\{fechas\}/g, fechas);
+}
+const urlWaTel = (tel, txt) => `https://wa.me/34${String(tel || '').replace(/\D/g, '').slice(-9)}?text=${encodeURIComponent(txt)}`;
+async function marcarRecordado(r) {
+  const veces = (r.veces || 0) + 1, at = new Date().toISOString();
+  await sb.from('renovaciones').update({ recordado_at: at, veces }).eq('id', r.id);
+  r.recordado_at = at; r.veces = veces; contarRenovaciones();
+}
+async function vRenovaciones() {
+  const fam = famActual();
+  $('#view').innerHTML = '<div class="empty">Cargando renovaciones…</div>';
+  const { data, error } = await sb.from('renovaciones').select('*, alumnos(id, nombre, apellidos, telefono, dni, foto, seccion_id)').eq('familia', fam).order('caduca');
+  if (error) return $('#view').innerHTML = `<div class="aviso" style="background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Falta instalar el SQL 29 (renovaciones).<br><small>${esc(error.message)}</small></div></div>`;
+  const rs = (data || []).filter(r => r.alumnos && filtroSec(r.alumnos));
+  const F = S.renF || 'ya';
+  const grupos = {
+    ya: rs.filter(r => !r.descartado && diasA(r.caduca) <= 365 && diasA(r.caduca) >= 0),
+    cad: rs.filter(r => !r.descartado && diasA(r.caduca) < 0),
+    prox: rs.filter(r => !r.descartado && diasA(r.caduca) > 365 && diasA(r.caduca) <= 730),
+    todos: rs };
+  const ls = grupos[F] || [];
+  const pend = [...grupos.ya, ...grupos.cad.filter(r => diasA(r.caduca) >= -180)].filter(renovPendiente);
+  const fila = r => { const d = diasA(r.caduca); return `<div class="card" data-rn="${r.id}">${avatar(r.alumnos, 'pos', 'background:#2F7D4F')}
+    <div class="cinfo"><div class="cname">${esc(r.alumnos.nombre)} ${esc(r.alumnos.apellidos || '')}</div>
+      <div class="pills"><span class="pill ${d < 0 ? 'no' : d <= 90 ? 'no' : d <= 365 ? 'ad' : ''}">${d < 0 ? 'Caducó el ' + fmt(r.caduca) : 'Caduca el ' + fmt(r.caduca) + ' · ' + (d === 0 ? 'hoy' : d + ' días')}</span>
+      ${r.recordado_at ? `<span class="pill ok">Recordado hace ${Math.max(0, Math.round((Date.now() - new Date(r.recordado_at)) / 864e5))} días${r.veces > 1 ? ' (' + r.veces + ' veces)' : ''}</span>` : d <= 365 && !r.descartado ? '<span class="pill pv">Sin avisar</span>' : ''}
+      ${r.descartado ? '<span class="pill">No renovará</span>' : ''}${r.notas ? `<span class="pill">${esc(r.notas)}</span>` : ''}</div></div>
+    <span style="display:flex;gap:6px;align-items:center">${r.alumnos.telefono && !r.descartado ? `<button class="btn sm" data-rw="${r.id}">${WA} Recordar</button>` : !r.alumnos.telefono ? '<span class="sub">Sin teléfono</span>' : ''}<button class="btn sm ghost" data-re="${r.id}">⋯</button></span></div>`; };
+  $('#view').innerHTML = `
+    <div class="nota" style="margin-bottom:12px">El ${fam === 'cap' ? 'CAP' : 'certificado de mercancías peligrosas'} caduca a los 5 años y se puede renovar durante el año anterior. Al poner a un alumno «Apto» en un curso se apunta aquí solo.</div>
+    <div class="lhead"><div class="vtog" style="margin:0;flex-wrap:wrap">${[['ya', 'Pueden renovar ya'], ['cad', 'Caducados'], ['prox', 'El año que viene'], ['todos', 'Todos']].map(([k, t]) => `<button data-rf="${k}" class="${F === k ? 'on' : ''}">${t} <small style="opacity:.6">${grupos[k].length}</small></button>`).join('')}</div>
+      <span style="display:flex;gap:6px;flex-wrap:wrap">${pend.length ? `<button class="btn sm" id="rnTodos">${WA} Recordar a ${pend.length} sin avisar</button>` : ''}<button class="btn sm ghost" id="rnTxt">✎ Texto</button><button class="btn sm ghost" id="rnAdd">+ Añadir</button></span></div>
+    <div class="lista2">${ls.map(fila).join('') || `<div class="empty">${F === 'ya' ? 'Nadie puede renovar todavía.' : 'No hay alumnos aquí.'}${F === 'ya' ? '<br><small>Con «+ Añadir» puedes apuntar a quien lo sacó en otro sitio o antes de usar la app.</small>' : ''}</div>`}</div>`;
+  document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { S.renF = b.dataset.rf; vRenovaciones(); });
+  const porId = id => rs.find(x => x.id === id);
+  document.querySelectorAll('[data-rw]').forEach(b => b.onclick = async () => { const r = porId(b.dataset.rw); recordarRenov([r], fam); });
+  document.querySelectorAll('[data-re]').forEach(b => b.onclick = () => formRenov(porId(b.dataset.re), fam));
+  if ($('#rnTodos')) $('#rnTodos').onclick = () => recordarRenov(pend.filter(r => r.alumnos.telefono), fam);
+  $('#rnAdd').onclick = () => elegirAlumno('Apuntar caducidad de ' + (fam === 'cap' ? 'CAP' : 'mercancías peligrosas'), al => formRenov(null, fam, al));
+  $('#rnTxt').onclick = textoRenovEditar;
+}
+async function recordarRenov(lista, fam) {
+  const fechas = await fechasProxCursos(fam);
+  const uno = lista.length === 1;
+  abrir(`<h3>${WA} Recordar la renovación</h3><div class="sub">Se abre WhatsApp con el mensaje preparado. ${uno ? 'Puedes cambiarlo antes de enviarlo.' : 'Pulsa «Enviar» en cada alumno.'}</div>
+    ${uno ? `<textarea id="rnM" rows="8" style="margin-top:10px">${esc(textoRenov(lista[0], fam, fechas))}</textarea>`
+      : `<div style="max-height:55vh;overflow:auto;margin-top:8px">${lista.map(r => `<div class="mrow" style="align-items:flex-start;gap:10px"><div style="flex:1"><b>${esc(r.alumnos.nombre)} ${esc(r.alumnos.apellidos || '')}</b><div class="sub" style="font-size:12px">Caduca el ${fmt(r.caduca)}</div></div>
+        <a class="btn sm" target="_blank" data-rs="${r.id}" href="${urlWaTel(r.alumnos.telefono, textoRenov(r, fam, fechas))}">Enviar</a></div>`).join('')}</div>`}
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">${uno ? 'Cancelar' : 'Hecho'}</button>${uno ? '<button class="btn" id="rnEnv">Abrir WhatsApp</button>' : ''}</div>`);
+  if (uno) $('#rnEnv').onclick = async () => { window.open(urlWaTel(lista[0].alumnos.telefono, $('#rnM').value), '_blank'); await marcarRecordado(lista[0]); cerrar(); toast('Marcado como recordado'); vRenovaciones(); };
+  document.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', async () => { a.textContent = '✓ Enviado'; a.classList.add('ghost'); await marcarRecordado(lista.find(r => r.id === a.dataset.rs)); }));
+  const obs = new MutationObserver(() => { if (!document.querySelector('[data-rs]') && !uno) { obs.disconnect(); if (S.sub === 3) vRenovaciones(); } });
+  if (!uno) obs.observe(document.body, { childList: true, subtree: true });
+}
+function formRenov(r, fam, al) {
+  const nombre = r ? `${r.alumnos.nombre} ${r.alumnos.apellidos || ''}` : `${al.nombre} ${al.apellidos || ''}`;
+  abrir(`<h3>${r ? 'Renovación' : 'Apuntar caducidad'}</h3><div class="sub">${esc(nombre)} · ${fam === 'cap' ? 'CAP' : 'Mercancías peligrosas'}</div>
+    <label>Fecha de caducidad</label><input id="rfC" type="date" value="${r?.caduca || ''}">
+    <label>Notas</label><input id="rfN" value="${esc(r?.notas || '')}" placeholder="Opcional: «llamar en marzo», «lo hará en enero»…">
+    ${r ? `<label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;margin-top:12px"><input type="checkbox" id="rfD" ${r.descartado ? 'checked' : ''} style="width:auto">No renovará con nosotros (no avisar más)</label>` : ''}
+    <div class="btns">${r ? '<button class="btn ghost" id="rfDel" style="margin-right:auto;color:#B23B3B">Quitar</button>' : ''}<button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="rfOk">Guardar</button></div>`);
+  $('#rfOk').onclick = async () => {
+    const caduca = $('#rfC').value; if (!caduca) return toast('Pon la fecha de caducidad');
+    const d = { caduca, notas: $('#rfN').value.trim() || null, ...(r ? { descartado: $('#rfD').checked } : {}) };
+    const { error } = r ? await sb.from('renovaciones').update(d).eq('id', r.id)
+      : await sb.from('renovaciones').upsert({ ...d, centro_id: S.perfil.centro_id, alumno_id: al.id, familia: fam }, { onConflict: 'alumno_id,familia' });
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); toast('Guardado'); contarRenovaciones(); vRenovaciones();
+  };
+  if ($('#rfDel')) $('#rfDel').onclick = () => confirmar('¿Quitar esta caducidad?', 'Dejará de salir en renovaciones.', async () => { await sb.from('renovaciones').delete().eq('id', r.id); cerrar(); contarRenovaciones(); vRenovaciones(); });
+}
+function textoRenovEditar() {
+  abrir(`<h3>✎ Texto del recordatorio</h3><div class="sub">Puedes usar {nombre}, {curso}, {caduca}, {fechas} y {autoescuela}. {fechas} pone solas las fechas de los próximos cursos abiertos.</div>
+    <textarea id="rtT" rows="9" style="margin-top:10px">${esc(S.centroDatos?.wa_texto_renov || RENOV_DEF)}</textarea>
+    <div class="btns"><button class="btn ghost" id="rtDef" style="margin-right:auto">Texto original</button><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="rtOk">Guardar</button></div>`);
+  $('#rtDef').onclick = () => $('#rtT').value = RENOV_DEF;
+  $('#rtOk').onclick = async () => {
+    const v = $('#rtT').value.trim(); const { error } = await sb.from('centros').update({ wa_texto_renov: v === RENOV_DEF ? null : v }).eq('id', S.perfil.centro_id);
+    if (error) return toast('Error: ' + error.message + (/wa_texto_renov/.test(error.message) ? ' · ¿SQL 29?' : ''));
+    if (S.centroDatos) S.centroDatos.wa_texto_renov = v === RENOV_DEF ? null : v; cerrar(); toast('Texto guardado');
+  };
+}
+
+// ===================== POST-IT =====================
+const PI_COL = { amarillo: ['#FFF3A3', '#E8D55A'], rosa: ['#FFD1DC', '#EBA3B5'], azul: ['#CDE8FF', '#93C3EC'], verde: ['#D3F5C8', '#9ED68A'], naranja: ['#FFDDB8', '#F0B172'] };
+const PI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg>';
+S.postits = []; S.piColor = 'amarillo';
+let PI_CANAL = null;
+async function cargarPostits() {
+  if (!S.perfil) return;
+  const { data, error } = await sb.from('postits').select('*').eq('hecho', false).eq('creado_por', S.perfil.id).order('created_at', { ascending: false });
+  if (error) { S.postitsError = error.message; return; }
+  S.postits = data || []; marcarPostits();
+  if (!PI_CANAL) PI_CANAL = sb.channel('postits').on('postgres_changes', { event: '*', schema: 'public', table: 'postits' }, () => cargarPostits().then(() => { if ($('#muro')) pintarMuro(); })).subscribe();
+}
+// Barra de post-it abajo, siempre a la vista mientras se trabaja
+const piMin = () => { try { const v = localStorage.getItem('ep_pi_min'); return v === null ? innerWidth < 900 : v === '1'; } catch (e) { return false; } };
+function pintarBarra() {
+  const bar = $('#piBar'); if (!bar || !S.perfil) return;
+  if (S.postitsError && !S.postits.length) { bar.style.display = 'none'; return; }
+  const min = piMin(), n = S.postits.length;
+  const bn = $('#bnav'); document.documentElement.style.setProperty('--bnh', (bn && getComputedStyle(bn).display !== 'none' ? bn.offsetHeight : 0) + 'px');
+  bar.style.display = ''; bar.className = min ? 'min' : '';
+  document.body.classList.toggle('conpi', !min);
+  if (min) {
+    bar.innerHTML = `<button class="pb-tab" id="pbAbrir">${PI_SVG}<b>Post-it</b>${n ? `<i>${n}</i>` : ''}<span>▴</span></button>`;
+    $('#pbAbrir').onclick = () => { try { localStorage.setItem('ep_pi_min', '0'); } catch (e) {} pintarBarra(); };
+    return;
+  }
+  bar.innerHTML = `<div class="pb-lado"><b>${PI_SVG} Post-it</b>
+      <div><button id="pbNew" title="Nuevo post-it">＋</button><button id="pbMuro" title="Ver todos en grande (Alt+P)">⤢</button>${'documentPictureInPicture' in window ? '<button id="pbPip" title="Post-it flotantes: siempre encima de otros programas">⧉</button>' : ''}<button id="pbMin" title="Esconder">▾</button></div></div>
+    <div class="pb-fila" id="pbFila">${S.postits.map((p, i) => { const [c, b] = PI_COL[p.color] || PI_COL.amarillo; return `<div class="pbn" data-pbn="${p.id}" style="background:${c};--r:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg" title="${esc(p.texto)}">
+        <div class="pbn-t">${esc(p.texto)}</div><div class="pbn-p"><span>${piHace(p.created_at)}</span><button data-pbok="${p.id}" title="Hecho, quitar">✓</button></div></div>`; }).join('')
+      || '<div class="pb-vacio">Sin post-it. Pulsa ＋ para pegar uno.</div>'}</div>`;
+  $('#pbMin').onclick = () => { try { localStorage.setItem('ep_pi_min', '1'); } catch (e) {} pintarBarra(); };
+  $('#pbMuro').onclick = abrirMuro;
+  $('#pbNew').onclick = nuevoEnBarra;
+  if ($('#pbPip')) $('#pbPip').onclick = abrirFlotante;
+  bar.querySelectorAll('[data-pbn]').forEach(el => el.onclick = e => { if (e.target.closest('button')) return; editarEnBarra(el); });
+  bar.querySelectorAll('[data-pbok]').forEach(b => b.onclick = async () => {
+    const el = b.closest('.pbn'); el.classList.add('fuera');
+    const { error } = await sb.from('postits').update({ hecho: true, hecho_at: new Date().toISOString(), hecho_por: S.perfil.id }).eq('id', b.dataset.pbok);
+    if (error) { el.classList.remove('fuera'); return toast('Error: ' + error.message); }
+    setTimeout(() => cargarPostits().then(() => { if ($('#muro')) pintarMuro(); }), 200);
+  });
+}
+function nuevoEnBarra() {
+  const fila = $('#pbFila'); if (!fila || fila.querySelector('.pbn.nuevo')) return fila?.querySelector('textarea')?.focus();
+  fila.querySelector('.pb-vacio')?.remove();
+  const ks = Object.keys(PI_COL); let col = S.piColor;
+  const d = document.createElement('div'); d.className = 'pbn nuevo'; d.style.background = PI_COL[col][0];
+  d.innerHTML = `<textarea maxlength="500" placeholder="Escribe y pulsa Enter…"></textarea><div class="pbn-p"><span></span><span><button data-c title="Color">●</button><button data-x title="Cancelar">✕</button></span></div>`;
+  fila.prepend(d); fila.scrollLeft = 0;
+  const t = d.querySelector('textarea'); t.focus();
+  const guardar = async () => {
+    const texto = t.value.trim(); if (!texto) return d.remove();
+    t.disabled = true;
+    const { error } = await sb.from('postits').insert({ centro_id: S.perfil.centro_id, texto, color: col, privado: true });
+    if (error) { t.disabled = false; return toast('Error: ' + error.message + (/postits/.test(error.message) ? ' · ¿Has instalado el SQL 30?' : '')); }
+    S.piColor = col; await cargarPostits(); if ($('#muro')) pintarMuro();
+  };
+  t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); guardar(); } else if (e.key === 'Escape') { e.stopPropagation(); d.remove(); pintarBarra(); } };
+  d.querySelector('[data-c]').onmousedown = e => { e.preventDefault(); col = ks[(ks.indexOf(col) + 1) % ks.length]; d.style.background = PI_COL[col][0]; };
+  d.querySelector('[data-x]').onmousedown = e => { e.preventDefault(); d.remove(); pintarBarra(); };
+  t.onblur = () => setTimeout(() => { if (document.activeElement?.closest('.pbn.nuevo') !== d && d.isConnected && t.value.trim()) guardar(); else if (d.isConnected && !t.value.trim() && document.activeElement?.closest('.pbn.nuevo') !== d) { d.remove(); pintarBarra(); } }, 150);
+}
+function editarEnBarra(el) {
+  const p = S.postits.find(x => x.id === el.dataset.pbn); if (!p || el.classList.contains('edit')) return;
+  el.classList.add('edit');
+  const tx = el.querySelector('.pbn-t'); tx.innerHTML = `<textarea maxlength="500">${esc(p.texto)}</textarea>`;
+  const t = tx.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const fin = async guardar => { const v = t.value.trim(); if (guardar && v && v !== p.texto) { p.texto = v; await sb.from('postits').update({ texto: v }).eq('id', p.id); } pintarBarra(); };
+  t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); fin(true); } else if (e.key === 'Escape') { e.stopPropagation(); fin(false); } };
+  t.onblur = () => fin(true);
+}
+// Ventana flotante (Document Picture-in-Picture): siempre encima de otros programas
+let PI_WIN = null;
+const PIP_CSS = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:#F4EFE6;background-image:radial-gradient(rgba(120,90,40,.08) 1px,transparent 1px);background-size:12px 12px;color:#2B2618}
+.top{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:8px;background:rgba(255,255,255,.85);border-bottom:1px solid #E4DACB}
+.top textarea{flex:1;resize:none;border:1px solid #DCCFB9;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;height:34px;outline:none}
+.top button{border:1px solid #DCCFB9;background:#fff;border-radius:8px;width:34px;cursor:pointer;font-size:15px}
+.cols{display:flex;gap:5px;padding:6px 10px 0}.cols button{width:18px;height:18px;border-radius:5px;border:2px solid;padding:0;cursor:pointer}.cols button.on{outline:2px solid #0B3742;outline-offset:1px}
+.lista{display:flex;flex-direction:column;gap:12px;padding:12px}
+.n{position:relative;padding:9px 10px 6px;border-radius:2px 2px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 5px 10px -5px rgba(0,0,0,.3);transform:rotate(var(--r))}
+.n:hover{transform:none}.n.fuera{opacity:0;transition:.2s}
+.t{font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:13px;line-height:1.35;white-space:pre-wrap;word-break:break-word;outline:none;border-radius:4px}.t:focus{background:rgba(255,255,255,.5)}
+.p{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:rgba(0,0,0,.5);margin-top:4px}
+.p button{border:0;background:rgba(255,255,255,.6);border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:11px}
+.vacio{text-align:center;color:#8A7A57;font-size:13px;padding:24px 8px}`;
+async function abrirFlotante() {
+  if (PI_WIN && !PI_WIN.closed) { PI_WIN.focus(); return; }
+  try { PI_WIN = await documentPictureInPicture.requestWindow({ width: 300, height: 460 }); }
+  catch (e) { return toast('No se pudo abrir la ventana flotante: ' + e.message); }
+  const d = PI_WIN.document; d.title = 'Post-it';
+  const st = d.createElement('style'); st.textContent = PIP_CSS; d.head.appendChild(st);
+  d.body.innerHTML = `<div class="top"><textarea id="t" maxlength="500" placeholder="Nuevo post-it… (Enter)"></textarea><button id="ok" title="Pegar">＋</button></div>
+    <div class="cols" id="cols"></div><div class="lista" id="l"></div>`;
+  const t = d.getElementById('t');
+  const crear = async () => { const texto = t.value.trim(); if (!texto) return; t.value = '';
+    const { error } = await sb.from('postits').insert({ centro_id: S.perfil.centro_id, texto, color: S.piColor, privado: true });
+    if (error) { t.value = texto; return; } await cargarPostits(); if ($('#muro')) pintarMuro(); };
+  t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); crear(); } };
+  d.getElementById('ok').onclick = crear;
+  PI_WIN.addEventListener('pagehide', () => { PI_WIN = null; });
+  pintarFlotante();
+}
+function pintarFlotante() {
+  if (!PI_WIN || PI_WIN.closed) return; const d = PI_WIN.document, l = d.getElementById('l'); if (!l) return;
+  d.getElementById('cols').innerHTML = Object.entries(PI_COL).map(([k, [c, b]]) => `<button data-c="${k}" style="background:${c};border-color:${b}" class="${S.piColor === k ? 'on' : ''}" title="${k}"></button>`).join('');
+  d.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.piColor = b.dataset.c; pintarFlotante(); d.getElementById('t').focus(); });
+  l.innerHTML = S.postits.map((p, i) => `<div class="n" data-id="${p.id}" style="background:${(PI_COL[p.color] || PI_COL.amarillo)[0]};--r:${[-1.5, 1, -.8, 1.4][i % 4]}deg">
+      <div class="t" contenteditable="true" spellcheck="false">${esc(p.texto)}</div>
+      <div class="p"><span>${piHace(p.created_at)}</span><button data-ok title="Hecho, quitar">✓</button></div></div>`).join('') || '<div class="vacio">Sin post-it 👌</div>';
+  l.querySelectorAll('.n').forEach(n => {
+    const p = S.postits.find(x => x.id === n.dataset.id), tx = n.querySelector('.t');
+    tx.onblur = async () => { const v = tx.innerText.trim(); if (!v || v === p.texto) { tx.innerText = p.texto; return; } p.texto = v.slice(0, 500); await sb.from('postits').update({ texto: p.texto }).eq('id', p.id); pintarBarra(); };
+    tx.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); tx.blur(); } };
+    n.querySelector('[data-ok]').onclick = async () => { n.classList.add('fuera');
+      await sb.from('postits').update({ hecho: true, hecho_at: new Date().toISOString(), hecho_por: S.perfil.id }).eq('id', p.id);
+      setTimeout(() => cargarPostits().then(() => { if ($('#muro')) pintarMuro(); }), 200); };
+  });
+}
+function marcarPostits() {
+  pintarBarra();
+  if (PI_WIN && !PI_WIN.closed && !PI_WIN.document.activeElement?.classList?.contains('t')) pintarFlotante();
+  document.querySelectorAll('.pibtn').forEach(b => { b.querySelector('i')?.remove(); const n = S.postits.length; if (n) b.insertAdjacentHTML('beforeend', `<i style="background:#E3B300;color:#3B2F00">${n > 99 ? '99+' : n}</i>`); });
+}
+const piAutor = id => id === S.perfil?.id ? 'Tú' : (S.nomPerfiles?.[id] || '').split(' ')[0] || 'Oficina';
+const piHace = t => { const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 1 ? 'ahora' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : m < 2880 ? 'ayer' : `hace ${Math.round(m / 1440)} días`; };
+function abrirMuro() {
+  if ($('#muro')) return cerrarMuro();
+  const d = document.createElement('div'); d.id = 'muro';
+  d.innerHTML = `<div class="mu-in"><div class="mu-top"><h3>${PI_SVG} Post-it</h3>
+      <div class="mu-new"><textarea id="piT" rows="1" maxlength="500" placeholder="Escribe una nota y pulsa Enter…"></textarea>
+        <div class="mu-cols">${Object.entries(PI_COL).map(([k, [c, b]]) => `<button data-pc="${k}" title="${k}" style="background:${c};border-color:${b}" class="${S.piColor === k ? 'on' : ''}"></button>`).join('')}</div>
+        <button class="btn sm" id="piOk">Pegar</button></div>
+      <button class="mu-x" id="piX" title="Cerrar (Esc)">✕</button></div>
+    <div class="mu-grid" id="piG"></div>
+    <div class="mu-pie"><button class="btn sm ghost" id="piH">Ver hechos recientes</button><span class="sub">Atajo: <b>Alt + P</b> abre y cierra los post-it</span></div></div>`;
+  document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('vis'));
+  const t = $('#piT');
+  const crear = async () => {
+    const texto = t.value.trim(); if (!texto) return t.focus();
+    const { error } = await sb.from('postits').insert({ centro_id: S.perfil.centro_id, texto, color: S.piColor, privado: true });
+    if (error) return toast('Error: ' + error.message + (/postits/.test(error.message) ? ' · ¿Has instalado el SQL 30?' : ''));
+    t.value = ''; t.style.height = ''; await cargarPostits(); pintarMuro(); t.focus();
+  };
+  t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); crear(); } };
+  t.oninput = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; };
+  $('#piOk').onclick = crear; $('#piX').onclick = cerrarMuro;
+  d.onclick = e => { if (e.target === d) cerrarMuro(); };
+  d.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { S.piColor = b.dataset.pc; d.querySelectorAll('[data-pc]').forEach(x => x.classList.toggle('on', x === b)); t.focus(); });
+  $('#piH').onclick = verHechos;
+  pintarMuro(); setTimeout(() => t.focus(), 60);
+}
+function cerrarMuro() { const d = $('#muro'); if (!d) return; d.classList.remove('vis'); setTimeout(() => d.remove(), 180); }
+function pintarMuro() {
+  const g = $('#piG'); if (!g) return;
+  if (S.postitsError && !S.postits.length) { g.innerHTML = `<div class="empty" style="grid-column:1/-1">Falta instalar el SQL 30 (post-it).</div>`; return; }
+  g.innerHTML = S.postits.map((p, i) => { const [c, b] = PI_COL[p.color] || PI_COL.amarillo; return `<div class="pi" data-pi="${p.id}" style="background:${c};--b:${b};--r:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg">
+      <div class="pi-t" contenteditable="true" spellcheck="false">${esc(p.texto)}</div>
+      <div class="pi-pie"><span>${piHace(p.created_at)}</span>
+        <span><button data-pcol="${p.id}" title="Cambiar color">●</button><button data-pok="${p.id}" title="Hecho, quitar">✓</button></span></div></div>`; }).join('')
+    || '<div class="empty" style="grid-column:1/-1">No hay post-it. ¡Todo controlado!</div>';
+  g.querySelectorAll('.pi-t').forEach(el => {
+    const id = el.closest('[data-pi]').dataset.pi, p = S.postits.find(x => x.id === id);
+    el.onblur = async () => { const v = el.innerText.trim(); if (!v || v === p.texto) { el.innerText = p.texto; return; } p.texto = v.slice(0, 500); await sb.from('postits').update({ texto: p.texto }).eq('id', id); };
+    el.onkeydown = e => { if (e.key === 'Escape') { el.innerText = p.texto; el.blur(); e.stopPropagation(); } };
+  });
+  g.querySelectorAll('[data-pok]').forEach(b => b.onclick = async () => {
+    const el = b.closest('.pi'); el.classList.add('fuera');
+    const { error } = await sb.from('postits').update({ hecho: true, hecho_at: new Date().toISOString(), hecho_por: S.perfil.id }).eq('id', b.dataset.pok);
+    if (error) { el.classList.remove('fuera'); return toast('Error: ' + error.message); }
+    setTimeout(async () => { await cargarPostits(); pintarMuro(); }, 220);
+  });
+  g.querySelectorAll('[data-pcol]').forEach(b => b.onclick = async () => {
+    const p = S.postits.find(x => x.id === b.dataset.pcol), ks = Object.keys(PI_COL); p.color = ks[(ks.indexOf(p.color) + 1) % ks.length];
+    pintarMuro(); await sb.from('postits').update({ color: p.color }).eq('id', p.id);
+  });
+}
+async function verHechos() {
+  const { data } = await sb.from('postits').select('*').eq('hecho', true).eq('creado_por', S.perfil.id).order('hecho_at', { ascending: false }).limit(30);
+  abrir(`<h3>Post-it hechos</h3><div class="sub">Los últimos 30. Puedes volver a pegarlos.</div>
+    ${(data || []).map(p => `<div class="mrow" style="gap:10px"><div style="flex:1"><div>${esc(p.texto)}</div><div class="sub" style="font-size:12px">Quitado ${piHace(p.hecho_at)}</div></div><button class="btn sm ghost" data-prec="${p.id}">Recuperar</button></div>`).join('') || '<div class="empty">Ninguno todavía.</div>'}
+    <div class="btns"><button class="btn" onclick="cerrar()">Cerrar</button></div>`);
+  document.querySelectorAll('[data-prec]').forEach(b => b.onclick = async () => { await sb.from('postits').update({ hecho: false, hecho_at: null, hecho_por: null }).eq('id', b.dataset.prec); b.closest('.mrow').remove(); await cargarPostits(); pintarMuro(); });
+}
+document.addEventListener('keydown', e => {
+  if (e.altKey && !e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.code === 'KeyP') && S.perfil) { e.preventDefault(); abrirMuro(); }
+  else if (e.key === 'Escape' && $('#muro') && !document.querySelector('.ov')) cerrarMuro();
+});
+
 async function vHorarios() {
   S.hor = S.hor || { fecha: hoyISO(), prof: null };
   const yo = miProfesor();
@@ -6056,6 +6611,7 @@ async function vHorarios() {
   if ($('#hSin')) $('#hSin').onclick = editorSinClase;
   $('#hNew').onclick = () => { S.presetClase = { fecha: f, prof: S.hor.prof }; elegirAlumnoClase(); };
   $('#hAct').onclick = () => formActividad(null, { fecha: f, prof: S.hor.prof || yo?.id });
+  if (S.sub === 0) setTimeout(() => franjaExamenesDia(f), 0);
   if (S.sub === 0) return vistaDia(f, S.hor.prof ? activos.filter(p => p.id === S.hor.prof) : activos);
   if (S.sub === 1) return vistaSemana(f, S.hor.prof);
   return vistaMes(f, S.hor.prof);
@@ -6416,6 +6972,32 @@ function ajPermisos() {
       `<span class="pill">${p.profesional ? 'Profesional · pista y circulación' : 'Una sola fase'}</span>`, p.id, 'per')),
     () => formPermiso(), 'Sin permisos');
   if (esAdmin()) enlazarFilas(formPermiso);
+  if (esAdmin() && $('#aNew')) { $('#aNew').textContent = '+ Otro permiso'; $('#aNew').insertAdjacentHTML('beforebegin', '<button class="btn sm ghost" id="aCat" style="margin-left:auto;margin-right:8px">📋 Añadir de la lista oficial</button>'); $('#aCat').onclick = catalogoPermisos; }
+}
+// Permisos de la DGT para ampliar la oferta con un clic. fases: 2 = pista + circulación
+const CATALOGO_PERMISOS = [
+  ['AM', 'Ciclomotores (AM)', 1], ['A1', 'Motos hasta 125 cc (A1)', 2], ['A2', 'Motos hasta 35 kW (A2)', 2], ['A', 'Motos sin límite (A)', 2],
+  ['B', 'Turismos (B)', 1], ['B+E', 'Turismo con remolque (B+E)', 2], ['B96', 'Turismo con remolque hasta 4.250 kg (B96)', 1],
+  ['C1', 'Camión ligero (C1)', 2], ['C1+E', 'Camión ligero con remolque (C1+E)', 2], ['C', 'Camión (C)', 2], ['C+E', 'Camión articulado (C+E)', 2],
+  ['D1', 'Minibús (D1)', 2], ['D1+E', 'Minibús con remolque (D1+E)', 2], ['D', 'Autobús (D)', 2], ['D+E', 'Autobús con remolque (D+E)', 2]];
+function catalogoPermisos() {
+  const ya = new Set(S.permisos.map(p => p.codigo.replace(/\s/g, '').toUpperCase()));
+  abrir(`<h3>📋 Ampliar la oferta</h3><div class="sub">Marca los permisos que vais a ofrecer. Cada uno tendrá su lista de espera, sus exámenes y sus tarifas.</div>
+    <div style="margin-top:10px;border:1px solid var(--line,#E5E7EB);border-radius:12px;padding:4px 12px">
+    ${CATALOGO_PERMISOS.map(([cod, nom, f]) => { const t = ya.has(cod); return `<label style="display:flex;gap:10px;align-items:center;text-transform:none;font-size:14px;font-weight:500;margin:0;padding:9px 0;border-bottom:1px solid var(--line,#EEF0F2);${t ? 'opacity:.55' : ''}">
+      <input type="checkbox" data-cp="${cod}" ${t ? 'checked disabled' : ''} style="width:auto"><b style="min-width:44px">${cod}</b><span style="flex:1">${nom.replace(/ \(.*\)$/, '')}</span><span class="pill">${t ? 'Ya lo tenéis' : f === 2 ? 'Pista + circulación' : 'Una fase'}</span></label>`; }).join('')}</div>
+    <div class="sub" style="margin-top:8px">¿Falta alguno? Usa el botón «Otro permiso» para crearlo a mano.</div>
+    <div class="btns"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" id="cpOk">Añadir los marcados</button></div>`);
+  $('#cpOk').onclick = async () => {
+    const sel = [...document.querySelectorAll('[data-cp]:checked:not(:disabled)')].map(i => i.dataset.cp);
+    if (!sel.length) return toast('Marca algún permiso');
+    let orden = Math.max(0, ...S.permisos.map(p => p.orden || 0));
+    const filas = sel.map(cod => { const [, nom, f] = CATALOGO_PERMISOS.find(x => x[0] === cod); return { centro_id: S.perfil.centro_id, codigo: cod, nombre: 'Permiso ' + cod, profesional: f === 2, orden: ++orden }; });
+    const { error } = await sb.from('permisos').insert(filas);
+    if (error) return toast('Error: ' + error.message);
+    cerrar(); await cargarBase(); ajPermisos();
+    toast(`Añadido${sel.length > 1 ? 's' : ''}: ${sel.join(', ')}. Ahora pon sus tarifas y qué profesores y vehículos lo dan.`);
+  };
 }
 function formPermiso(id) {
   const p = S.permisos.find(x => x.id === id) || { codigo:'', nombre:'', profesional:false, orden: S.permisos.length + 1 };
