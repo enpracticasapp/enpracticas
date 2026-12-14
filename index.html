@@ -733,35 +733,42 @@ input,select,textarea{border-radius:10px}
 .mu-pie{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid rgba(0,0,0,.06);background:rgba(255,255,255,.6);gap:10px;flex-wrap:wrap}
 @media (max-width:700px){#muro{padding:0}.mu-in{max-height:100vh;height:100vh;border-radius:0}.mu-grid{grid-template-columns:repeat(2,1fr);gap:14px;padding:16px}.pi{min-height:130px}.mu-pie .sub{display:none}}
 
-/* Barra de post-it abajo */
-#piBar{flex:none;display:flex;gap:0;height:122px;background:#F4EFE6;background-image:radial-gradient(rgba(120,90,40,.08) 1px,transparent 1px);background-size:12px 12px;border-top:1px solid #E4DACB}
-#piBar.min{height:auto;background:transparent;border:0;justify-content:flex-end;padding:0 16px}
-.pb-tab{display:flex;align-items:center;gap:6px;border:1px solid #E4DACB;border-bottom:0;background:#FFF3A3;border-radius:10px 10px 0 0;padding:5px 12px;font-size:12.5px;cursor:pointer;color:#3B3320;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
-.pb-tab svg{width:15px;height:15px}.pb-tab i{font-style:normal;background:#3B3320;color:#FFF3A3;border-radius:999px;padding:0 6px;font-size:11px;font-weight:700}
-.pb-lado{flex:none;width:118px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 12px;border-right:1px dashed #DCCFB9;color:#5B4A22}
-.pb-lado b{display:flex;align-items:center;gap:6px;font-size:13px}.pb-lado svg{width:16px;height:16px}
-.pb-lado div{display:flex;gap:5px}.pb-lado button{width:28px;height:28px;border-radius:8px;border:1px solid #DCCFB9;background:#fff;cursor:pointer;font-size:15px;line-height:1;color:#5B4A22;padding:0}
-.pb-lado button:hover{background:#FFF3A3}
-.pb-fila{flex:1;display:flex;gap:16px;align-items:center;overflow-x:auto;overflow-y:hidden;padding:10px 16px 8px}
-.pbn{flex:none;position:relative;width:158px;height:92px;padding:9px 10px 6px;border-radius:2px 2px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 6px 12px -5px rgba(0,0,0,.28);transform:rotate(var(--r,0deg));display:flex;flex-direction:column;cursor:text;transition:transform .15s,opacity .2s}
-.pbn::before{content:'';position:absolute;top:-7px;left:50%;width:46px;height:13px;margin-left:-23px;background:rgba(255,255,255,.6);transform:rotate(-2deg)}
-.pbn:hover,.pbn.edit,.pbn.nuevo{transform:rotate(0) translateY(-2px);z-index:2}
-.pbn.fuera{opacity:0;transform:translateY(25px) rotate(6deg)}
-.pbn-t{flex:1;overflow:hidden;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:12.5px;line-height:1.3;color:#2B2618;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
-.pbn textarea{flex:1;width:100%;height:100%;resize:none;border:0;background:rgba(255,255,255,.45);border-radius:4px;padding:3px 5px;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:12.5px;line-height:1.3;color:#2B2618;outline:none}
-.pbn-p{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:rgba(0,0,0,.5);margin-top:3px}
-.pbn-p button{border:0;background:rgba(255,255,255,.6);border-radius:999px;width:21px;height:21px;cursor:pointer;font-size:11px;padding:0;margin-left:3px;color:#3B3320}
-.pbn-p label{display:flex;align-items:center;gap:2px;margin:0;font-size:11px;text-transform:none}.pbn-p label input{width:auto;margin:0}
-.pb-vacio{color:#8A7A57;font-size:13px}
-@media (max-width:900px){#piBar{position:fixed;left:0;right:0;bottom:var(--bnh,64px);z-index:7;height:112px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
-  #piBar.min{height:auto;box-shadow:none}
-  body.conpi #main{padding-bottom:120px}.pb-lado{width:auto;padding:0 8px}.pb-lado b{display:none}.pb-lado div{flex-direction:column}}
-
-@media (min-width:901px){body.conpi .fab{bottom:172px!important}}
-@media (max-width:900px){body.conpi .fab{bottom:calc(var(--bnh,64px) + 124px)!important}#piBar.min{justify-content:flex-start}}
-
-@media (min-width:901px){body.conpi .toast{bottom:170px!important}}
-@media (max-width:900px){body.conpi .toast{bottom:calc(var(--bnh,64px) + 124px)!important}}
+/* Post-it: icono a la derecha que se despliega (estilo Apple) */
+#piBar{position:fixed;right:0;top:50%;width:42px;height:46px;margin-top:-23px;z-index:19}
+.pb-ico{position:relative;width:42px;height:46px;border:0;border-radius:14px 0 0 14px;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 4px 18px rgba(15,28,36,.14),0 0 0 .5px rgba(0,0,0,.08);cursor:pointer;display:grid;place-items:center;color:#1D1D1F;transition:opacity .2s,transform .25s}
+.pb-ico svg{width:20px;height:20px;color:#C79A00}
+.pb-ico i{position:absolute;top:5px;left:5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#FF9F0A;color:#fff;font:600 10px/16px -apple-system,Inter,system-ui,sans-serif;font-style:normal;text-align:center}
+.pb-panel{position:absolute;top:50%;right:-330px;transform:translateY(-50%);width:300px;max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:right .28s cubic-bezier(.2,.8,.2,1),opacity .2s;background:rgba(250,250,252,.88);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-radius:18px;box-shadow:0 20px 50px rgba(15,28,36,.18),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;color:#1D1D1F}
+#piBar.abierto .pb-panel{right:12px;opacity:1;pointer-events:auto}
+#piBar.abierto .pb-ico{opacity:0;pointer-events:none;transform:translateX(20px)}
+.pb-cab{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px}
+.pb-cab b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.pb-cab span{display:flex;gap:4px}
+.pb-cab button{width:28px;height:28px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:14px;color:#6E6E73;opacity:.75}
+.pb-cab button:hover{background:rgba(0,0,0,.06);opacity:1}.pb-cab button.on{background:rgba(0,122,255,.12);opacity:1}
+.pb-new{padding:6px 14px 10px;border-bottom:.5px solid rgba(0,0,0,.08)}
+.pb-new textarea{width:100%;resize:none;border:0;border-radius:10px;background:rgba(118,118,128,.12);padding:8px 11px;font:inherit;font-size:14px;line-height:1.35;color:#1D1D1F;outline:none;min-height:36px}
+.pb-new textarea:focus{background:#fff;box-shadow:0 0 0 3px rgba(0,122,255,.25)}
+.pb-cols{display:flex;gap:7px;padding:8px 2px 0}
+.pb-cols button{width:14px;height:14px;border-radius:50%;border:0;padding:0;cursor:pointer;opacity:.85}
+.pb-cols button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(0,0,0,.35);opacity:1}
+.pb-lista{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pbn{background:var(--pc);border-radius:12px;padding:10px 12px 7px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:text;transition:transform .15s,opacity .2s,box-shadow .15s;position:relative}
+.pbn::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--pb)}
+.pbn:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.pbn.fuera{opacity:0;transform:translateX(30px)}
+.pbn-t{font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word;color:#1D1D1F}
+.pbn textarea{width:100%;resize:none;border:0;background:rgba(255,255,255,.7);border-radius:8px;padding:4px 6px;font:inherit;font-size:14px;line-height:1.4;outline:none;color:#1D1D1F}
+.pbn-p{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:rgba(60,60,67,.6)}
+.pbn-p span{flex:1}
+.pbn-p button{border:0;background:rgba(255,255,255,.7);border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:11px;color:#3A3A3C;opacity:0;transition:opacity .15s}
+.pbn:hover .pbn-p button,.pbn.edit .pbn-p button{opacity:1}
+.pbn-p button[data-pbcol]{background:var(--pb);width:14px;height:14px}
+.pb-vacio{text-align:center;color:rgba(60,60,67,.55);font-size:13px;padding:22px 0}
+.pb-pie{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;font-size:11.5px;color:rgba(60,60,67,.55);border-top:.5px solid rgba(0,0,0,.06)}
+.pb-pie button{border:0;background:none;color:#007AFF;font:inherit;font-size:12.5px;cursor:pointer;padding:0}
+@media (hover:none){.pbn-p button{opacity:1}}
+@media (max-width:900px){#piBar{top:auto;margin-top:0;bottom:calc(var(--bnh,64px) + 90px);width:38px;height:42px}.pb-ico{width:38px;height:42px}.pb-panel{top:auto;bottom:-40px;transform:none;width:min(310px,calc(100vw - 40px));max-height:calc(100vh - var(--bnh,64px) - 140px)}}
 </style>
 </head>
 <body>
@@ -6385,7 +6392,7 @@ function textoRenovEditar() {
 }
 
 // ===================== POST-IT =====================
-const PI_COL = { amarillo: ['#FFF3A3', '#E8D55A'], rosa: ['#FFD1DC', '#EBA3B5'], azul: ['#CDE8FF', '#93C3EC'], verde: ['#D3F5C8', '#9ED68A'], naranja: ['#FFDDB8', '#F0B172'] };
+const PI_COL = { amarillo: ['#FFF7D1', '#F5C400'], rosa: ['#FFE5EC', '#FF5E8A'], azul: ['#E2EFFF', '#3B8CFF'], verde: ['#E1F6E4', '#34C759'], naranja: ['#FFEDDB', '#FF9F0A'] };
 const PI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg>';
 S.postits = []; S.piColor = 'amarillo';
 let PI_CANAL = null;
@@ -6396,80 +6403,88 @@ async function cargarPostits() {
   S.postits = data || []; marcarPostits();
   if (!PI_CANAL) PI_CANAL = sb.channel('postits').on('postgres_changes', { event: '*', schema: 'public', table: 'postits' }, () => cargarPostits().then(() => { if ($('#muro')) pintarMuro(); })).subscribe();
 }
-// Barra de post-it abajo, siempre a la vista mientras se trabaja
-const piMin = () => { try { const v = localStorage.getItem('ep_pi_min'); return v === null ? innerWidth < 900 : v === '1'; } catch (e) { return false; } };
+// Post-it en el lado derecho: un icono que despliega el panel al pasar el ratón
+const piFijo = () => !!S.piFijo;
 function pintarBarra() {
   const bar = $('#piBar'); if (!bar || !S.perfil) return;
+  if (bar.parentNode !== document.body) document.body.appendChild(bar);
   if (S.postitsError && !S.postits.length) { bar.style.display = 'none'; return; }
-  const min = piMin(), n = S.postits.length;
   const bn = $('#bnav'); document.documentElement.style.setProperty('--bnh', (bn && getComputedStyle(bn).display !== 'none' ? bn.offsetHeight : 0) + 'px');
-  bar.style.display = ''; bar.className = min ? 'min' : '';
-  document.body.classList.toggle('conpi', !min);
-  if (min) {
-    bar.innerHTML = `<button class="pb-tab" id="pbAbrir">${PI_SVG}<b>Post-it</b>${n ? `<i>${n}</i>` : ''}<span>▴</span></button>`;
-    $('#pbAbrir').onclick = () => { try { localStorage.setItem('ep_pi_min', '0'); } catch (e) {} pintarBarra(); };
-    return;
+  const n = S.postits.length, abierto = bar.classList.contains('abierto');
+  bar.style.display = '';
+  if (!bar.dataset.listo) {
+    bar.dataset.listo = '1';
+    bar.innerHTML = `<button class="pb-ico" id="pbIco" title="Post-it (Alt+P)">${PI_SVG}<i id="pbNum"></i></button>
+      <div class="pb-panel" id="pbPanel"><div class="pb-cab"><b>Post-it</b><span>
+        ${'documentPictureInPicture' in window ? '<button id="pbPip" title="Ventana flotante, siempre encima de otros programas">⧉</button>' : ''}
+        <button id="pbFij" title="Dejar abierto">📌</button></span></div>
+        <div class="pb-new"><textarea id="pbT" rows="1" maxlength="500" placeholder="Nuevo post-it…"></textarea>
+          <div class="pb-cols" id="pbCols"></div></div>
+        <div class="pb-lista" id="pbFila"></div>
+        <div class="pb-pie"><button id="pbHechos">Hechos recientes</button><span>Alt + P</span></div></div>`;
+    let tCierre = null;
+    const abrir = () => { clearTimeout(tCierre); bar.classList.add('abierto'); };
+    const cerrarSiPuede = () => { tCierre = setTimeout(() => { if (piFijo() || bar.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA' && document.activeElement.value.trim()) return; bar.classList.remove('abierto'); }, 350); };
+    if (matchMedia('(hover:hover)').matches) { bar.addEventListener('mouseenter', abrir); bar.addEventListener('mouseleave', cerrarSiPuede); }
+    $('#pbIco').onclick = () => { S.piFijo = !bar.classList.contains('abierto') || !piFijo(); bar.classList.toggle('abierto', S.piFijo); bar.classList.toggle('fijo', S.piFijo); if (S.piFijo) setTimeout(() => $('#pbT').focus(), 120); };
+    $('#pbFij').onclick = () => { S.piFijo = !piFijo(); bar.classList.toggle('fijo', S.piFijo); if (!S.piFijo) bar.classList.remove('abierto'); };
+    if ($('#pbPip')) $('#pbPip').onclick = abrirFlotante;
+    $('#pbHechos').onclick = verHechos;
+    const t = $('#pbT');
+    t.oninput = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 110) + 'px'; };
+    t.onkeydown = async e => {
+      if (e.key === 'Escape') { t.value = ''; t.blur(); if (!piFijo()) bar.classList.remove('abierto'); return; }
+      if (e.key !== 'Enter' || e.shiftKey) return; e.preventDefault();
+      const texto = t.value.trim(); if (!texto) return;
+      const { error } = await sb.from('postits').insert({ centro_id: S.perfil.centro_id, texto, color: S.piColor, privado: true });
+      if (error) return toast('Error: ' + error.message + (/postits/.test(error.message) ? ' · ¿Has instalado el SQL 30?' : ''));
+      t.value = ''; t.style.height = ''; await cargarPostits();
+    };
+    document.addEventListener('click', e => { if (!piFijo() && bar.classList.contains('abierto') && !bar.contains(e.target) && !matchMedia('(hover:hover)').matches) bar.classList.remove('abierto'); });
   }
-  bar.innerHTML = `<div class="pb-lado"><b>${PI_SVG} Post-it</b>
-      <div><button id="pbNew" title="Nuevo post-it">＋</button><button id="pbMuro" title="Ver todos en grande (Alt+P)">⤢</button>${'documentPictureInPicture' in window ? '<button id="pbPip" title="Post-it flotantes: siempre encima de otros programas">⧉</button>' : ''}<button id="pbMin" title="Esconder">▾</button></div></div>
-    <div class="pb-fila" id="pbFila">${S.postits.map((p, i) => { const [c, b] = PI_COL[p.color] || PI_COL.amarillo; return `<div class="pbn" data-pbn="${p.id}" style="background:${c};--r:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg" title="${esc(p.texto)}">
-        <div class="pbn-t">${esc(p.texto)}</div><div class="pbn-p"><span>${piHace(p.created_at)}</span><button data-pbok="${p.id}" title="Hecho, quitar">✓</button></div></div>`; }).join('')
-      || '<div class="pb-vacio">Sin post-it. Pulsa ＋ para pegar uno.</div>'}</div>`;
-  $('#pbMin').onclick = () => { try { localStorage.setItem('ep_pi_min', '1'); } catch (e) {} pintarBarra(); };
-  $('#pbMuro').onclick = abrirMuro;
-  $('#pbNew').onclick = nuevoEnBarra;
-  if ($('#pbPip')) $('#pbPip').onclick = abrirFlotante;
+  $('#pbNum').textContent = n ? (n > 99 ? '99+' : n) : ''; $('#pbNum').style.display = n ? '' : 'none';
+  $('#pbFij').classList.toggle('on', piFijo());
+  $('#pbCols').innerHTML = Object.entries(PI_COL).map(([k, [c, b]]) => `<button data-pc="${k}" title="${k}" style="background:${b}" class="${S.piColor === k ? 'on' : ''}"></button>`).join('');
+  bar.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { S.piColor = b.dataset.pc; pintarBarra(); $('#pbT').focus(); });
+  $('#pbFila').innerHTML = S.postits.map(p => { const [c, b] = PI_COL[p.color] || PI_COL.amarillo; return `<div class="pbn" data-pbn="${p.id}" style="--pc:${c};--pb:${b}">
+      <div class="pbn-t">${esc(p.texto)}</div><div class="pbn-p"><span>${piHace(p.created_at)}</span><button data-pbcol="${p.id}" title="Cambiar color"></button><button data-pbok="${p.id}" title="Hecho">✓</button></div></div>`; }).join('')
+    || '<div class="pb-vacio">Sin post-it</div>';
   bar.querySelectorAll('[data-pbn]').forEach(el => el.onclick = e => { if (e.target.closest('button')) return; editarEnBarra(el); });
+  bar.querySelectorAll('[data-pbcol]').forEach(b => b.onclick = async () => { const p = S.postits.find(x => x.id === b.dataset.pbcol), ks = Object.keys(PI_COL); p.color = ks[(ks.indexOf(p.color) + 1) % ks.length]; pintarBarra(); pintarFlotante(); await sb.from('postits').update({ color: p.color }).eq('id', p.id); });
   bar.querySelectorAll('[data-pbok]').forEach(b => b.onclick = async () => {
     const el = b.closest('.pbn'); el.classList.add('fuera');
     const { error } = await sb.from('postits').update({ hecho: true, hecho_at: new Date().toISOString(), hecho_por: S.perfil.id }).eq('id', b.dataset.pbok);
     if (error) { el.classList.remove('fuera'); return toast('Error: ' + error.message); }
-    setTimeout(() => cargarPostits().then(() => { if ($('#muro')) pintarMuro(); }), 200);
+    setTimeout(() => cargarPostits(), 200);
   });
+  if (abierto) bar.classList.add('abierto');
 }
-function nuevoEnBarra() {
-  const fila = $('#pbFila'); if (!fila || fila.querySelector('.pbn.nuevo')) return fila?.querySelector('textarea')?.focus();
-  fila.querySelector('.pb-vacio')?.remove();
-  const ks = Object.keys(PI_COL); let col = S.piColor;
-  const d = document.createElement('div'); d.className = 'pbn nuevo'; d.style.background = PI_COL[col][0];
-  d.innerHTML = `<textarea maxlength="500" placeholder="Escribe y pulsa Enter…"></textarea><div class="pbn-p"><span></span><span><button data-c title="Color">●</button><button data-x title="Cancelar">✕</button></span></div>`;
-  fila.prepend(d); fila.scrollLeft = 0;
-  const t = d.querySelector('textarea'); t.focus();
-  const guardar = async () => {
-    const texto = t.value.trim(); if (!texto) return d.remove();
-    t.disabled = true;
-    const { error } = await sb.from('postits').insert({ centro_id: S.perfil.centro_id, texto, color: col, privado: true });
-    if (error) { t.disabled = false; return toast('Error: ' + error.message + (/postits/.test(error.message) ? ' · ¿Has instalado el SQL 30?' : '')); }
-    S.piColor = col; await cargarPostits(); if ($('#muro')) pintarMuro();
-  };
-  t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); guardar(); } else if (e.key === 'Escape') { e.stopPropagation(); d.remove(); pintarBarra(); } };
-  d.querySelector('[data-c]').onmousedown = e => { e.preventDefault(); col = ks[(ks.indexOf(col) + 1) % ks.length]; d.style.background = PI_COL[col][0]; };
-  d.querySelector('[data-x]').onmousedown = e => { e.preventDefault(); d.remove(); pintarBarra(); };
-  t.onblur = () => setTimeout(() => { if (document.activeElement?.closest('.pbn.nuevo') !== d && d.isConnected && t.value.trim()) guardar(); else if (d.isConnected && !t.value.trim() && document.activeElement?.closest('.pbn.nuevo') !== d) { d.remove(); pintarBarra(); } }, 150);
-}
+function nuevoEnBarra() { const bar = $('#piBar'); bar.classList.add('abierto'); setTimeout(() => $('#pbT')?.focus(), 100); }
 function editarEnBarra(el) {
   const p = S.postits.find(x => x.id === el.dataset.pbn); if (!p || el.classList.contains('edit')) return;
   el.classList.add('edit');
   const tx = el.querySelector('.pbn-t'); tx.innerHTML = `<textarea maxlength="500">${esc(p.texto)}</textarea>`;
-  const t = tx.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
-  const fin = async guardar => { const v = t.value.trim(); if (guardar && v && v !== p.texto) { p.texto = v; await sb.from('postits').update({ texto: v }).eq('id', p.id); } pintarBarra(); };
+  const t = tx.querySelector('textarea'); t.style.height = Math.min(t.scrollHeight + 2, 140) + 'px'; t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const fin = async guardar => { const v = t.value.trim(); if (guardar && v && v !== p.texto) { p.texto = v; await sb.from('postits').update({ texto: v }).eq('id', p.id); pintarFlotante(); } pintarBarra(); };
   t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); fin(true); } else if (e.key === 'Escape') { e.stopPropagation(); fin(false); } };
   t.onblur = () => fin(true);
 }
 // Ventana flotante (Document Picture-in-Picture): siempre encima de otros programas
 let PI_WIN = null;
-const PIP_CSS = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:#F4EFE6;background-image:radial-gradient(rgba(120,90,40,.08) 1px,transparent 1px);background-size:12px 12px;color:#2B2618}
-.top{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:8px;background:rgba(255,255,255,.85);border-bottom:1px solid #E4DACB}
-.top textarea{flex:1;resize:none;border:1px solid #DCCFB9;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;height:34px;outline:none}
-.top button{border:1px solid #DCCFB9;background:#fff;border-radius:8px;width:34px;cursor:pointer;font-size:15px}
-.cols{display:flex;gap:5px;padding:6px 10px 0}.cols button{width:18px;height:18px;border-radius:5px;border:2px solid;padding:0;cursor:pointer}.cols button.on{outline:2px solid #0B3742;outline-offset:1px}
-.lista{display:flex;flex-direction:column;gap:12px;padding:12px}
-.n{position:relative;padding:9px 10px 6px;border-radius:2px 2px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 5px 10px -5px rgba(0,0,0,.3);transform:rotate(var(--r))}
-.n:hover{transform:none}.n.fuera{opacity:0;transition:.2s}
-.t{font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-size:13px;line-height:1.35;white-space:pre-wrap;word-break:break-word;outline:none;border-radius:4px}.t:focus{background:rgba(255,255,255,.5)}
-.p{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:rgba(0,0,0,.5);margin-top:4px}
-.p button{border:0;background:rgba(255,255,255,.6);border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:11px}
-.vacio{text-align:center;color:#8A7A57;font-size:13px;padding:24px 8px}`;
+const PIP_CSS = `*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,'Segoe UI',sans-serif;background:#F5F5F7;color:#1D1D1F}
+.top{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px;background:rgba(245,245,247,.9);backdrop-filter:blur(20px);border-bottom:.5px solid rgba(0,0,0,.08)}
+.top textarea{flex:1;resize:none;border:0;border-radius:10px;background:rgba(118,118,128,.12);padding:8px 10px;font:inherit;font-size:13.5px;height:36px;outline:none}
+.top textarea:focus{background:#fff;box-shadow:0 0 0 3px rgba(0,122,255,.25)}
+.top button{border:0;background:#007AFF;color:#fff;border-radius:10px;width:36px;cursor:pointer;font-size:17px}
+.cols{display:flex;gap:7px;padding:8px 14px 0}.cols button{width:14px;height:14px;border-radius:50%;border:0;padding:0;cursor:pointer}.cols button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(0,0,0,.35)}
+.lista{display:flex;flex-direction:column;gap:8px;padding:10px 12px}
+.n{position:relative;padding:10px 12px 7px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.n::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--b)}
+.n.fuera{opacity:0;transition:.2s}
+.t{font-size:13.5px;line-height:1.4;white-space:pre-wrap;word-break:break-word;outline:none;border-radius:6px}.t:focus{background:rgba(255,255,255,.7)}
+.p{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(60,60,67,.6);margin-top:5px}
+.p button{border:0;background:rgba(255,255,255,.75);border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:11px}
+.vacio{text-align:center;color:rgba(60,60,67,.55);font-size:13px;padding:24px 8px}`;
 async function abrirFlotante() {
   if (PI_WIN && !PI_WIN.closed) { PI_WIN.focus(); return; }
   try { PI_WIN = await documentPictureInPicture.requestWindow({ width: 300, height: 460 }); }
@@ -6489,9 +6504,9 @@ async function abrirFlotante() {
 }
 function pintarFlotante() {
   if (!PI_WIN || PI_WIN.closed) return; const d = PI_WIN.document, l = d.getElementById('l'); if (!l) return;
-  d.getElementById('cols').innerHTML = Object.entries(PI_COL).map(([k, [c, b]]) => `<button data-c="${k}" style="background:${c};border-color:${b}" class="${S.piColor === k ? 'on' : ''}" title="${k}"></button>`).join('');
+  d.getElementById('cols').innerHTML = Object.entries(PI_COL).map(([k, [c, b]]) => `<button data-c="${k}" style="background:${b}" class="${S.piColor === k ? 'on' : ''}" title="${k}"></button>`).join('');
   d.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.piColor = b.dataset.c; pintarFlotante(); d.getElementById('t').focus(); });
-  l.innerHTML = S.postits.map((p, i) => `<div class="n" data-id="${p.id}" style="background:${(PI_COL[p.color] || PI_COL.amarillo)[0]};--r:${[-1.5, 1, -.8, 1.4][i % 4]}deg">
+  l.innerHTML = S.postits.map((p, i) => `<div class="n" data-id="${p.id}" style="background:${(PI_COL[p.color] || PI_COL.amarillo)[0]};--b:${(PI_COL[p.color] || PI_COL.amarillo)[1]}">
       <div class="t" contenteditable="true" spellcheck="false">${esc(p.texto)}</div>
       <div class="p"><span>${piHace(p.created_at)}</span><button data-ok title="Hecho, quitar">✓</button></div></div>`).join('') || '<div class="vacio">Sin post-it 👌</div>';
   l.querySelectorAll('.n').forEach(n => {
@@ -6569,7 +6584,7 @@ async function verHechos() {
   document.querySelectorAll('[data-prec]').forEach(b => b.onclick = async () => { await sb.from('postits').update({ hecho: false, hecho_at: null, hecho_por: null }).eq('id', b.dataset.prec); b.closest('.mrow').remove(); await cargarPostits(); pintarMuro(); });
 }
 document.addEventListener('keydown', e => {
-  if (e.altKey && !e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.code === 'KeyP') && S.perfil) { e.preventDefault(); abrirMuro(); }
+  if (e.altKey && !e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.code === 'KeyP') && S.perfil) { e.preventDefault(); const b = $('#piBar'); if (!b) return; const ab = !b.classList.contains('abierto'); S.piFijo = ab; b.classList.toggle('abierto', ab); b.classList.toggle('fijo', ab); if (ab) setTimeout(() => $('#pbT')?.focus(), 120); }
   else if (e.key === 'Escape' && $('#muro') && !document.querySelector('.ov')) cerrarMuro();
 });
 
