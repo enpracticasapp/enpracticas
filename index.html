@@ -769,6 +769,21 @@ input,select,textarea{border-radius:10px}
 .pb-pie button{border:0;background:none;color:#007AFF;font:inherit;font-size:12.5px;cursor:pointer;padding:0}
 @media (hover:none){.pbn-p button{opacity:1}}
 @media (max-width:900px){#piBar{top:auto;margin-top:0;bottom:calc(var(--bnh,64px) + 90px);width:38px;height:42px}.pb-ico{width:38px;height:42px}.pb-panel{top:auto;bottom:-40px;transform:none;width:min(310px,calc(100vw - 40px));max-height:calc(100vh - var(--bnh,64px) - 140px)}}
+
+/* Fichar */
+.fichbtn.fichs{display:flex;align-items:center;gap:9px;width:calc(100% - 24px);margin:0 12px 10px;padding:9px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.fichbtn.fichs svg{width:18px;height:18px;flex:none}
+.fichbtn.fichs:hover{background:rgba(255,255,255,.12)}
+.fichbtn.fichs[data-est="dentro"]{background:rgba(52,199,89,.22);border-color:rgba(52,199,89,.5)}
+.fichbtn.fichs[data-est="pausa"]{background:rgba(255,159,10,.22);border-color:rgba(255,159,10,.5)}
+.fichbtn.fichm{position:relative}
+.fichbtn.fichm[data-est="dentro"]::after,.fichbtn.fichm[data-est="pausa"]::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#34C759;box-shadow:0 0 0 2px #fff}
+.fichbtn.fichm[data-est="pausa"]::after{background:#FF9F0A}
+.fichcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#E5E7EB);flex-wrap:wrap}
+.fichcard .fc-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#EEF2F4;font-size:20px}
+.fichcard.dentro{border-color:#34C759;background:#F2FBF4}.fichcard.dentro .fc-ic{background:#D9F3DF}
+.fichcard.pausa{border-color:#FF9F0A;background:#FFF8EE}.fichcard.pausa .fc-ic{background:#FFE9C8}
+.fichcard .btn{min-width:110px}
 </style>
 </head>
 <body>
@@ -799,6 +814,7 @@ input,select,textarea{border-radius:10px}
     <div class="slogo"><img class="logoimg" alt="enprácticas" src="data:image/png;base64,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"><small id="sCentro"></small></div>
     <div class="ssec"><select id="sSec"></select></div>
     <nav class="snav" id="snav"></nav>
+    <button class="fichbtn fichs" onclick="panelFichaje()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/></svg><span>Fichar entrada</span></button>
     <div class="suser"><div class="av" id="uAv"></div><div><div class="nm" id="uNm"></div><div class="rl" id="uRl"></div></div><button class="campana" title="Notificaciones" onclick="panelNotificaciones()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button id="logout2">Salir</button></div>
   </aside>
 
@@ -809,6 +825,7 @@ input,select,textarea{border-radius:10px}
         <div><div class="htitle" id="hTitle"></div><div class="hsub" id="hSub"></div></div>
         <div class="mobonly">
           <select class="hsel" id="mSec"></select>
+          <button class="hsel campana fichbtn fichm" title="Fichar" onclick="panelFichaje()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/></svg></button>
           <button class="hsel campana" title="Notificaciones" onclick="panelNotificaciones()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
           <button class="hsel" id="logout" title="Salir">Salir</button>
         </div>
@@ -965,6 +982,7 @@ async function arrancar() {
   cargarCruce().then(() => { if (['alumnos', 'practicas'].includes(S.sec) && !document.querySelector('.ov')) render(); });
   cargarNotificaciones();
   cargarPostits();
+  cargarFichHoy();
   registrarSW().then(() => setTimeout(ofrecerPush, 2500));
   setTimeout(() => avisoDiasPendientes().catch(() => {}), 4000);
   sb.channel('cambios')
@@ -1666,11 +1684,12 @@ function listaPracticas(soloMios) {
 
 /* ---------- Hoy (profesor) ---------- */
 function vHoyProfesor() {
+  setTimeout(pintarFichCard, 0);
   const yo = miProfesor().id; const hoy = hoyISO();
   const mias = S.clases.filter(c => c.profesor_id === yo && c.fecha === hoy).sort((a, b) => (a.hora_inicio || '').localeCompare(b.hora_inicio || ''));
   const misAvisos = S.avisos.filter(a => (a.profesor_id === yo || !a.profesor_id) && !a.visto_at);
   const alumnoDe = c => S.practicas.find(p => p.id === c.practica_id)?.alumnos || {};
-  $('#view').innerHTML = `
+  $('#view').innerHTML = `<div id="fichCard" style="margin-bottom:14px"></div>
     ${misAvisos.map(a => `<div class="aviso"><div class="tri">!</div><div style="flex:1"><b>${esc(nombreAlumno(a.alumno_id))}</b> · ${esc(a.texto)}</div><button class="btn sm ghost" data-visto="${a.id}">Visto</button></div>`).join('')}
     <div class="lhead"><div class="sect" style="margin:0">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</div><span style="display:flex;gap:8px"><button class="btn sm ghost" id="hGas">⛽ Repostar</button><button class="btn sm" id="hNew">+ Crear clase</button></span></div>
     ${mias.length ? mias.map(c => { const a = alumnoDe(c); return `
@@ -6588,6 +6607,430 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape' && $('#muro') && !document.querySelector('.ov')) cerrarMuro();
 });
 
+// ===================== IMPORTAR DATOS DE OTRO PROGRAMA (WinAutoGest, Excel, CSV) =====================
+const IMP_CAMPOS = [
+  ['', '— No importar —'], ['nombre', 'Nombre'], ['apellidos', 'Apellidos'], ['apellido1', 'Primer apellido'], ['apellido2', 'Segundo apellido'],
+  ['completo', 'Nombre completo (Apellidos, Nombre)'], ['dni', 'DNI / NIE'], ['telefono', 'Teléfono'], ['telefono2', 'Otro teléfono'], ['email', 'Email'],
+  ['fecha_nacimiento', 'Fecha de nacimiento'], ['sexo', 'Sexo'], ['direccion', 'Dirección'], ['cp', 'Código postal'], ['localidad', 'Localidad'],
+  ['provincia', 'Provincia'], ['nacionalidad', 'Nacionalidad'], ['permiso', 'Permiso que estudia'], ['fecha_alta', 'Fecha de alta / matrícula'],
+  ['teorico_aprobado', 'Fecha teórico aprobado'], ['saldo', 'Saldo / pendiente de pago'], ['estado', 'Estado (activo, baja…)'], ['seccion', 'Sección / delegación'],
+  ['notas', 'Observaciones'], ['codigo', 'Código en el otro programa (se guarda en notas)'], ['registro', 'Nº de registro (se guarda en notas)'], ['convocatorias', 'Convocatorias pendientes (se guarda en notas)']];
+// Palabras con las que suelen venir las columnas (WinAutoGest y otros)
+const IMP_SIN = {
+  completo: ['nombre y apellidos', 'apellidos y nombre', 'alumno', 'nombre completo', 'apellidos, nombre', 'cliente'],
+  apellido1: ['apellido 1', 'apellido1', 'primer apellido', '1er apellido', 'ape1'], apellido2: ['apellido 2', 'apellido2', 'segundo apellido', '2o apellido', 'ape2'],
+  apellidos: ['apellidos'], nombre: ['nombre', 'nombre pila'],
+  dni: ['dni', 'nif', 'nie', 'dni/nie', 'dni/nif', 'documento', 'n documento', 'num documento', 'cif/nif'],
+  telefono: ['telefono', 'telefono/s', 'telefonos', 'movil', 'tlf', 'telf', 'tfno', 'telefono movil', 'tel', 'celular', 'telefono 1'], telefono2: ['telefono 2', 'telefono fijo', 'fijo', 'otro telefono'],
+  email: ['email', 'e-mail', 'correo', 'correo electronico', 'mail'],
+  fecha_nacimiento: ['fecha nacimiento', 'f nacimiento', 'fecha de nacimiento', 'nacimiento', 'f nac', 'fec nac', 'fecha nac'],
+  sexo: ['sexo', 'genero'], direccion: ['direccion', 'domicilio', 'calle', 'via'], cp: ['cp', 'c p', 'codigo postal', 'cod postal', 'c postal'],
+  localidad: ['localidad', 'poblacion', 'municipio', 'ciudad'], provincia: ['provincia'], nacionalidad: ['nacionalidad', 'pais'],
+  permiso: ['permiso', 'permiso (tarifa)', 'permiso tarifa', 'clase permiso', 'tipo permiso', 'permiso solicitado', 'clase', 'carnet', 'curso'],
+  fecha_alta: ['fecha alta', 'f alta', 'alta', 'fecha matricula', 'f matricula', 'matricula', 'fecha inscripcion', 'fecha de alta'],
+  teorico_aprobado: ['teorico aprobado', 'f teorico', 'fecha teorico', 'aprobado teorico', 'apto teorico'],
+  saldo: ['saldo', 'pendiente', 'deuda', 'debe', 'importe pendiente', 'saldo pendiente', 'a deber'],
+  estado: ['estado', 'situacion', 'baja', 'activo'], seccion: ['seccion', 'delegacion', 'sede', 'oficina', 'centro'],
+  notas: ['observaciones', 'notas', 'comentarios', 'obs'],
+  codigo: ['codigo', 'cod', 'n expediente', 'expediente'], registro: ['n registro', 'no registro', 'numero registro', 'registro'],
+  convocatorias: ['n convoc pend', 'convoc pend', 'convocatorias pendientes', 'n convoc']
+};
+const impNorm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\.(?=\S)/g, '').replace(/[º°ª.:_]/g, ' ').replace(/\s+/g, ' ').trim();
+function impCampoDe(cab) {
+  const h = impNorm(cab); if (!h) return '';
+  for (const [k, ls] of Object.entries(IMP_SIN)) if (ls.includes(h)) return k;
+  for (const [k, ls] of Object.entries(IMP_SIN)) if (ls.some(l => l.length > 3 && h.includes(l))) return k;
+  return '';
+}
+function impCSV(txt) {
+  const linea1 = txt.split(/\r?\n/)[0] || ''; const sep = [';', '\t', ','].sort((a, b) => linea1.split(b).length - linea1.split(a).length)[0];
+  const filas = []; let f = [], c = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { f.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; f.push(c); filas.push(f); f = []; c = ''; }
+    else c += ch;
+  }
+  if (c || f.length) { f.push(c); filas.push(f); }
+  return filas;
+}
+function cargarXLSX() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = ok; s.onerror = () => ko(new Error('No se pudo cargar el lector de Excel (¿sin internet?)')); document.head.appendChild(s); });
+}
+async function impLeerArchivo(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (ext === 'csv' || ext === 'txt') {
+    const buf = await file.arrayBuffer(); let t = new TextDecoder('utf-8').decode(buf);
+    if (t.includes('�')) t = new TextDecoder('windows-1252').decode(buf);
+    return { hojas: { [file.name]: impCSV(t.replace(/^﻿/, '')) } };
+  }
+  await cargarXLSX();
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+  const hojas = {}; wb.SheetNames.forEach(n => hojas[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' }));
+  return { hojas };
+}
+function impFilaCabecera(filas) {
+  let mejor = 0, idx = 0;
+  filas.slice(0, 15).forEach((f, i) => { const n = f.filter(c => impCampoDe(c)).length; if (n > mejor) { mejor = n; idx = i; } });
+  if (!mejor) idx = Math.max(0, filas.findIndex(f => f.filter(c => String(c).trim()).length >= 2));
+  return idx;
+}
+// --- conversiones ---
+const PARTICULAS = ['de', 'del', 'la', 'las', 'los', 'y', 'da', 'do', 'dos', 'van', 'von'];
+function impNombrePropio(s) {
+  s = String(s || '').trim().replace(/\s+/g, ' '); if (!s) return '';
+  if (s !== s.toUpperCase() && s !== s.toLowerCase()) return s;
+  return s.toLowerCase().split(' ').map((w, i) => i && PARTICULAS.includes(w) ? w : w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('-')).join(' ');
+}
+function impFecha(v) {
+  if (v == null || v === '') return null;
+  if (v instanceof Date && !isNaN(v)) return new Date(v.getTime() - v.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  if (typeof v === 'number' && v > 1000 && v < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + v * 864e5); return d.toISOString().slice(0, 10); }
+  const s = String(v).trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/))) { let y = +m[3]; if (y < 100) y += y > 40 ? 1900 : 2000; const r = `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; return isNaN(new Date(r)) ? null : r; }
+  return null;
+}
+function impImporte(v) {
+  if (typeof v === 'number') return v; const s = String(v || '').replace(/[€\s]/g, ''); if (!s) return 0;
+  const n = s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s; const x = parseFloat(n); return isNaN(x) ? 0 : x;
+}
+const impTel = v => String(v || '').replace(/[^\d+]/g, '').replace(/^0034/, '+34') || null;
+const impDni = v => String(v || '').toUpperCase().replace(/[\s.\-]/g, '') || null;
+function impPermiso(v) {
+  const s = String(v || '').toUpperCase().replace(/\s/g, '').replace(/^PERMISO|^CLASE/, ''); if (!s) return null;
+  const alias = { CE: 'C+E', BE: 'B+E', DE: 'D+E', C1E: 'C1+E', D1E: 'D1+E', 'C+E': 'C+E', 'B+E': 'B+E' };
+  const cod = alias[s] || s;
+  const exacto = S.permisos.find(p => p.codigo.toUpperCase().replace(/\s/g, '') === cod) || S.permisos.find(p => impNorm(p.nombre) === impNorm(v));
+  if (exacto) return exacto;
+  // «B (Tarifa general)», «C+E - Pack…»: el código al principio
+  const ini = String(v || '').toUpperCase().trim().match(/^([A-Z][A-Z0-9]*(?:\s*\+\s*E)?)\b/);
+  if (ini) { const k = ini[1].replace(/\s/g, ''); return S.permisos.find(p => p.codigo.toUpperCase().replace(/\s/g, '') === (alias[k] || k)) || null; }
+  return null;
+}
+const IMP_BAJA = /baja|aprob|finaliz|termin|archiv|anulad|inactiv|apto/i;
+
+async function ajImportar() {
+  $('#view').innerHTML = '<div class="empty">Cargando…</div>';
+  const { data: hist, error } = await sb.from('importaciones').select('*').order('created_at', { ascending: false }).limit(20);
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="aBack">‹ Ajustes</button></div>
+    <h2 class="ltitle">Importar datos de otro programa</h2>
+    ${error ? '<div class="aviso" style="margin-bottom:12px;background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Falta instalar el SQL 31 (importar datos).</div></div>' : ''}
+    <section class="card" style="display:block;padding:18px">
+      <b>Cómo se hace</b>
+      <ol style="margin:8px 0 14px 18px;padding:0;line-height:1.7;font-size:14px">
+        <li>En <b>WinAutoGest</b> (u otro programa), abre la lista de alumnos con todas las columnas que quieras traer y expórtala a <b>Excel</b> o <b>CSV</b>.</li>
+        <li>Súbela aquí. La app reconoce las columnas sola y te deja corregirlas.</li>
+        <li>Revisa la vista previa y pulsa <b>Importar</b>. Si algo sale mal, se puede <b>deshacer</b>.</li></ol>
+      <label class="btn" style="display:inline-flex;gap:8px;cursor:pointer;text-transform:none;margin:0">⬆ Elegir archivo (Excel o CSV)<input type="file" id="impF" accept=".xlsx,.xls,.csv,.txt,.ods" style="display:none"></label>
+    </section>
+    ${(hist || []).length ? `<div class="fsub" style="margin-top:18px">Importaciones hechas</div><div class="lista2">${hist.map(h => `<div class="card"><div class="cinfo">
+      <div class="cname">${esc(h.origen || 'Importación')} · ${fmt(h.created_at.slice(0, 10))}</div>
+      <div class="pills"><span class="pill">${h.alumnos_nuevos} nuevos</span><span class="pill">${h.alumnos_actualizados} completados</span><span class="pill">${h.matriculas} matrículas</span><span class="pill">${h.saldos} saldos</span>${h.deshecha ? '<span class="pill no">Deshecha</span>' : ''}${h.archivo ? `<span class="pill">${esc(h.archivo)}</span>` : ''}</div></div>
+      ${h.deshecha ? '' : `<button class="btn sm ghost" data-imdes="${h.id}">Deshacer</button>`}</div>`).join('')}</div>` : ''}`;
+  $('#aBack').onclick = () => ir('ajustes', 0);
+  $('#impF').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { toast('Leyendo ' + f.name + '…'); const r = await impLeerArchivo(f); impMapear(f.name, r.hojas); }
+    catch (er) { toast('No se pudo leer el archivo: ' + er.message); }
+  };
+  document.querySelectorAll('[data-imdes]').forEach(b => b.onclick = () => confirmar('¿Deshacer esta importación?', 'Se borran los alumnos nuevos que no tengan nada más, sus matrículas y los saldos importados. Los datos completados en alumnos que ya existían se quedan.', async () => {
+    const { data, error } = await sb.rpc('deshacer_importacion', { p_id: b.dataset.imdes });
+    if (error) return toast('Error: ' + error.message);
+    await cargarBase(); toast(`Deshecha: ${data.alumnos} alumnos, ${data.matriculas} matrículas y ${data.saldos} saldos borrados${data.quedan ? ` · ${data.quedan} alumnos se quedan porque ya tienen actividad` : ''}`); ajImportar();
+  }));
+}
+function impMapear(archivo, hojas) {
+  const nombres = Object.keys(hojas).filter(n => hojas[n].length);
+  if (!nombres.length) return toast('El archivo está vacío');
+  let hoja = nombres.sort((a, b) => hojas[b].length - hojas[a].length)[0];
+  const plant = S.centroDatos?.import_plantillas || {};
+  const pintar = () => {
+    const filas = hojas[hoja], ci = impFilaCabecera(filas), cab = filas[ci].map(c => String(c ?? '').trim());
+    const datos = filas.slice(ci + 1).filter(f => f.some(c => String(c ?? '').trim()));
+    const origen = $('#imO')?.value || 'WinAutoGest';
+    const pl = plant[origen] || {};
+    const map = cab.map(h => (impNorm(h) in pl) ? pl[impNorm(h)] : impCampoDe(h));
+    S.imp = { archivo, hoja, cab, datos, map };
+    $('#view').innerHTML = `
+      <div class="lhead"><button class="back" id="aBack">‹ Importar</button><button class="btn" id="imPrev">Ver vista previa ›</button></div>
+      <h2 class="ltitle">Columnas de ${esc(archivo)}</h2>
+      <div class="sub" style="margin:-6px 0 14px">${datos.length} filas${nombres.length > 1 ? ` · hoja <select id="imH" style="width:auto;display:inline-block;padding:3px 8px">${nombres.map(n => `<option ${n === hoja ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''} · Programa de origen <input id="imO" value="${esc(origen)}" style="width:160px;display:inline-block;padding:3px 8px"></div>
+      <div class="nota" style="margin-bottom:12px">He reconocido las columnas que he podido. Revisa las que estén en «No importar» y elige a qué dato corresponden.</div>
+      <div class="tabla"><table><tr><th>Columna del archivo</th><th>Ejemplos</th><th>Es…</th></tr>
+      ${cab.map((h, i) => `<tr><td><b>${esc(h || '(sin título)')}</b></td><td class="sub" style="font-size:12.5px">${datos.slice(0, 3).map(f => esc(String(f[i] instanceof Date ? impFecha(f[i]) : f[i] ?? '').slice(0, 30))).filter(Boolean).join(' · ')}</td>
+        <td><select data-imc="${i}" style="min-width:200px">${IMP_CAMPOS.map(([k, t]) => `<option value="${k}" ${map[i] === k ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`;
+    $('#aBack').onclick = ajImportar;
+    if ($('#imH')) $('#imH').onchange = () => { hoja = $('#imH').value; pintar(); };
+    $('#imO').onchange = () => pintar();
+    document.querySelectorAll('[data-imc]').forEach(s => s.onchange = () => S.imp.map[+s.dataset.imc] = s.value);
+    $('#imPrev').onclick = () => { S.imp.origen = $('#imO').value.trim() || 'Otro programa'; impVistaPrevia(); };
+  };
+  pintar();
+}
+function impRegistros() {
+  const { datos, map } = S.imp;
+  const col = k => map.indexOf(k);
+  const v = (f, k) => { const i = col(k); return i < 0 ? '' : f[i]; };
+  const existentes = {}; S.alumnos.forEach(a => { if (a.dni) existentes[impDni(a.dni)] = a; });
+  const vistos = {};
+  const saldos = datos.map(f => impImporte(v(f, 'saldo'))).filter(x => x);
+  const negDeuda = S.imp.negDeuda ?? (saldos.filter(x => x < 0).length > saldos.filter(x => x > 0).length);
+  S.imp.negDeuda = negDeuda;
+  return datos.map((f, n) => {
+    let nombre = String(v(f, 'nombre') || '').trim(), apellidos = String(v(f, 'apellidos') || '').trim();
+    if (!apellidos && (v(f, 'apellido1') || v(f, 'apellido2'))) apellidos = `${v(f, 'apellido1') || ''} ${v(f, 'apellido2') || ''}`.trim();
+    const comp = String(v(f, 'completo') || '').trim();
+    if (nombre && !apellidos && nombre.includes(',')) { const [ap, no] = nombre.split(','); apellidos = ap.trim(); nombre = no.trim(); }
+    else if (nombre && !apellidos && col('apellidos') < 0 && col('apellido1') < 0 && nombre.trim().includes(' ')) { const p = nombre.trim().split(/\s+/); if (p.length >= 3) { apellidos = p.slice(-2).join(' '); nombre = p.slice(0, -2).join(' '); } else { apellidos = p.slice(1).join(' '); nombre = p[0]; } }
+    if (comp && !nombre) { if (comp.includes(',')) { const [ap, no] = comp.split(','); apellidos = apellidos || ap.trim(); nombre = no.trim(); } else { const p = comp.split(/\s+/); nombre = p.shift(); apellidos = apellidos || p.join(' '); } }
+    const r = { fila: n + 1, nombre: impNombrePropio(nombre), apellidos: impNombrePropio(apellidos), dni: impDni(v(f, 'dni')),
+      telefono: impTel(String(v(f, 'telefono') || '').split(/[\/,;|]| - /)[0]) || impTel(v(f, 'telefono2')), email: String(v(f, 'email') || '').trim().toLowerCase() || null,
+      fecha_nacimiento: impFecha(v(f, 'fecha_nacimiento')), direccion: impNombrePropio(v(f, 'direccion')) || null, cp: String(v(f, 'cp') || '').trim() || null,
+      localidad: impNombrePropio(v(f, 'localidad')) || null, provincia: impNombrePropio(v(f, 'provincia')) || null, nacionalidad: impNombrePropio(v(f, 'nacionalidad')) || null,
+      sexo: /^m(ujer)?$|^f/i.test(String(v(f, 'sexo')).trim()) ? 'M' : /^h|^v/i.test(String(v(f, 'sexo')).trim()) ? 'H' : null,
+      notas: [String(v(f, 'notas') || '').trim(), v(f, 'codigo') !== '' && v(f, 'codigo') != null ? `Código ${S.imp.origen}: ${v(f, 'codigo')}` : '', v(f, 'registro') ? `Nº registro: ${v(f, 'registro')}` : '', +v(f, 'convocatorias') ? `Convocatorias pendientes: ${v(f, 'convocatorias')}` : ''].filter(Boolean).join(' · ') || null, permisoTxt: String(v(f, 'permiso') || '').trim(), fecha_alta: impFecha(v(f, 'fecha_alta')),
+      teorico: impFecha(v(f, 'teorico_aprobado')), estado: String(v(f, 'estado') || '').trim(), seccionTxt: String(v(f, 'seccion') || '').trim() };
+    let s = impImporte(v(f, 'saldo')); r.saldo = Math.round((negDeuda ? -s : s) * 100) / 100;
+    r.permiso = r.permisoTxt ? impPermiso(r.permisoTxt) : null;
+    r.baja = !!r.estado && IMP_BAJA.test(r.estado);
+    r.seccion = r.seccionTxt ? S.secciones.find(x => impNorm(x.nombre).includes(impNorm(r.seccionTxt)) || impNorm(r.seccionTxt).includes(impNorm(x.nombre))) : null;
+    r.avisos = [];
+    if (!r.nombre) r.error = 'Sin nombre';
+    if (r.dni && typeof doiValido === 'function' && !doiValido(r.dni)) r.avisos.push('DNI raro');
+    if (r.permisoTxt && !r.permiso) r.avisos.push(`Permiso «${r.permisoTxt}» no reconocido`);
+    if (r.dni && vistos[r.dni]) r.error = 'Repetido en el archivo (fila ' + vistos[r.dni] + ')'; else if (r.dni) vistos[r.dni] = r.fila;
+    r.existe = r.dni ? existentes[r.dni] || null : null;
+    return r;
+  });
+}
+// DNI con letra correcta (también lo usa la conexión DGT)
+if (typeof doiValido !== 'function') window.doiValido = d => { const s = String(d || '').toUpperCase().replace(/[\s-]/g, ''), L = 'TRWAGMYFPDXBNJZSQVHLCKE'; let m = s.match(/^(\d{8})([A-Z])$/); if (m) return L[+m[1] % 23] === m[2]; m = s.match(/^([XYZ])(\d{7})([A-Z])$/); if (m) return L[+('XYZ'.indexOf(m[1]) + m[2]) % 23] === m[3]; return /^[A-Z0-9]{5,15}$/.test(s); };
+function impVistaPrevia() {
+  if (!S.imp.map.some(k => ['nombre', 'completo'].includes(k))) return toast('Marca qué columna es el nombre');
+  const rs = impRegistros(); S.imp.rs = rs;
+  const ok = rs.filter(r => !r.error), nuevos = ok.filter(r => !r.existe), existen = ok.filter(r => r.existe), err = rs.filter(r => r.error);
+  const conPerm = ok.filter(r => r.permiso && !r.baja), sinPerm = [...new Set(ok.filter(r => r.permisoTxt && !r.permiso).map(r => r.permisoTxt))];
+  const deuda = ok.filter(r => r.saldo > 0), total = deuda.reduce((s, r) => s + r.saldo, 0);
+  const hayCol = k => S.imp.map.includes(k);
+  const o = S.imp.opc || (S.imp.opc = { completar: true, matricular: true, saldos: true, archivar: true, seccion: S.seccion || S.secciones[0]?.id || '' });
+  $('#view').innerHTML = `
+    <div class="lhead"><button class="back" id="aBack">‹ Columnas</button><button class="btn" id="imGo">Importar ${ok.length} alumnos</button></div>
+    <h2 class="ltitle">Vista previa</h2>
+    <div class="stats" style="margin-bottom:14px">
+      <div class="stat"><b>${nuevos.length}</b><span>Alumnos nuevos</span></div><div class="stat"><b>${existen.length}</b><span>Ya existen (mismo DNI)</span></div>
+      <div class="stat"><b>${conPerm.length}</b><span>Con permiso</span></div><div class="stat"><b>${deuda.length}</b><span>Con deuda · ${total.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</span></div>
+      ${err.length ? `<div class="stat"><b style="color:#B23B3B">${err.length}</b><span>Con error (no entran)</span></div>` : ''}</div>
+    <section class="card" style="display:block;padding:16px;margin-bottom:14px"><b>Opciones</b>
+      <label>Sección para los que no traigan sección</label><select id="ioS">${S.secciones.map(x => `<option value="${x.id}" ${x.id === o.seccion ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select>
+      ${[['completar', `Si el alumno ya existe, completar solo los datos que le falten`, true],
+        ['matricular', `Crear la matrícula de su permiso (entran en Teórica, o con el teórico aprobado si viene la fecha)`, hayCol('permiso')],
+        ['saldos', `Apuntar lo que deben como deuda en su cuenta (sin IVA, concepto «Saldo pendiente de ${esc(S.imp.origen)}»)`, hayCol('saldo')],
+        ['archivar', `Mandar al Archivo los que estén de baja, aprobados o terminados`, hayCol('estado')]].filter(x => x[2]).map(([k, t]) => `<label style="display:flex;gap:8px;align-items:flex-start;text-transform:none;font-size:14px;font-weight:500;margin-top:10px"><input type="checkbox" data-io="${k}" ${o[k] ? 'checked' : ''} style="width:auto;margin-top:3px">${t}</label>`).join('')}
+      ${hayCol('saldo') ? `<label style="display:flex;gap:8px;align-items:flex-start;text-transform:none;font-size:14px;font-weight:500;margin-top:10px"><input type="checkbox" id="ioNeg" ${S.imp.negDeuda ? 'checked' : ''} style="width:auto;margin-top:3px">En este archivo, el saldo en negativo significa que el alumno debe</label>` : ''}
+      ${sinPerm.length ? `<div class="aviso" style="margin-top:12px;background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Permisos que no tenéis dados de alta: <b>${sinPerm.map(esc).join(', ')}</b>. Esos alumnos entran sin matrícula. Puedes añadirlos en Ajustes → Permisos y volver a importar.</div></div>` : ''}
+    </section>
+    <div class="tabla"><table><tr><th>Fila</th><th>Alumno</th><th>DNI</th><th>Teléfono</th><th>Permiso</th><th>Debe</th><th></th></tr>
+      ${rs.slice(0, 300).map(r => `<tr style="${r.error ? 'opacity:.55' : ''}"><td>${r.fila}</td><td><b>${esc(r.nombre)}</b> ${esc(r.apellidos)}</td><td>${esc(r.dni || '—')}</td><td>${esc(r.telefono || '—')}</td>
+        <td>${r.permiso ? esc(r.permiso.codigo) : r.permisoTxt ? `<span style="color:#B9852F">${esc(r.permisoTxt)}?</span>` : '—'}</td><td>${r.saldo > 0 ? r.saldo.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €' : ''}</td>
+        <td>${r.error ? `<span class="pill no">${esc(r.error)}</span>` : r.existe ? '<span class="pill">Ya existe</span>' : '<span class="pill ok">Nuevo</span>'}${r.baja ? ' <span class="pill">Archivo</span>' : ''}${r.avisos.map(a => ` <span class="pill pv">${esc(a)}</span>`).join('')}</td></tr>`).join('')}
+    </table></div>${rs.length > 300 ? `<div class="sub" style="margin-top:8px">Se muestran las primeras 300 de ${rs.length} filas; se importan todas.</div>` : ''}`;
+  $('#aBack').onclick = () => impMapear(S.imp.archivo, { [S.imp.hoja]: [S.imp.cab, ...S.imp.datos] });
+  document.querySelectorAll('[data-io]').forEach(c => c.onchange = () => o[c.dataset.io] = c.checked);
+  $('#ioS').onchange = () => o.seccion = $('#ioS').value;
+  if ($('#ioNeg')) $('#ioNeg').onchange = () => { S.imp.negDeuda = $('#ioNeg').checked; impVistaPrevia(); };
+  $('#imGo').onclick = () => confirmar(`¿Importar ${ok.length} alumnos?`, `${nuevos.length} nuevos y ${existen.length} que ya existen. Se podrá deshacer.`, () => impEjecutar(ok, o));
+}
+async function impEjecutar(rs, o) {
+  const cid = S.perfil.centro_id;
+  abrir('<h3>Importando…</h3><div class="sub" id="impP">Preparando</div><div style="height:8px;background:#EEF0F2;border-radius:9px;margin-top:14px;overflow:hidden"><div id="impB" style="height:100%;width:0;background:var(--c,#0F7484);transition:width .2s"></div></div>');
+  const prog = (t, p) => { $('#impP').textContent = t; $('#impB').style.width = Math.round(p * 100) + '%'; };
+  try {
+    const { data: imp, error: e0 } = await sb.from('importaciones').insert({ centro_id: cid, origen: S.imp.origen, archivo: S.imp.archivo }).select().single();
+    if (e0) throw e0;
+    // plantilla de columnas para la próxima vez
+    const pl = { ...(S.centroDatos?.import_plantillas || {}) }; pl[S.imp.origen] = Object.fromEntries(S.imp.cab.map((h, i) => [impNorm(h), S.imp.map[i]]).filter(([h]) => h));
+    sb.from('centros').update({ import_plantillas: pl }).eq('id', cid).then(() => { if (S.centroDatos) S.centroDatos.import_plantillas = pl; });
+    const CAMPOS = ['nombre', 'apellidos', 'dni', 'telefono', 'email', 'fecha_nacimiento', 'direccion', 'cp', 'localidad', 'provincia', 'nacionalidad', 'notas'];
+    const nuevos = rs.filter(r => !r.existe), existen = rs.filter(r => r.existe && o.completar);
+    let n = 0, act = 0, mats = 0, sal = 0; const idDe = new Map();
+    for (let i = 0; i < nuevos.length; i += 200) {
+      const lote = nuevos.slice(i, i + 200).map(r => { const x = { centro_id: cid, importacion_id: imp.id, seccion_id: r.seccion?.id || o.seccion || null };
+        CAMPOS.forEach(k => { if (r[k]) x[k] = r[k]; }); if (r.sexo) x.sexo = r.sexo;
+        if (o.archivar && r.baja) { x.archivado = true; x.fecha_archivo = hoyISO(); x.motivo_archivo = r.estado.slice(0, 60); }
+        return x; });
+      let { data, error } = await sb.from('alumnos').insert(lote).select('id');
+      if (error && /sexo/.test(error.message)) { lote.forEach(x => delete x.sexo); ({ data, error } = await sb.from('alumnos').insert(lote).select('id')); }
+      if (error) throw error;
+      (data || []).forEach((a, j) => idDe.set(nuevos[i + j], a.id)); n += lote.length;
+      prog(`Alumnos nuevos: ${n} de ${nuevos.length}`, n / Math.max(1, rs.length) * 0.7);
+    }
+    for (const r of existen) {
+      const x = {}; CAMPOS.forEach(k => { if (r[k] && !r.existe[k]) x[k] = r[k]; });
+      if (Object.keys(x).length) { await sb.from('alumnos').update(x).eq('id', r.existe.id); act++; }
+      idDe.set(r, r.existe.id);
+    }
+    prog('Matrículas y saldos…', 0.8);
+    if (o.matricular) {
+      const ms = rs.filter(r => r.permiso && !r.baja && idDe.get(r)).map(r => ({ centro_id: cid, importacion_id: imp.id, alumno_id: idDe.get(r), permiso_id: r.permiso.id,
+        seccion_id: r.seccion?.id || o.seccion || null, fecha: r.fecha_alta || hoyISO(), teorico_aprobado: r.teorico || null, notas: `Importado de ${S.imp.origen}` }));
+      for (let i = 0; i < ms.length; i += 200) { const { error } = await sb.from('matriculas').insert(ms.slice(i, i + 200)); if (error) throw error; mats += Math.min(200, ms.length - i); }
+    }
+    if (o.saldos) {
+      const cs = rs.filter(r => r.saldo > 0 && idDe.get(r)).map(r => ({ centro_id: cid, importacion_id: imp.id, alumno_id: idDe.get(r), origen: 'manual',
+        concepto: `Saldo pendiente de ${S.imp.origen}`, cantidad: 1, precio: r.saldo, iva: 0, importe: r.saldo, fecha: hoyISO() }));
+      for (let i = 0; i < cs.length; i += 200) { const { error } = await sb.from('cargos').insert(cs.slice(i, i + 200)); if (error) throw error; sal += Math.min(200, cs.length - i); }
+    }
+    await sb.from('importaciones').update({ alumnos_nuevos: n, alumnos_actualizados: act, matriculas: mats, saldos: sal }).eq('id', imp.id);
+    prog('Hecho', 1); await cargarBase();
+    cerrar(); toast(`Importados: ${n} nuevos, ${act} completados, ${mats} matrículas y ${sal} saldos`); S.imp = null; ajImportar();
+  } catch (e) {
+    cerrar(); toast('Error al importar: ' + (e.message || e) + (/importacion/.test(e.message || '') ? ' · ¿Has instalado el SQL 31?' : '') + '. Lo que se haya importado se puede deshacer.');
+    ajImportar();
+  }
+}
+
+// ===================== REGISTRO DE JORNADA (FICHAR) =====================
+const FICH_TXT = { entrada: 'Entrada', pausa: 'Pausa', vuelta: 'Vuelta de la pausa', salida: 'Salida' };
+S.fichHoy = [];
+const fHora = t => new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+const fDia = t => { const d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const fDur = min => { min = Math.max(0, Math.round(min)); return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`; };
+// Resume los fichajes de un día: tramos trabajados, total y estado
+function fichResumen(evs, dia) {
+  const es = evs.filter(e => !e.anulado).sort((a, b) => a.momento.localeCompare(b.momento));
+  let ini = null, total = 0, estado = 'fuera', pausas = 0; const tramos = [];
+  for (const e of es) {
+    const t = new Date(e.momento).getTime();
+    if (e.tipo === 'entrada' || e.tipo === 'vuelta') { if (ini == null) ini = t; estado = 'dentro'; }
+    else if (e.tipo === 'pausa' || e.tipo === 'salida') { if (ini != null) { total += (t - ini) / 6e4; tramos.push([ini, t]); ini = null; } estado = e.tipo === 'pausa' ? 'pausa' : 'fuera'; if (e.tipo === 'pausa') pausas++; }
+  }
+  const abierto = ini != null || estado === 'pausa';
+  if (ini != null && dia === hoyISO()) total += (Date.now() - ini) / 6e4;
+  return { total, estado, abierto, sinSalida: abierto && dia !== hoyISO(), entrada: es.find(e => e.tipo === 'entrada'), salida: [...es].reverse().find(e => e.tipo === 'salida'), pausas, eventos: es };
+}
+async function cargarFichHoy() {
+  if (!S.perfil) return;
+  const desde = new Date(); desde.setHours(0, 0, 0, 0);
+  const { data, error } = await sb.from('fichajes').select('*').eq('perfil_id', S.perfil.id).gte('momento', desde.toISOString()).order('momento');
+  if (error) { S.fichError = error.message; return; }
+  S.fichHoy = (data || []).filter(e => fDia(e.momento) === hoyISO()); pintarFichBtn();
+}
+function pintarFichBtn() {
+  const r = fichResumen(S.fichHoy, hoyISO());
+  document.querySelectorAll('.fichbtn').forEach(b => {
+    b.dataset.est = r.estado;
+    const t = b.querySelector('span'); if (t) t.textContent = r.estado === 'dentro' ? `Trabajando · ${fDur(r.total)}` : r.estado === 'pausa' ? 'En pausa' : S.fichHoy.length ? `Jornada cerrada · ${fDur(r.total)}` : 'Fichar entrada';
+  });
+  if (document.querySelector('#fichCard')) pintarFichCard();
+}
+function pintarFichCard() {
+  const c = $('#fichCard'); if (!c) return; const r = fichResumen(S.fichHoy, hoyISO());
+  c.className = 'fichcard ' + r.estado;
+  c.innerHTML = `<div class="fc-ic">⏱</div><div style="flex:1"><b>${r.estado === 'dentro' ? 'Trabajando' : r.estado === 'pausa' ? 'En pausa' : S.fichHoy.length ? 'Jornada terminada' : 'Sin fichar hoy'}</b>
+    <div class="sub">${r.entrada ? 'Entrada ' + fHora(r.entrada.momento) + ' · ' : ''}${fDur(r.total)} hoy</div></div>
+    ${r.estado === 'fuera' ? `<button class="btn" data-fich="entrada">${S.fichHoy.length ? 'Volver a entrar' : 'Fichar entrada'}</button>`
+      : r.estado === 'dentro' ? '<button class="btn ghost" data-fich="pausa">Pausa</button><button class="btn" data-fich="salida" style="background:#B23B3B">Salida</button>'
+      : '<button class="btn" data-fich="vuelta">Volver</button><button class="btn ghost" data-fich="salida">Salida</button>'}`;
+  c.querySelectorAll('[data-fich]').forEach(b => b.onclick = () => fichar(b.dataset.fich));
+}
+async function fichar(tipo) {
+  const { error } = await sb.from('fichajes').insert({ centro_id: S.perfil.centro_id, perfil_id: S.perfil.id, tipo });
+  if (error) return toast('No se pudo fichar: ' + error.message + (/fichajes/.test(error.message) ? ' · ¿Has instalado el SQL 32?' : ''));
+  await cargarFichHoy(); toast(`${FICH_TXT[tipo]} registrada a las ${fHora(new Date())}`);
+  if ($('#fichPanel')) panelFichaje();
+}
+async function panelFichaje() {
+  await cargarFichHoy();
+  if (S.fichError && !S.fichHoy.length) return abrir(`<h3>Fichar</h3><div class="aviso" style="background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Falta instalar el SQL 32 (registro de jornada).</div></div><div class="btns"><button class="btn" onclick="cerrar()">Cerrar</button></div>`);
+  const r = fichResumen(S.fichHoy, hoyISO());
+  abrir(`<div id="fichPanel"><h3>Registro de jornada</h3><div class="sub">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })} · se guarda la hora exacta del servidor</div>
+    <div id="fichCard" style="margin:14px 0"></div>
+    ${S.fichHoy.length ? `<div class="fsub">Hoy</div>${r.eventos.map(e => `<div class="mrow"><span style="font-variant-numeric:tabular-nums;font-weight:600;min-width:52px">${fHora(e.momento)}</span><span style="flex:1">${FICH_TXT[e.tipo]}${e.origen === 'correccion' ? ' <span class="pill pv">corregido</span>' : ''}</span></div>`).join('')}` : ''}
+    <div class="btns"><button class="btn ghost" id="fiMes" style="margin-right:auto">Mis registros del mes</button><button class="btn" onclick="cerrar()">Cerrar</button></div></div>`);
+  pintarFichCard();
+  $('#fiMes').onclick = () => informeJornada(S.perfil.id, S.perfil.nombre, hoyISO().slice(0, 7));
+}
+// Informe mensual de un trabajador (para él, la oficina o la Inspección)
+async function informeJornada(perfilId, nombre, mes) {
+  const ini = new Date(mes + '-01T00:00:00'), fin = new Date(ini); fin.setMonth(fin.getMonth() + 1);
+  const { data } = await sb.from('fichajes').select('*').eq('perfil_id', perfilId).gte('momento', ini.toISOString()).lt('momento', fin.toISOString()).order('momento');
+  const porDia = {}; (data || []).forEach(e => (porDia[fDia(e.momento)] = porDia[fDia(e.momento)] || []).push(e));
+  const dias = Object.keys(porDia).sort(); let tot = 0;
+  const filas = dias.map(d => { const r = fichResumen(porDia[d], d); tot += r.total;
+    return `<tr><td>${new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' })}</td><td>${r.entrada ? fHora(r.entrada.momento) : '—'}</td><td>${r.salida ? fHora(r.salida.momento) : r.sinSalida ? '<b style="color:#B23B3B">Sin salida</b>' : '—'}</td><td>${r.pausas || ''}</td><td style="text-align:right">${fDur(r.total)}</td><td style="font-size:11px;color:#666">${porDia[d].filter(e => e.origen === 'correccion' || e.anulado).map(e => `${e.anulado ? 'Anulado' : 'Corregido'} ${FICH_TXT[e.tipo].toLowerCase()} ${fHora(e.momento)}: ${esc(e.anulado ? e.anulado_motivo : e.motivo)}`).join('<br>')}</td></tr>`; }).join('');
+  const nomMes = ini.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+  abrirDoc(`Registro de jornada · ${nombre} · ${nomMes}`, `
+    <h1>Registro de jornada</h1><div class="sub">${esc(S.centroDatos?.nombre || '')} · Trabajador/a: <b>${esc(nombre)}</b> · ${nomMes}</div>
+    <table style="margin-top:14px"><tr><th>Día</th><th>Entrada</th><th>Salida</th><th>Pausas</th><th style="text-align:right">Horas</th><th>Correcciones</th></tr>${filas || '<tr><td colspan="6">Sin fichajes este mes</td></tr>'}
+    <tr><th colspan="4">Total del mes</th><th style="text-align:right">${fDur(tot)}</th><th></th></tr></table>
+    <p style="font-size:11px;color:#666;margin-top:14px">Registro diario de jornada (art. 34.9 del Estatuto de los Trabajadores). Horas tomadas del servidor en el momento de fichar; las correcciones constan con su motivo. Conservación: 4 años.</p>
+    <div style="display:flex;gap:60px;margin-top:50px;font-size:12px"><div>Firma del trabajador/a</div><div>Firma de la empresa</div></div>`);
+}
+// Oficina: registro de todos (Ajustes)
+async function ajJornada() {
+  const mes = S.jMes || hoyISO().slice(0, 7);
+  const [{ data: gente }, { data: evs, error }] = await Promise.all([sb.rpc('trabajadores_centro'),
+    sb.from('fichajes').select('*').gte('momento', new Date(mes + '-01T00:00:00').toISOString()).lt('momento', (d => { d.setMonth(d.getMonth() + 1); return d.toISOString(); })(new Date(mes + '-01T00:00:00'))).order('momento')]);
+  $('#view').innerHTML = `<div class="lhead"><button class="back" id="aBack">‹ Ajustes</button><span style="display:flex;gap:8px;align-items:center"><input type="month" id="jMes" value="${mes}" style="width:auto"><button class="btn sm ghost" id="jCsv">⬇ CSV del mes</button></span></div>
+    <h2 class="ltitle">Registro de jornada</h2>
+    ${error ? '<div class="aviso" style="background:#FBF1DF;color:#6B4A12"><div class="tri" style="background:#B9852F">!</div><div>Falta instalar el SQL 32 (registro de jornada).</div></div>' : ''}
+    <div class="nota" style="margin-bottom:12px">Cada trabajador ficha desde su usuario. Los fichajes no se pueden borrar ni cambiar: si hay un error, se corrige aquí con un motivo y queda registrado.</div>
+    <div class="lista2" id="jLista"></div>`;
+  $('#aBack').onclick = () => ir('ajustes', 0);
+  $('#jMes').onchange = () => { S.jMes = $('#jMes').value; ajJornada(); };
+  const ps = (gente || []).filter(p => p.rol); const E = evs || [];
+  const fila = p => { const mios = E.filter(e => e.perfil_id === p.id); const pd = {}; mios.forEach(e => (pd[fDia(e.momento)] = pd[fDia(e.momento)] || []).push(e));
+    let tot = 0, sin = 0; Object.entries(pd).forEach(([d, l]) => { const r = fichResumen(l, d); tot += r.total; if (r.sinSalida) sin++; });
+    const hoyR = fichResumen(pd[hoyISO()] || [], hoyISO());
+    return `<div class="card click" data-jp="${p.id}"><div class="cinfo"><div class="cname">${esc(p.nombre)}</div><div class="pills">
+      <span class="pill">${{ admin: 'Administración', secretaria: 'Oficina', profesor: 'Profesor' }[p.rol] || p.rol}</span>
+      <span class="pill ${hoyR.estado === 'dentro' ? 'ok' : hoyR.estado === 'pausa' ? 'pv' : ''}">Hoy: ${hoyR.estado === 'dentro' ? 'trabajando' : hoyR.estado === 'pausa' ? 'en pausa' : pd[hoyISO()] ? 'terminado' : 'sin fichar'}</span>
+      <span class="pill">${fDur(tot)} en el mes · ${Object.keys(pd).length} días</span>${sin ? `<span class="pill no">${sin} día${sin > 1 ? 's' : ''} sin salida</span>` : ''}</div></div><span class="chev">›</span></div>`; };
+  $('#jLista').innerHTML = ps.map(fila).join('') || '<div class="empty">No hay trabajadores.</div>';
+  document.querySelectorAll('[data-jp]').forEach(c => c.onclick = () => { const p = ps.find(x => x.id === c.dataset.jp); jornadaPersona(p, mes, E.filter(e => e.perfil_id === p.id)); });
+  $('#jCsv').onclick = () => {
+    const nom = id => ps.find(p => p.id === id)?.nombre || id;
+    const l = [['Trabajador', 'Fecha', 'Hora', 'Tipo', 'Origen', 'Motivo', 'Anulado', 'Motivo anulación'], ...E.map(e => [nom(e.perfil_id), fDia(e.momento), fHora(e.momento), FICH_TXT[e.tipo], e.origen === 'app' ? 'Fichaje' : 'Corrección', e.motivo || '', e.anulado ? 'Sí' : '', e.anulado_motivo || ''])];
+    const csv = '﻿' + l.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `registro-jornada-${mes}.csv`; a.click();
+  };
+}
+function jornadaPersona(p, mes, evs) {
+  const pd = {}; evs.forEach(e => (pd[fDia(e.momento)] = pd[fDia(e.momento)] || []).push(e));
+  const dias = Object.keys(pd).sort().reverse();
+  abrir(`<h3>${esc(p.nombre)}</h3><div class="sub">${new Date(mes + '-01T12:00:00').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}</div>
+    <div style="max-height:55vh;overflow:auto;margin-top:10px">${dias.map(d => { const r = fichResumen(pd[d], d); return `<div style="padding:8px 0;border-bottom:1px solid var(--line,#EEF0F2)">
+      <div style="display:flex;justify-content:space-between"><b>${new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' })}</b><span>${fDur(r.total)}${r.sinSalida ? ' <span class="pill no">Sin salida</span>' : ''}</span></div>
+      ${pd[d].map(e => `<div class="mrow" style="font-size:13.5px;${e.anulado ? 'text-decoration:line-through;opacity:.55' : ''}"><span style="min-width:48px;font-variant-numeric:tabular-nums">${fHora(e.momento)}</span><span style="flex:1">${FICH_TXT[e.tipo]}${e.origen === 'correccion' ? ` <span class="pill pv">corrección: ${esc(e.motivo)}</span>` : ''}${e.anulado ? ` <span class="pill">anulado: ${esc(e.anulado_motivo)}</span>` : ''}</span>${!e.anulado ? `<button class="btn sm ghost" data-jan="${e.id}">Anular</button>` : ''}</div>`).join('')}</div>`; }).join('') || '<div class="empty">Sin fichajes este mes.</div>'}</div>
+    <div class="btns"><button class="btn ghost" id="jAdd" style="margin-right:auto">+ Añadir fichaje olvidado</button><button class="btn ghost" id="jPdf">🖨 Informe del mes</button><button class="btn" onclick="cerrar()">Cerrar</button></div>`);
+  $('#jPdf').onclick = () => informeJornada(p.id, p.nombre, mes);
+  const recargar = async () => { const { data } = await sb.from('fichajes').select('*').eq('perfil_id', p.id).gte('momento', new Date(mes + '-01T00:00:00').toISOString()).order('momento'); jornadaPersona(p, mes, (data || []).filter(e => e.momento.slice(0, 7) <= mes)); };
+  document.querySelectorAll('[data-jan]').forEach(b => b.onclick = () => {
+    const m = prompt('Motivo para anular este fichaje (obligatorio):'); if (!m || !m.trim()) return;
+    sb.rpc('corregir_fichaje', { p_perfil: p.id, p_tipo: null, p_momento: null, p_motivo: m.trim(), p_anula: b.dataset.jan }).then(({ error }) => { if (error) return toast('Error: ' + error.message); toast('Anulado y registrado'); recargar(); });
+  });
+  $('#jAdd').onclick = () => {
+    abrir(`<h3>Añadir fichaje olvidado</h3><div class="sub">${esc(p.nombre)} · queda registrado como corrección de la oficina</div>
+      <div class="row2"><div><label>Día</label><input type="date" id="jaD" value="${hoyISO()}"></div><div><label>Hora</label><input type="time" id="jaH"></div></div>
+      <label>Tipo</label><select id="jaT">${Object.entries(FICH_TXT).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select>
+      <label>Motivo (obligatorio)</label><input id="jaM" placeholder="Ej.: se olvidó de fichar la salida">
+      <div class="btns"><button class="btn ghost" id="jaC">Cancelar</button><button class="btn" id="jaOk">Guardar</button></div>`);
+    $('#jaC').onclick = () => jornadaPersona(p, mes, evs);
+    $('#jaOk').onclick = async () => {
+      const d = $('#jaD').value, h = $('#jaH').value, m = $('#jaM').value.trim();
+      if (!d || !h || !m) return toast('Pon día, hora y motivo');
+      const { error } = await sb.rpc('corregir_fichaje', { p_perfil: p.id, p_tipo: $('#jaT').value, p_momento: new Date(`${d}T${h}:00`).toISOString(), p_motivo: m, p_anula: null });
+      if (error) return toast('Error: ' + error.message);
+      toast('Fichaje añadido'); recargar();
+    };
+  };
+}
+setInterval(() => { if (S.perfil && S.fichHoy?.length) pintarFichBtn(); }, 60000);
+
 async function vHorarios() {
   S.hor = S.hor || { fecha: hoyISO(), prof: null };
   const yo = miProfesor();
@@ -6874,7 +7317,7 @@ const TILES = [
   ['profesores','Profesores','Permisos y sección'],['vehiculos','Vehículos','ITV y seguro'],['tarifas','Tarifas y promociones','Precios, packs y bonos'],['mensajeswa','Mensajes de WhatsApp','Clases, recordatorios y pagos'],['catgastos','Categorías de gastos','Combustible, taller, seguros…'],
   ['recorridos','Recorridos','Programación de cada profesor'],['motivos','Motivos de cancelación','Editar la lista'],['checklist','Checklist de examen','Lo que se revisa'],['actividades','Actividades del horario','Teórica, CAP, ITV, taller…'],['tcursos','Tipos de curso','CAP, ADR, otros'],['canjes','Canjes','Países, documentos y email'],['notif','Notificaciones','Qué me avisa la app'],
   ['contrato','Contrato','Subir o cambiar el PDF'],['ordenador','Este ordenador','Sección fija y usuarios'],['facturacion','Facturación','Datos fiscales y series'],
-  ['dgt','Conexión DGT','AUES: exámenes, citas y notas'],['conexiones','Conexiones','AUES, Verifactu, Drive'],['incidencias','Incidencias','Administración, Tráfico…'],['copias','Copia de seguridad','Descargar todos los datos']
+  ['dgt','Conexión DGT','AUES: exámenes, citas y notas'],['conexiones','Conexiones','AUES, Verifactu, Drive'],['incidencias','Incidencias','Administración, Tráfico…'],['jornada','Registro de jornada','Fichajes de todo el equipo'],['importar','Importar datos','De WinAutoGest u otro programa'],['copias','Copia de seguridad','Descargar todos los datos']
 ];
 
 // Icono de cada ajuste (línea fina, mismo estilo que el menú)
@@ -6900,6 +7343,8 @@ const TI = {
   incidencias: '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/>',
   mensajeswa: '<path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 8.5 18z"/><path d="M9 10.5h6M9 13.5h4"/>',
   catgastos: '<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.5"/>',
+  jornada: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/>',
+  importar: '<path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4.5 14.5v5h15v-5"/>',
   copias: '<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/>'
 };
 const icoTile = k => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TI[k] || ''}</svg>`;
@@ -6907,7 +7352,7 @@ const GRUPOS_AJ = [
   ['El centro', ['secciones', 'usuarios', 'profesores', 'vehiculos', 'permisos'], '#0F7484', '#E3F0F2'],
   ['Clases y formación', ['recorridos', 'actividades', 'motivos', 'checklist', 'tcursos', 'canjes', 'mensajeswa'], '#2F855A', '#E3F3E9'],
   ['Administración y documentos', ['tarifas', 'facturacion', 'catgastos', 'contrato'], '#C2691A', '#FBEFDC'],
-  ['Este equipo y datos', ['notif', 'ordenador', 'dgt', 'conexiones', 'incidencias', 'copias'], '#6553B8', '#ECE8F8']
+  ['Este equipo y datos', ['notif', 'ordenador', 'dgt', 'conexiones', 'incidencias', 'jornada', 'importar', 'copias'], '#6553B8', '#ECE8F8']
 ];
 function vAjustes() {
   cabecera('Ajustes', S.centro, subTabs(SECS.find(x => x.id === 'ajustes').sub, S.sub));
@@ -6924,7 +7369,7 @@ function vAjustes() {
     usuarios: () => ir('ajustes', 1), vehiculos: () => ir('ajustes', 2),
     secciones: ajSecciones, permisos: ajPermisos, profesores: ajProfesores, tarifas: ajTarifas,
     recorridos: () => editorRecorridos(null, 'ajustes'),
-    copias: copiaSeguridad, facturacion: ajFacturacion, contrato: ajContrato, motivos: ajMotivos, checklist: ajChecklist, catgastos: ajCatGastos, mensajeswa: () => ajMensajesWA(), dgt: ajDGT, actividades: ajTiposActividad, tcursos: ajTiposCurso, canjes: ajCanjes, notif: panelNotificaciones, ordenador: ajOrdenador, conexiones: ajConexiones, incidencias: vIncidencias
+    copias: copiaSeguridad, importar: ajImportar, jornada: ajJornada, facturacion: ajFacturacion, contrato: ajContrato, motivos: ajMotivos, checklist: ajChecklist, catgastos: ajCatGastos, mensajeswa: () => ajMensajesWA(), dgt: ajDGT, actividades: ajTiposActividad, tcursos: ajTiposCurso, canjes: ajCanjes, notif: panelNotificaciones, ordenador: ajOrdenador, conexiones: ajConexiones, incidencias: vIncidencias
   })[b.dataset.t]());
 }
 
